@@ -1436,7 +1436,7 @@ Checks a machine runs on every change (gates, ratchets, outside-reference suites
 | [smsharma/clax](evidence/smsharma-clax.md) | Whole-product audit | Audit product against written accuracy targets; file divergences | kept | https://github.com/smsharma/clax/issues/44 |
 | [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Trace requirements | Acceptance matrix; "No-op passable?" column | kept | `kitty-specs/*/acceptance-matrix.json` |
 | [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Trace requirements | Product Promises bound to BDD scenarios | changed (thin: 2 pages, 0/41 ratified) | ADR 2026-10-13-1 |
-| [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Reset or restart | Wayfinder intent/invariant repository | proposed (just founded) | `20-closure.md` decisions 11-13 |
+| [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Reset or restart | Wayfinder intent/invariant repository | proposed (newly founded) | `20-closure.md` decisions 11-13 |
 | [storytold/artcraft](evidence/storytold-artcraft.md) | Whole-product audit | Doc-says vs reality audit with acceptance per item | dropped (deleted as stale) | `b68fe3c563`, #1947 |
 | [storytold/autocraft](evidence/storytold-autocraft.md) | Per-change check | PR reviewed against issue's promises; plan departures listed | kept | PR #1686 |
 | [storytold/autocraft](evidence/storytold-autocraft.md) | Per-change check | Owner directions checked on every PR | dropped the same day | `d6631f778`, `db99c99ad` |
@@ -2147,7 +2147,7 @@ This table tests one idea: write down what the owner wants, check the product ag
 | [smsharma/clax](evidence/smsharma-clax.md) | Writing the wish to be checkable | Numeric accuracy-target table as yardstick; audits file issues against it | kept (no status column) | CLAUDE.md lines 378-387; #42, #44 |
 | [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Standing hand checklist | Release declaration of intent + milestone burndown | changed (criteria unchecked, notes prepended) | `docs/changelog/release-goals.md` |
 | [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Per-unit acceptance | Mission acceptance matrix with evidence and verifier | kept | `kitty-specs/*/acceptance-matrix.json` |
-| [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Writing the wish to be checkable | Wayfinder ratified intent/invariant store | decided-not-adopted yet (just founded) | `20-closure.md` decisions 10-12 |
+| [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Writing the wish to be checkable | Wayfinder ratified intent/invariant store | decided-not-adopted yet (newly founded) | `20-closure.md` decisions 10-12 |
 | [storytold/artcraft](evidence/storytold-artcraft.md) | Periodic audit | UX audit "doc says vs reality" with Status today / Gap | dropped (deleted #1947) | `b68fe3c563`; `61a0880c80` |
 | [storytold/autocraft](evidence/storytold-autocraft.md) | Per-change verdict | Issue review vs code; PR review vs issue | kept | #1682; PR #1686 |
 | [storytold/autocraft](evidence/storytold-autocraft.md) | Mechanical check | 25 runtime detectors checked hourly against production | kept | `src/eval/rules.ts` |

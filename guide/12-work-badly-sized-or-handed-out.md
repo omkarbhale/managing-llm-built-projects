@@ -76,7 +76,7 @@ Inferred: single-agent, single-chat projects (Aider-AI/aider, ghuntley/cursed) r
 
 ### Claims that are atomic, visible and expiring, and a check for work in flight
 
-**The idea.** A *claim on work* is a visible record that a worker has taken an item. Claims that held were atomic (one writer wins), visible where other workers look, and expired when the worker died. The companion habit is to search open pull requests and branches for the same work just before starting.
+**The idea.** A *claim on work* is a visible record that a worker has taken an item. Claims that held were atomic (one writer wins), visible where other workers look, and expired when the worker died. The companion habit is to search open pull requests and branches for the same work immediately before starting.
 
 **In real repositories.**
 - The C-compiler run claimed a task by committing a lock file; a push conflict sent the second agent elsewhere. It still had 47 lock paths created more than once, and locks older than "2 hours" were swept by convention.[^3]
