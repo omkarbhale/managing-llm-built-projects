@@ -195,7 +195,7 @@ CLAUDE.md size over time (`git show <c>:CLAUDE.md | wc -lc`, selected commits):
 - **GSD (`.planning/`).** 2026-05-18 to 2026-06-28. Reason, from the audit: competing governance, "Three systems claim the mandatory first step ... Compliance is near zero: GSD invoked 2× in a month"; "enforcement block is dead letter" (l.13, l.91). Replaced by plain plan mode plus `tasks/todo.md` per the audit's operating model ("Planning | Built-in plan mode; `tasks/todo.md` for tracking", l.110).
 - **Superpowers spec/plan folders.** Heavy use 2026-03 to 2026-07 (13 invocations in 3 months per audit l.85); one file after July. Replaced by `tasks/spec-<date>-*` and `tasks/plan-<date>-*`. No stated reason.
 - **Whole-app action plan with proof log.** 2026-06-24 to 2026-06-28; not updated since. No stated reason.
-- **session-setup mandatory hook, context-mode routing block in CLAUDE.md, tsc-after-every-edit hook.** Removed 2026-07-03 (audit items 2-6): "Demanded every session, obeyed 2/30" (l.99).
+- **Context-mode routing block in CLAUDE.md.** Removed 2026-07-03 in `29e9fc392`. The same audit also recommended removing the session-setup SessionStart hook ("Demanded every session, obeyed 2/30", l.99; item 4) and the per-edit `tsc --noEmit` hook (item 5), but both live in settings files outside the repository (`~/.claude/settings.json` and `Cursor/.claude/settings.json`, `tasks/claude-code-audit-report.md` l.139-140), so the repository does not show whether they were removed.
 - **Repo-local skills.** Removed 2026-07-03/05 as duplicates of global copies (Inferred: moved up a layer, not dropped).
 
 ## Claims versus evidence

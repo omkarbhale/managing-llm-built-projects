@@ -134,7 +134,7 @@ Commit-message search `"remove backlog.md"` returned 478 commits, but nearly all
 
 ## Claims versus evidence
 
-- Author says: "nearly all of Backlog.md's own code is written by AI agents working through Backlog.md itself" (README.md@b52fc8b4). Backed: 585 files in backlog/completed and 92 in backlog/tasks; assignee fields across them are mostly agents (`@codex` 263, `@claude` 96+20, `@alex-agent` 40, `@antigravity` 18; awk over front matter). Commit trailers are sparse (24 Co-authored-by lines mentioning Claude), so the task files are the main evidence. 1,020 of 1,580 commits touch backlog/.
+- Author says: "nearly all of Backlog.md's own code is written by AI agents working through Backlog.md itself" (README.md@b52fc8b4). Backed: 585 files in backlog/completed and 91 task files in backlog/tasks; assignee fields across them are mostly agents (`@codex` 263, `@claude` 96+20, `@alex-agent` 40, `@antigravity` 18; awk over front matter). Commit trailers are sparse (24 Co-authored-by lines mentioning Claude), so the task files are the main evidence. 1,020 of 1,580 commits touch backlog/.
 - Author says: "one task = one context window = one PR. Diffs stay a size a human can actually read." Partly backed: Backlog.md's commit subjects carry one task ID each, but BACK-884 bundles "BACK-884 through BACK-897 and BACK-757" in one commit and BACK-899 touched 63 files (`git show --stat b2dbe163`).
 - Author says: humans "can read a screenful of task specs". Contradicted in heavy use: task notes run to many screens (OTGW TASK-3323, ai-sdlc AISDLC-1157).
 - Author says: three review checkpoints. Not enforced by the tool (#1302); adopters add hooks or evidence rules (OTGW CLAUDE.md "Done needs evidence").
