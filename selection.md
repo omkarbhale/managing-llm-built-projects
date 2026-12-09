@@ -15,12 +15,13 @@ A repository qualifies as a project to study when it is all four of these:
 
 Popularity alone never qualifies a repository. A repository also has to show something that manages the work: agent instruction files, plans, specs, trackers, status or decision documents, CI gates or review bots. Without that there is nothing to study.
 
-Four exceptions were studied on purpose and are marked below:
+Five exceptions were studied on purpose and are marked below:
 
 - Repositories named in the ask were studied whether or not they qualify.
 - One baseline that fails the long-lived criterion (`anthropics/claudes-c-compiler`) was studied, because many later projects copy its way of handing out work.
 - A few near-misses on size or age were studied for one specific practice. The row says which criterion they miss.
 - Packaged methods were examined separately, under `evidence/methods/`.
+- Second-round leads were chosen for one practice the first readers found unusually clear, mostly ways of checking a product against written intent. Some are teams or older projects that adopted agents late; each evidence file says how far its repository meets the criteria.
 
 ## The names in the ask
 
@@ -37,6 +38,8 @@ Five scouting passes ran in parallel on 2026-12-09, each from a different angle:
 3. **Packaged methods**: spec-driven kits, agent task trackers, memory-bank conventions, decision records and the other methods below, with an adoption count for each.
 4. **Course changes**: commits that delete or replace a method, or shrink an instruction file, plus published studies of instruction files.
 5. **Ambitious builds**: compilers, engines, simulators and ports where agents wrote a hard system and the repository documents how the work was organised.
+
+A second round came from the readers themselves: each reader listed leads, and the strongest 18 were read with the same brief (see "Round 2" below).
 
 About 250 repositories and sources were considered. About 200 were measured one by one with the API. Thousands more were screened in batches through code search. The GitHub search API was rate-limited throughout, so some measurements are from the latest 100 commits only. The rows say which.
 
