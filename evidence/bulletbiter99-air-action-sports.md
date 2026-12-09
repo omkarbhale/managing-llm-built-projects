@@ -227,7 +227,7 @@ Cost: banner maintenance in every sweep; readers must know which of several "STA
 
 ### Other: model fabrication in product content
 
-Distinct from P7 because the problem is invented facts, not a drift in features: testimonials, team members, prices, a policy credit, a nonexistent site name, a 4.9★ rating ("the fabricated homepage 4.9★ was removed", HANDOFF.md line 1038). These were found only when an audit compared copy to an operator-authored source (the ROE, production D1). Response: delete rather than fix, drive content from live data (`#425` "Home site cards driven by the sites API — the hardcoded mirror had drifted 4 ways"), and pin with tests (`tests/unit/worker/staticMeta.test.js`).
+Distinct from P7 because the problem is invented facts, not a drift in features: testimonials, team members, prices, a policy credit, a nonexistent site name, a 4.9★ rating ("the fabricated homepage 4.9★ was removed", HANDOFF.md line 1040). These were found only when an audit compared copy to an operator-authored source (the ROE, production D1). Response: delete rather than fix, drive content from live data (`#425` "Home site cards driven by the sites API — the hardcoded mirror had drifted 4 ways"), and pin with tests (`tests/unit/worker/staticMeta.test.js`).
 
 ### Other: production state changes under the agent
 
