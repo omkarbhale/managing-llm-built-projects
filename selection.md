@@ -108,6 +108,31 @@ These were found by searching for commits that delete or replace a method or shr
 |---|---|---|---|
 | anthropics/claudes-c-compiler | Fails long-lived: about three weeks of agent work. Studied because it is the reference design for file-based task claiming and an ideas backlog, which later projects copy. | Created 2026-02-04; 3,982 commits; agent author on 3,980 | `evidence/anthropics-claudes-c-compiler.md` |
 
+### Round 2: leads from the first readers
+
+The first readers named repositories that show one practice unusually clearly, mostly ways of checking a product against written intent. The strongest leads were read in a second round with the same brief. Numbers at selection are from the GitHub API on 2026-12-09 (default-branch commit count). Qualification is measured in each evidence file; several of these are teams or long-lived projects that adopted agents late, and the evidence file says so.
+
+| Repository | Why it is here | At selection | Evidence |
+|---|---|---|---|
+| Dicklesworthstone/beads_viewer | The owner's 'reality check': README promises become gap epics with a 'Done when' line and are re-scored. The closest real match found to the hypothesis (lead from the Beads method reader). | Created 2025-11-26; 2,527 commits; one person | `evidence/Dicklesworthstone-beads_viewer.md` |
+| gematik/zero-lab | Rules kept in docs; each gap between rules and code becomes a task (lead from the Backlog.md method reader). | Created 2024-02-26; 2,083 commits; organisation account | `evidence/gematik-zero-lab.md` |
+| Smana/cloud-native-ref | A verify-spec step and verification tables of design criterion against result (lead from the Superpowers method reader). Long-lived, moved into agent-era practice. | Created 2023-10-02; 4,567 commits | `evidence/Smana-cloud-native-ref.md` |
+| elie222/rakazo | VISION.md plus PRODUCT.md with a status line and known gaps per capability (lead from the Vision method reader). | Created 2026-08-13; 6,158 commits | `evidence/elie222-rakazo.md` |
+| Escherbridge/fractalengine | A doneness ledger, an accountability log and a nine-status scheme (lead from the Conductor method reader). | Created 2026-03-21; 1,673 commits | `evidence/Escherbridge-fractalengine.md` |
+| sirixdb/sirix | A pull-request template with a per-rule vision check and a contract class that gates merges, in a project started in 2012 (lead from the Vision method reader). | Created 2012-06-09; 5,408 commits | `evidence/sirixdb-sirix.md` |
+| aqm857886159/Nomi | A plan index with a seven-state status legend, a doc-status ratchet gate, a delivery ledger and direction checks (lead from the Superpowers method reader). | Created 2026-05-04; 14,949 commits | `evidence/aqm857886159-Nomi.md` |
+| lraulin/planner | About 215 specs and a 1,549-line roadmap ledger kept with Agent OS (lead from the Agent OS method reader). | Created 2026-07-26; 1,892 commits | `evidence/lraulin-planner.md` |
+| ZeromatterOSS/slug | One living plan as the scheduling ledger, compacted into archive indexes, with a status-checking script (lead from the research-plan-implement method reader). | Created 2026-05-12; 5,735 commits | `evidence/ZeromatterOSS-slug.md` |
+| Hexalith/Hexalith.EventStore | The heaviest BMAD use found, with a deferred-work ledger of about 7,000 lines (lead from the BMAD method reader). | Created 2026-02-11; 3,936 commits | `evidence/Hexalith-Hexalith.EventStore.md` |
+| rvdbreemen/OTGW-firmware | Decision records turned into CI checks, a shared instruction block guarded by a test, and a log of the maintainer's directives, in a project started in 2020 (lead from the decision-records and Backlog.md method readers). | Created 2020-10-25; 8,638 commits | `evidence/rvdbreemen-OTGW-firmware.md` |
+| Runfusion/Fusion | A 75 KB AGENTS.md, a flake register and frozen plan statuses: a counterexample case (lead from the compound-engineering method reader). | Created 2026-04-13; 14,466 commits | `evidence/Runfusion-Fusion.md` |
+| uzh-bf/klicker-uzh | Decision records, area guides and a lessons folder, with an explicit ban on index and log files, in a project started in 2017 (lead from the compound-engineering method reader). | Created 2017-05-16; 9,769 commits | `evidence/uzh-bf-klicker-uzh.md` |
+| quarto-dev/q2 | A tracker of about 3,000 items alongside about 2,000 plan files (lead from the Beads method reader). | Created 2025-12-04; 5,732 commits | `evidence/quarto-dev-q2.md` |
+| singlepagestartup/singlepagestartup | Adopted research-plan-implement in 2026 on a project started in 2023, with project-board status gates, per-issue logs and retros (lead from the research-plan-implement method reader). | Created 2023-02-13; 4,809 commits | `evidence/singlepagestartup-singlepagestartup.md` |
+| FHFHockey-dev/fhfhockey.com | Reconciliation documents between intent, status and code, plus task diaries (lead from the AI-dev-tasks method reader). | Created 2022-07-06; 4,837 commits | `evidence/FHFHockey-dev-fhfhockey.com.md` |
+| skyoxu/lastking | Intent turned into obligations, acceptance checklists and test references (lead from the Taskmaster method reader). Near-miss on size: read as a direct example of the hypothesis. | Created 2026-02-08; 588 commits | `evidence/skyoxu-lastking.md` |
+| TeFuirnever/Murmur | A vision document plus a full audit turned into backlog tasks that cite the audit (lead from the tasks-axi method reader). Near-miss on size: read as a direct example of the hypothesis. | Created 2026-05-10; 621 commits | `evidence/TeFuirnever-Murmur.md` |
+
 ## Packaged methods examined
 
 Each method is examined in its own repository and history, and also in real repositories that adopted it: when they added it, whether they kept it, and what it looks like in use.
@@ -156,7 +181,6 @@ One row per repository or group. The scout column names the pass that found it. 
 | andrew/git-pkgs | Archived after 3 weeks (156 commits); continued as git-pkgs/git-pkgs. | practitioners |
 | anthropics/claude-plugins-official | Hosts the official Ralph loop plugin; covered in evidence/methods/ralph-loop.md. | methods |
 | aomi-labs/aomi | Team of four or more (CeciliaZ030, arixon.eth, Han, h4n0); 30% marked. | github-signals |
-| aqm857886159/Nomi | Qualifies on the numbers; examined as a superpowers adopter in evidence/methods/superpowers.md rather than read on its own. | methods |
 | artifact-keeper/artifact-keeper-web | 0 trailers in the latest 100 commits. | github-signals |
 | aws/aws-emulator | Corporate project with no visible steering humans; about 7 weeks of public history. | ambitious-builds,practitioners |
 | aws/aws-emulator-evaluation-suite | Companion fidelity suite to aws/aws-emulator, with only 5 commits. Folded into the aws/aws-emulator entry. | ambitious-builds |
@@ -180,7 +204,6 @@ One row per repository or group. The scout column names the pass that found it. 
 | delightful-ai/beads-rs | Rich spec docs (SPEC.md, REALTIME_PLAN.md, CRDT_OVERHAUL.md, INVESTIGATION-*), but only 58 of 1570 commits marked (4%). Near-miss on evidence. | github-signals |
 | dfrojas/yubarta | Too small (88 commits); its switch from OpenSpec to decision records is examined in evidence/methods/openspec.md. | abandonment |
 | dibstern/conduit | Near-miss: solo, 6,525 commits, .beads, CONTEXT.md and GLOSSARY.md, but only 458 commits carry agent markers, so the model-written share is not shown. | github-signals |
-| Dicklesworthstone/beads_viewer | Same author and method as the three Dicklesworthstone repositories read; not read separately. | practitioners |
 | Dicklesworthstone/coding_agent_session_search | Same author and method as the three Dicklesworthstone repositories read; not read separately. | github-signals,practitioners |
 | Dicklesworthstone/frankenlibc | Same author and method as frankensqlite, which was read. | ambitious-builds |
 | Dicklesworthstone/frankenpandas | Same author and method as frankensqlite (read); only 7 of the latest 100 commits trailered. | ambitious-builds |
@@ -272,7 +295,6 @@ One row per repository or group. The scout column names the pass that found it. 
 | robertelee78/hf2q | Qualifies; not read separately. Its memory-bank use is examined in evidence/methods/memory-bank.md. | github-signals |
 | robertzengcn/aiFetchly | 6816 commits, solo, with .planning/.specify/.taskmaster, but only 676 marked (10%), and no in-repo statement found. Near-miss on model-written evidence. | github-signals |
 | roborev-dev/roborev | Same tool as kenn-io/roborev; authorship split among several people. | github-signals |
-| Runfusion/Fusion | Examined as a compound-engineering adopter in evidence/methods/compound-engineering.md. | methods |
 | rustyrazorblade/easy-db-lab | Human project since 2020; 1 of 100 commits carries a trailer. Spec Kit to OpenSpec migration (9f4732e0). | abandonment |
 | ruvnet/claude-flow | Renamed; read as ruvnet/ruflo. | github-signals,methods |
 | s0s0s0/Browser_GBA_Emulator | Fails long-lived: all work falls in February 2026. | ambitious-builds |
