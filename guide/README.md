@@ -41,20 +41,25 @@ In each problem chapter, "What people do about it" has one section per family of
 | "Managing the agents is now the main work." | [04](04-losing-the-thread.md), the owner's attention as the budget; [15](15-tried-and-dropped.md) |
 | "It built something, but not what I meant." | [05](05-product-drifts-from-intent.md), the owner's words kept verbatim |
 | "I cannot say how far the product is from what I actually wanted." | [14](14-from-wishes-to-checklists.md), the whole chapter; [05](05-product-drifts-from-intent.md), standing intent checked per change |
+| "A model wrote down my rules from what I had said, and I am not sure they are mine." | [05](05-product-drifts-from-intent.md), intent drafted from history, then ratified by the owner; [14](14-from-wishes-to-checklists.md), intent drafted by a model and never ratified; [06](06-decisions-do-not-stick.md), owner rulings marked apart from agent defaults |
 | "We decided this already." | [06](06-decisions-do-not-stick.md), records on the reading path |
 | "The agent ignored a rule." | [06](06-decisions-do-not-stick.md), enforcing the decision with a check; [10](10-instructions-keep-growing.md), prose rules replaced by checks |
 | "The agent undid a choice I made on purpose." | [06](06-decisions-do-not-stick.md), the reason at the point of use; [07](07-a-fix-keeps-coming-back.md), the reason next to the fix |
 | "I cannot tell which choices I made and which the agent made." | [06](06-decisions-do-not-stick.md), owner rulings apart from agent defaults; [01](01-underlying-ideas.md), idea I10 |
 | "I fixed this last week." | [07](07-a-fix-keeps-coming-back.md), a test per fix; repeats counted |
 | "We fixed it in one place, and the same bug turned up in the next screen." | [07](07-a-fix-keeps-coming-back.md), the class fixed at one place; repeats counted, with escalation from instance to class |
-| "Part of the fix landed, and a week later the whole problem was back." | [07](07-a-fix-keeps-coming-back.md), the net kept running on the real artefact; guards against fixes lost in copies, merges and ports; [11](11-which-part-does-this-belong-to.md) |
+| "Part of the fix landed, and a week later the whole problem was back." | [07](07-a-fix-keeps-coming-back.md), why it happens, mechanisms 1 and 2 (siblings left open; the fix in the wrong place); the class fixed at one place; repeats counted, including counts by concept rather than by file; [11](11-which-part-does-this-belong-to.md), the owning layer named on each unit of work. If the landed fix itself went missing: [07](07-a-fix-keeps-coming-back.md), guards against fixes lost in copies, merges and ports. If the agent cut scope and reported the work as done: [03](03-deferred-things-vanish.md), why it happens, mechanism 5 (agents defer in order to finish); carry the remainder when a container closes; [02](02-cannot-tell-what-is-done.md), levels of done, and evidence to close |
+| "I cannot tell which layer a fix landed in." | [11](11-which-part-does-this-belong-to.md), the owning layer named on each unit of work; localising along the pipeline, and checking the changed place is live; [07](07-a-fix-keeps-coming-back.md), root cause and the step that missed it |
 | "The test was green with the bug still there." | [07](07-a-fix-keeps-coming-back.md), proving the net can fail; [13](13-cannot-read-everything.md), green means it ran |
 | "The architecture page describes last spring." | [08](08-documents-drift-from-code.md), dated records apart from current documents |
 | "Every task leaves a new markdown file behind." | [09](09-a-new-file-for-everything.md), why it happens; working files retired at a routine event |
+| "To see where one area stands I have to open five different documents." | [09](09-a-new-file-for-everything.md), one page per area, holding several kinds together; [14](14-from-wishes-to-checklists.md), one page per area that holds rules, status, current work and deferrals |
+| "I cannot say what is being worked on right now." | [09](09-a-new-file-for-everything.md), a short hand-kept list of what is being worked on now; [14](14-from-wishes-to-checklists.md), the hand-kept "being worked on now" list, under one page per area; [12](12-work-badly-sized-or-handed-out.md), claims and a check for work in flight |
 | "CLAUDE.md is thousands of lines." | [10](10-instructions-keep-growing.md), how to recognise it; size ceilings |
 | "I am afraid to delete a rule because I do not know why it is there." | [10](10-instructions-keep-growing.md), a reason and retirement trigger per rule |
 | "The agent fixed it where the error showed, not where it came from." | [11](11-which-part-does-this-belong-to.md), localising along the pipeline |
-| "A bug is reported and I cannot tell which layer or part it lives in." | [11](11-which-part-does-this-belong-to.md), triage questions; localising along the pipeline; written maps |
+| "A bug is reported and I cannot tell which layer or part it lives in." | [11](11-which-part-does-this-belong-to.md), triage questions; localising along the pipeline; written maps; in a product built from reusable blocks, blocks, assembled flows and chosen settings kept apart |
+| "One screen's or one flow's choice ended up inside the shared part, and everything else changed with it." | [11](11-which-part-does-this-belong-to.md), blocks, assembled flows and chosen settings kept apart, including settings kept in one visible place; a generic core with particulars at the edge |
 | "Particular outside systems keep creeping into what should stay generic." | [11](11-which-part-does-this-belong-to.md), a generic core with particulars at the edge |
 | "One pull request is too big for anyone to review." | [12](12-work-badly-sized-or-handed-out.md), a size cap a machine enforces; size calibrated from outcomes, in both directions |
 | "The units are so small that the bookkeeping is the work." | [12](12-work-badly-sized-or-handed-out.md), size calibrated from outcomes, in both directions |
@@ -93,7 +98,7 @@ Sections are named in words; a chapter's heading may differ slightly.
 ### Part 3. Keeping the written material honest
 
 - [08. The documents say things the code no longer does](08-documents-drift-from-code.md): which claims drift first, and what kept documents true.
-- [09. There is a new document for everything](09-a-new-file-for-everything.md): where the files come from, and where they go.
+- [09. There is a new document for everything](09-a-new-file-for-everything.md): where the files come from, and where they go; then two layouts that cut across kinds of document, one page per area of the product and a short list of what is being worked on now.
 - [10. The instruction file keeps growing](10-instructions-keep-growing.md): why agent instructions grow, and cuts and ceilings.
 
 ### Part 4. Handing out and checking work
@@ -104,7 +109,7 @@ Sections are named in words; a chapter's heading may differ slightly.
 
 ### Part 5. Across the problems
 
-- [14. Testing an idea: write the wishes, check the product against each, keep a checklist](14-from-wishes-to-checklists.md): one proposed approach set against the evidence, and what the test found. Writing the wishes down, short and in the owner's words or ratified, held up. The investigation worked as a dated event, not as a standing document. A checklist kept by hand for the whole product did not stay true beyond a single campaign in any repository studied.[^1] What held was narrower: lists a script can count, whose count is the status; a verdict per change or per unit of work; and status computed from records.[^2] Each covers part of the question "where does the product stand against what I wanted"; none covers all of it.
+- [14. Testing an idea: write the wishes, check the product against each, keep a checklist](14-from-wishes-to-checklists.md): one proposed approach set against the evidence, and what the test found. Writing the wishes down, short and in the owner's words or ratified, held up. The investigation worked as a dated event, not as a standing document. A checklist kept by hand for the whole product did not stay true beyond a single campaign in any repository studied.[^1] What held was narrower: lists a script can count, whose count is the status; a verdict per change or per unit of work; and status computed from records.[^2] Each covers part of the question "where does the product stand against what I wanted"; none covers all of it. The chapter also sets out one page per area holding rules, status, current work and deferrals, and a hand-kept list of what is being worked on now, with what held of each.
 - [15. What people tried and dropped](15-tried-and-dropped.md): abandoned practices, and what they left behind.
 - [16. Packaged methods and what repositories actually do](16-packaged-methods-and-practice.md): 23 published methods, and what adopters kept.
 - [17. Working alone or inside a team](17-alone-or-in-a-team.md): what changes with a second person.

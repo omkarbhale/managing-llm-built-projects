@@ -113,6 +113,8 @@ Almost every repository studied writes decisions down somewhere. The problem is 
 
 **When it fails.** It helps most when agents run long without the owner and the owner can ratify in batches; it does little when the owner is the only worker.
 
+The same split between drafting and ratifying applies when a model drafts rules or intent from the owner's statements. Drafts the owner approved are in [Intent drafted from history, then ratified by the owner](05-product-drifts-from-intent.md#intent-drafted-from-history-then-ratified-by-the-owner); drafts nobody approved are in [Intent drafted by a model and never ratified](14-from-wishes-to-checklists.md#intent-drafted-by-a-model-and-never-ratified). Chapter 14 also sets out the open disagreement, under "Model-drafted intent: harmful, or fine once ratified?" in [Where the evidence disagrees or is thin](14-from-wishes-to-checklists.md#where-the-evidence-disagrees-or-is-thin).
+
 ### Explicit supersession, or one current statement with history in git
 
 **The idea.** When a decision changes, either the new record names what it replaces and the old one says so, or one living statement is edited in place and git holds the past.
