@@ -30,8 +30,8 @@ A Go CLI/daemon that puts a local git remote ("git push no-mistakes") in front o
 |---|---|---|
 | Large | 978 commits. 1,505 tracked files. 1,329 Go files with 397,614 lines, of which 847 test files hold 260,063 lines. 68 markdown files. The docs site content is 896 KB. 1,299 PRs (884 merged) and 582 issues. | `git rev-list --count HEAD`; `git ls-tree -r` plus `git cat-file -p \| wc -l` per pattern; search API `is:pr`, `is:pr+is:merged`, `is:issue` |
 | Long-lived | First commit 2026-04-04 ("Initial commit"), latest 2026-12-09. Every month has activity: Apr 237, May 69, Jun 75, Jul 91, Aug 121, Sep 150, Oct 164, Nov 65, Dec (9 days) 6. | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
-| Mostly model-written | Trailers are weak evidence. 314 of 978 commits carry any `Co-authored-by`, but 201 of those are `github-actions[bot]` on release commits. Only 117 non-bot commits carry a model or agent marker: 65 `gnhf #N:` overnight-agent commits plus 52 with Claude/Cursor/Copilot/firstmate/crewmate trailers. Strong evidence comes from elsewhere. 533 of 770 non-bot squash commits contain `no-mistakes(review\|document\|ci): ...` lines in their bodies, which are fix commits written by the pipeline's agents. 362 of 886 merged PRs came from `fm/...` branches, firstmate (the author's agent orchestrator) task branches: 142 of the owner's 336 merged PRs and many external ones. From Aug 19, 3,818 of the owner account's comments begin "Speaking as Kun's firstmate". | my classifier script `signals.sh` over `git log`; `grep -E '^\* no-mistakes\(\|^no-mistakes\('` on squash bodies; PR `head.ref` prefixes from the API; comment corpus |
-| One person or tiny team | One maintainer (`kunchenguid`: 339 + 88 = 427 commits under two identities). `github-actions[bot]` has 208 release commits. There are 132 author identities, 81 of them with a single commit. External contributors authored 340 merged PRs. From October the owner's own PRs nearly stop (Oct 5 merged, Nov 3, Dec 0) and external PRs dominate (Oct 126 merged). | `git shortlog -sne HEAD`; PR list by author and month |
+| Mostly model-written | Trailers are weak evidence. 314 of 978 commits carry any `Co-authored-by`, but 201 of those are `github-actions[bot]` on release commits. Only 117 non-bot commits carry a model or agent marker: 65 `gnhf #N:` overnight-agent commits plus 52 with Claude/Cursor/Copilot/firstmate/crewmate trailers. Strong evidence comes from elsewhere. 523 of 770 non-bot squash commits contain `no-mistakes(review\|document\|ci): ...` lines in their bodies, which are fix commits written by the pipeline's agents. 362 of 886 merged PRs came from `fm/...` branches, firstmate (the author's agent orchestrator) task branches: 142 of the owner's 336 merged PRs and many external ones. From Aug 19, 3,818 of the owner account's comments contain "Speaking as Kun's firstmate" (3,440 begin with it). | my classifier script `signals.sh` over `git log`; `grep -E '^\* no-mistakes\(\|^no-mistakes\('` on squash bodies; PR `head.ref` prefixes from the API; comment corpus |
+| One person or tiny team | One maintainer (`kunchenguid`: 339 + 88 = 427 commits under two identities). `github-actions[bot]` has 208 release commits. There are 132 author identities, 82 of them with a single commit. External contributors authored 342 merged PRs (PR list; the search API reports 340). From October the owner's own PRs nearly stop (Oct 5 merged, Nov 3, Dec 0) and external PRs dominate (Oct 129 merged). | `git shortlog -sne HEAD`; PR list by author and month |
 
 Verdict: large yes. Long-lived borderline: 8 months, continuous. Mostly model-written yes by pipeline and firstmate evidence, though not by trailers. Tiny team partly: one maintainer, who from September acts mostly through an agent persona, plus a large crowd of drive-by contributors who themselves mostly arrive through agents and the gate.
 
@@ -101,14 +101,14 @@ No PR template, no issue templates, no ROADMAP/TODO/STATUS file, and no ADR dire
   - Field reports and feature requests filed as issues by users. Only 6 of the 582 issues were filed by the owner.
   - External PRs, usually opened by contributors' own agents through `git push no-mistakes`. Many use firstmate `fm/` branches too: Azd325 43, WTF-Am-ID 34, tiago-peixoto 22.
   - The owner's own tasks, run by firstmate on `fm/nm-<slug>-<suffix>` branches (for example `fm/nm-agentsmd-trim-r1`, `fm/nm-vision-linear-land-r1`). Each PR body opens with `## Intent` quoting the owner's instruction verbatim.
-  - Before June, the owner pushed directly. There are 82 non-PR commits in April, including the 65 `gnhf #N` overnight-loop commits on 2026-04-09.
+  - Before June, the owner pushed directly. There are 86 non-PR commits in April, including the 65 `gnhf #N` overnight-loop commits on 2026-04-09.
 - Triage (from 2026-08-19): every issue and PR gets a firstmate comment "Speaking as Kun's firstmate: ...". It carries:
   - verification against a named `main` SHA, with file:line citations;
-  - a contract class: `restore` (put back promised behaviour), `opt-in` (new behaviour behind configuration), or `new-default` (changes what an unconfigured run does). Counts over all comments: 1,256 / 750 / 625, plus 42 `cannot-tell`;
+  - a contract class: `restore` (put back promised behaviour), `opt-in` (new behaviour behind configuration), or `new-default` (changes what an unconfigured run does). Counts over all comments (first `contract=` value in each triage-marker comment): 1,269 / 755 / 625, plus 42 `cannot-tell`;
   - a VISION.md "per-rule" alignment verdict (aligns / does not align / cannot tell);
   - an HTML marker such as `<!-- triage: 2026-12-08T21:47:06Z outcome=ready-for-pr kind=bug contract=restore main=e7ecb1bf -->`.
-- Outcome counts: `ready-for-pr` 1,276, `existing-pr` 343, `waiting-author` 318, `held-captain-decision` 314, `waiting-ci` 241, `merged` 232, `closed-stale-*` 117, plus a long tail of about 200 ad-hoc outcome spellings.
-- Sizing and handing out: a `ready-for-pr` issue gets a narrow shape back. Issue #1894: "you're welcome to open your fork's fix as a PR, the narrow shape you described ... A regression test that pins `--run <id>` in the marker would be great. Please raise it via `git push no-mistakes`" (https://github.com/kunchenguid/no-mistakes/issues/1894). Work is handed to the community rather than done in-house: 184 open issues carry `ready-for-pr` at HEAD.
+- Outcome counts: `ready-for-pr` 1,276, `existing-pr` 343, `waiting-author` 320, `held-captain-decision` 313, `waiting-ci` 241, `merged` 232, `closed-stale-*` 117, plus a long tail of about 200 ad-hoc outcome spellings.
+- Sizing and handing out: a `ready-for-pr` issue gets a narrow shape back. Issue #1894: "you're welcome to open your fork's fix as a PR, the narrow shape you described ... A regression test that pins `--run <id>` in the marker would be great. Please raise it via `git push no-mistakes`" (https://github.com/kunchenguid/no-mistakes/issues/1894). Work is handed to the community rather than done in-house: 184 open items (183 issues, 1 PR) carry `ready-for-pr` at HEAD.
 - Gates before merge:
   - the local pipeline (review, test with "live validation" scenarios, document, lint);
   - the required check "PR must be raised via no-mistakes";
@@ -158,7 +158,7 @@ Unit of work 2 (owner intent, then a decision, then a VISION change, then enforc
   - Outcome vocabulary drift: more than 200 distinct `outcome=` spellings, such as `held-captain-decision`, `captain-hold`, `hold-captain`, `captain-flag-hold`, `held-captain-decision-with-`.
   - Inferred: the markers are meant to be machine-read by firstmate, but the free-form values make aggregate queries unreliable.
 - Where it breaks: the "where things stand" view lives outside the repository, in firstmate's state. The repo has no file a newcomer can open to see the backlog shape. I had to reconstruct it from 5,706 comments.
-- Problem visible: yes. The release PR #1717 has sat unmerged since 2026-11-05 while 46 commits landed (`git log --since=2026-11-05 | wc -l`), and nothing in the repo records why.
+- Problem visible: yes. The release PR #1717 has sat unmerged since 2026-11-05 while 43 commits landed after the 1.111.0 release commit (`git rev-list --count 13b991ee..d456048c`), and nothing in the repo records why.
 
 ### P2 A fix keeps coming back
 - What they do:
@@ -179,7 +179,7 @@ Unit of work 2 (owner intent, then a decision, then a VISION change, then enforc
   - Stale items are closed: `closed-stale-*` 117.
 - Evidence:
   - 90 items have been held for a captain decision. Only about 10 ended in merged, closed or superseded.
-  - 364 restamp comments; one item, #1215, was re-stamped 12 times from 2026-10-01 to 2026-11-30. The oldest hold still open is #890, held since 2026-08-29 (jq over the corpus).
+  - 364 captain-hold marker comments across those 90 items, so about 274 restamps after each item's first hold; one item, #1215, carries 12 hold markers (11 restamps) from 2026-10-01 to 2026-11-30. The oldest hold still open is #890, held since 2026-08-29 (jq over the corpus).
   - In code, `internal/pipeline/steps/review.go:260` reads "TODO(intent-conformance-C, HELD): add the deterministic, zero-LLM net-deleted-author-lines git-diff backstop ... Held pending a scope decision." It was added 2026-07-11 in `5b0cb40c` (#448) and is still present. Its premise, a deterministic guard, was ruled out by VISION's 2026-09-25 "Neither a deterministic boundary ... nor a rigid guard bolted on after it belongs in the gate". Inferred: a decision settled the deferred item, but no one went back to delete the deferral.
   - `.agent/exec-plans/tech-debt-tracker.md` ("Accumulated tech debt from exec-plans. Review before starting new plans.") holds an empty table. It came in with a contributor's plan on 2026-08-21 and was never used.
 - Problem visible: yes. Deferrals do not vanish, because firstmate re-stamps them. They accumulate instead.
@@ -258,7 +258,7 @@ Unit of work 2 (owner intent, then a decision, then a VISION change, then enforc
   - The `jev` tombstone exists.
   - `.claude/skills` is a symlink to `../.agents/skills`.
   - Go 1.25 (`go.mod`) matches CONTRIBUTING.
-- Documentation churn caused by agents was measured and acted on. `.agents/skills/documentation-guidance/SKILL.md` line 23: "Do not reintroduce exhaustive-corpus-sweep language; it caused doc commits in 90 of 121 audited PRs" (policy introduced in #444, `48bd29f6`, 2026-07-10).
+- Documentation churn caused by agents was measured and acted on. `.agents/skills/documentation-guidance/SKILL.md` line 26: "Do not reintroduce exhaustive-corpus-sweep language; it caused doc commits in 90 of 121 audited PRs" (policy introduced in #444, `48bd29f6`, 2026-07-10).
 
 ### P9 Work is badly sized or handed out
 - What they do:
@@ -283,9 +283,9 @@ Unit of work 2 (owner intent, then a decision, then a VISION change, then enforc
   - #1198's PR body itself says "🚨 High: ... it still omits safety constraints". The PR merged 50 minutes after opening, so a high-risk flag from the pipeline did not block a merge.
 
 ### P11 Overwhelm over time
-- What they do: from 2026-08-19 the owner delegates almost all project communication to the firstmate persona. Owner comments that are not firstmate: 25 in Aug, then 4 per month. The owner's role becomes "captain", reserved for `new-default` decisions.
+- What they do: from 2026-08-19 the owner delegates almost all project communication to the firstmate persona. Owner comments that do not mention firstmate: 25 in Aug, 4 in Sep, 4 in Oct, none in Nov or Dec. The owner's role becomes "captain", reserved for `new-default` decisions.
 - Evidence the human is the bottleneck:
-  - 67 open items whose latest marker is `held-captain-decision`, with 364 restamps.
+  - 67 open items whose latest marker is `held-captain-decision`; 364 captain-hold marker comments in all (about 274 of them restamps).
   - Owner-authored PRs fell from 40–49 per month (Jul–Sep) to 5 (Oct), 3 (Nov) and 0 merged (Dec).
   - The release PR has been unmerged since 2026-11-05.
   - Earlier triage tools came and went: manual replies (Apr–Jun); "wheelhouse" reminder markers (66 comments, 2026-07-04 to 2026-08-11); `ezoss/*` labels (6 items); firstmate markers (Aug 19 on).
@@ -328,7 +328,7 @@ Found, and in active use, in a split form.
 4. How well it worked.
    - It works as a filter on incoming change. Out-of-vision features are refused with quoted text. Settled design questions (deterministic guards, backwards loops, durable skip config) stay settled.
    - It also gives contributors a predictable contract ("Contract-class: restore" means mergeable without the captain).
-   - It fails where it routes to the human: 90 captain holds, 364 restamps.
+   - It fails where it routes to the human: 90 captain holds, 364 hold marker comments (about 274 restamps).
    - Small side effects: the R-numbering leaked into code comments and went stale (P8), and the outcome vocabulary sprawled (P1).
 5. Over time.
    - Pre-VISION, manual triage (Apr–Jul).
@@ -443,7 +443,7 @@ AGENTS.md size history (`git log --format=%h -- AGENTS.md`, `git show <c>:AGENTS
 ## Claims versus evidence
 
 - Author says (VISION line 82): "Every change to this repository must pass through its own gate". Partly backed:
-  - Contributors are gated by a required check, and 533/770 non-bot commits carry pipeline fix commits.
+  - Contributors are gated by a required check, and 523/770 non-bot commits carry pipeline fix commits.
   - But the owner's login is exempt since #1158, and 6 direct non-PR commits by contributors landed on 2026-08-20/21 (Bo, Tom Maffia, Andrew Kim, deeto15, Matthias, Eeshaan Sarda; for example `4c58ac33`, `132fb103`). Inferred: these were rebased or squashed in by the maintainer.
 - Author says (AGENTS.md line 96): "Prefer rewriting or pruning existing entries over appending new ones". Not backed. AGENTS.md has tripled since the last prune, entirely through appends.
 - Author says (VISION line 29): "The human owns ... the merge decision". Partly backed; merges of restore and opt-in PRs are by the firstmate persona.
@@ -478,7 +478,7 @@ AGENTS.md size history (`git log --format=%h -- AGENTS.md`, `git show <c>:AGENTS
 - VISION.md@d456048c line 44: "Neither a deterministic boundary on what a step may touch nor a rigid guard bolted on after it belongs in the gate ... when a step still errs despite what it was told, the answer is better context and instruction for that step and a PR that shows the human what it did."
 - VISION.md line 31: "Every judgment has exactly one owner: when two mechanisms would judge the same question, they are reconciled into one, never stacked on top of each other."
 - Triage comment, https://github.com/kunchenguid/no-mistakes/pull/1128#issuecomment-5764565477: "This is a **captain-decision hold — waiting on the captain, NOT on the author.** ... **contract=new-default** — bug-fix / VISION motive does not turn that into restore. **No auto-merge. Not rebasing while flagged.**"
-- `.agents/skills/documentation-guidance/SKILL.md` line 23: "Do not reintroduce exhaustive-corpus-sweep language; it caused doc commits in 90 of 121 audited PRs."
+- `.agents/skills/documentation-guidance/SKILL.md` line 26: "Do not reintroduce exhaustive-corpus-sweep language; it caused doc commits in 90 of 121 audited PRs."
 - `workflow_release_pr_ci_exclusions_test.go` lines 14-20: "TestPullRequestWorkflowsExcludeReleasePleaseOutputs is the drift check for the release-please zero-run path filter ... adding an extra-files entry ... without updating the workflows fails CI."
 - PR #691 Intent: "Do not merge, append, partially edit, reword, reformat, re-wrap, or otherwise improve the approved text ... If validation would require changing the approved VISION wording itself, do not change it; escalate to firstmate instead."
 

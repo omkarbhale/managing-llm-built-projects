@@ -38,7 +38,7 @@ Verdict: qualifies on all four criteria (large, ~10 months, majority agent-writt
 | Agent instructions | `AGENTS.md` | Only in-repo instruction file: rules, toolchain, testing, doctor, product reference, beads/bv/UBS/RCH/cass tool docs | 1,420 lines, 74,768 bytes | 2026-02-05 `213eac77` | 2026-12-03 `d80f98d5` | Agents (trailered) + owner | Yes (87 commits) |
 | Suite-wide rules (external) | `/data/projects/AGENTS.md` (not in repo) | "Named Reward-Hacking Patterns", "Work-Graph Discipline" referenced by RULE 0.5 | unknown | referenced since 2026-09-22 `201ccb93` | — | owner | Not verifiable |
 | Issue tracker | `.beads/issues.jsonl` (+ `beads.base.jsonl` identical copy, `config.yaml`, `metadata.json`) | `br` (beads_rust) work graph: 2,919 records | 11.4 MB | 2026-02-05 | 2026-12-07 `9295184d` | Agents via `br` (`created_by`: "ubuntu" 2,405, "jemanuel" 141, codex 69, agent names) | Yes (1,771 commits touch it) |
-| Feature-parity ledger | `FEATURE_PARITY.md` (+ drifted copy `docs/planning/FEATURE_PARITY.md`) | Python→Rust parity: feature, status, evidence path | 150 lines, 90 rows | 2026-02-05 | 2026-08-23 `819ed5e0` | Agents | Effectively frozen since 2026-02-09 |
+| Feature-parity ledger | `FEATURE_PARITY.md` (+ drifted copy `docs/planning/FEATURE_PARITY.md`) | Python→Rust parity: feature, status, evidence path | 150 lines, 98 status rows | 2026-02-05 | 2026-08-23 `819ed5e0` | Agents | Effectively frozen since 2026-02-09 |
 | Port plan | `PLAN_TO_PORT_MCP_AGENT_MAIL_TO_RUST.md` (+ copy) | Phases, deliverables, non-negotiables | 224 lines | 2026-02-05 | 2026-05-20 | Agents | Historical (banner 2026-04-18) |
 | Legacy spec | `EXISTING_MCP_AGENT_MAIL_STRUCTURE.md` (+ copy) | Full extraction of the Python implementation | 2,683 lines | 2026-02-05 | 2026-09-02 | Agents | Rarely |
 | Architecture | `PROPOSED_ARCHITECTURE.md`, `SYNC_STRATEGY.md` (+ identical copies) | Crate design; DB/archive consistency contract | 337, 179 lines | 2026-02-05 | 2026-05-20 | Agents | No |
@@ -105,7 +105,7 @@ Problem visible: yes (#406, #349, GH#203 revert chain).
 
 ### P3 Deferred things vanish
 What they do: "Landing the Plane" requires "File issues for remaining work" at the end of every session (AGENTS.md@5ba7865e:1352-1362). Deferred features get their own spec (`docs/SPEC-browser-parity-contract-deferred.md`) and are listed in AGENTS.md "Documentation". Decision beads force a choice (`br-il53l.1` "DECISION: WASM frontend — ship-it or retire-it"). Reality checks look for gaps that have no bead (`NO_BEAD`).
-Evidence: the Dec 7 check found "completing all 93 existing open/in-progress/blocked beads as written would STILL leave 12 concrete, verified gaps uncovered" (BRIDGE_PLAN:9). Close reasons in beads: 28 mention "defer", 25 "follow-up", 80 "stale", 34 "duplicate", 18 "supersed" (jq over `close_reason`). 208 tombstones, 206 of them "rebuild: not in JSONL" (records lost in a database rebuild). Long-open deferred decisions: `br-ajiq8` "decide the Python repo cutover" open since 2026-09-02; `br-95spu` crates.io decision open since 2026-09-02; `br-kp1in.27` repo detritus open since 2026-09-23.
+Evidence: the Dec 7 check found "completing all 93 existing open/in-progress/blocked beads as written would STILL leave 12 concrete, verified gaps uncovered" (BRIDGE_PLAN:9). Close reasons in beads: 28 mention "defer", 25 "follow-up", 80 "stale", 34 "duplicate", 18 "supersed" (jq over `close_reason`). 208 tombstones, 206 of them with `delete_reason` "rebuild: not in JSONL", all deleted by `br-rebuild` on 2026-04-03 (inferred: records lost in a database rebuild). Long-open deferred decisions: `br-ajiq8` "decide the Python repo cutover" open since 2026-09-02; `br-95spu` crates.io decision open since 2026-09-02; `br-kp1in.27` repo detritus open since 2026-09-23.
 Cost: the gap hunt itself (unit 2).
 Where it breaks: items needing a human decision (RULE 1 approval, cutover) sit open for months. Items fixed in passing are not closed.
 Problem visible: yes. The reality check exists because gaps escaped the tracker; tombstones show records lost.
@@ -141,7 +141,7 @@ Evidence of drift I verified:
 - 14 root-vs-`docs/` duplicate pairs: 8 differ, 6 identical (`diff -q`). This matches the Dec 7 claim "14 duplicate root-vs-`docs/` MDs (8 drifted)". `TODO.md` 1,481 vs 176 lines; `RECOVERY_RUNBOOK.md` 201 vs 403; both runbooks edited after the split (root 6 commits, docs 9, only 2 in common since 2026-05-21).
 - `FEATURE_PARITY.md` "34 of 37 tools" vs 47 tools; the ledger is not in the doc-consistency guard's file list (doc_consistency.rs:8-16).
 - `docs/VERIFICATION_COVERAGE_LEDGER.md` calls `mcp-agent-mail-agent-detect` "since-removed", yet `crates/mcp-agent-mail-agent-detect/` is still tracked (not a workspace member).
-- AGENTS.md:1201-1206 tells agents RCH "fails open — builds run locally", while RELEASE_CHECKLIST.md demands "strict RCH execution". Not a contradiction for local work, but two policies.
+- AGENTS.md:1209 tells agents RCH "fails open — builds run locally", while RELEASE_CHECKLIST.md demands "strict RCH execution". Not a contradiction for local work, but two policies.
 Cost: dozens of "docs: fix stale counts" commits (e.g. `9f264c3e`, `a54fd957`, `fe87139a`, `f6e0738e`).
 Where it breaks: the guard only covers counts in two files. Prose claims and duplicated files drift.
 Problem visible: strongly yes.
@@ -167,8 +167,8 @@ Where it breaks: RULE 1 (no deletion without written permission) plus "append ..
 Problem visible: yes.
 
 ### P12 Document sprawl
-What they do: an "No File Proliferation" rule for code (AGENTS.md:167-178); `docs/INDEX.md` (2026-06-03) that classifies `docs/planning/` as historical; the 2026-05-05 cleanup `6e039295` "clean up committed detritus", which moved the 13 planning files into `docs/planning/`, VISION/RECOVERY_RUNBOOK into `docs/`, and deleted logs, binaries and UBS dumps; `809953b7` (2026-02-22) deleting 13 `GEMINI_*.md` "ephemeral" review files created 2026-02-16 (`0bdc0081`).
-Evidence: on 2026-05-20, `b14cd11a` re-added all 13 root files ("Bring the previously-untracked design corpus ... under version control"), creating the 14 duplicate pairs. 175 Markdown files at HEAD; Markdown added per month: Feb 66, Mar 9, Apr 75, May 17, Jun 8, Aug 1, Sep 3, Oct 4, Nov 11. `docs/` has 25 `SPEC-*`, 7 `INCIDENT_*`, dated audits, per-issue evidence dirs.
+What they do: an "No File Proliferation" rule for code (AGENTS.md:167-178); `docs/INDEX.md` (2026-06-03) that classifies `docs/planning/` as historical; the 2026-05-05 cleanup `6e039295` "clean up committed detritus", which moved 12 planning files (including `UPGRADE_LOG.md`) into `docs/planning/`, VISION/RECOVERY_RUNBOOK into `docs/`, and deleted logs, binaries and UBS dumps; `809953b7` (2026-02-22) deleting 13 `GEMINI_*.md` "ephemeral" review files created 2026-02-16 (`0bdc0081`).
+Evidence: on 2026-05-20, `b14cd11a` re-added 13 of the moved files at root ("Bring the previously-untracked design corpus ... under version control"), creating 13 of the 14 duplicate pairs (root `UPGRADE_LOG.md` came back on 2026-05-14 in `033c688b`). 175 Markdown files at HEAD; Markdown added per month: Feb 66, Mar 9, Apr 75, May 17, Jun 8, Aug 1, Sep 3, Oct 4, Nov 11. `docs/` has 25 `SPEC-*`, 7 `INCIDENT_*`, dated audits, per-issue evidence dirs.
 Where it breaks: `docs/INDEX.md` says planning is "historical context", yet the active reality-check log lives at `docs/planning/BRIDGE_PLAN_2026-09-01.md` and root `TODO.md` is an active session log.
 Problem visible: strongly yes. The repo's own reality check lists it (goal 28 `PARTIAL`).
 
@@ -334,4 +334,4 @@ How it is (not) kept small: the counts are test-guarded rather than removed. The
 - The Python original was inspected only via API; the scout's "897 commits" and "trailers on 67 of the latest 100" were not verified.
 - Beads `created_by: "ubuntu"` (2,405) hides which agent created most beads.
 - I did not count how many reality-check gap beads were later closed versus left open across all checks; I sampled only the Dec 7 set (12 open at HEAD, at least 3 fixed in code).
-- 206 tombstones "rebuild: not in JSONL" suggest records lost in a beads rebuild; the date and extent of the loss were not traced.
+- 206 tombstones "rebuild: not in JSONL" (all `deleted_by: br-rebuild`, 2026-04-03) suggest records lost in a beads rebuild; the extent of the loss (whether the records survive elsewhere) was not traced.

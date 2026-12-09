@@ -64,9 +64,9 @@ Verdict: qualifies on all four criteria. It is large, long-lived (2012 to 2026),
 | PR template (upper case) | .github/PULL_REQUEST_TEMPLATE.md | An older generic template that points to the other one for the Vision check | 48 lines | 2026-06-01 `90d13d866` | 2026-11-23 | Claude, then agents | Collision reported in #1421, still open |
 | Issue templates | .github/ISSUE_TEMPLATE/{bug_report,feature_request}.md, config.yml; root ISSUE_TEMPLATE.md | Generic templates | 20 bytes (root) | 2018 / 2019 / 2026-06-01 | 2019 / 2026-06-01 | Human (old) | Not adapted to spec-first. Issue #1421 mentions "the issue template proposed in this batch", which does not exist at HEAD |
 | Contributing | CONTRIBUTING.md | Build, branch, spec/mutation/lesson duties, DCO | 195 lines | 2018-04-10 | 2026-12-06 | Owner, then agents | Yes |
-| Postmortems | docs/postmortems/*.md + TEMPLATE.md | One root-cause write-up per bug | 199 non-evidence files | 2026-11-14 | 2026-12-06 | Agents | Yes, about 10 a day |
-| Lessons | docs/LESSONS.md + docs/lessons.d/ fragments | A table of failure → "apply next time" → evidence | 394 lines (66 rows) + 97 uncollected fragments | 2026-11-14 / 2026-11-23 | 2026-12-05 | Agents | Yes |
-| Changelog | CHANGELOG.md + changelog.d/ fragments | Release notes. Fragments are collected at release | 572 lines + 49 fragments | 2026-03-21 / 2026-11-23 | 2026-11-23 | Agents | Fragments accumulate; no release since beta7 |
+| Postmortems | docs/postmortems/*.md + TEMPLATE.md | One root-cause write-up per bug | 199 non-evidence files (198 postmortems plus TEMPLATE.md) | 2026-11-14 | 2026-12-06 | Agents | Yes, about 10 a day |
+| Lessons | docs/LESSONS.md + docs/lessons.d/ fragments | A table of failure → "apply next time" → evidence | 394 lines (66 rows) + 96 uncollected fragments (plus a README) | 2026-11-14 / 2026-11-23 | 2026-12-05 | Agents | Yes |
+| Changelog | CHANGELOG.md + changelog.d/ fragments | Release notes. Fragments are collected at release | 572 lines + 48 fragments (plus a README) | 2026-03-21 / 2026-11-23 | 2026-11-23 | Agents | Fragments accumulate; no release since beta7 |
 | Mutation dispositions | .github/mutation-dispositions.toml, mutation-test-associations.toml | Reviewed per-mutant equivalence records, machine-checked by CI | 1,162 lines, 64 `[[mutant]]` | 2026-11-21 `c0dbcce4f` | 2026-12-06 | Agents | Yes, 18 commits |
 | Evidence and gate scripts | .github/scripts/{pr_mutation,evidence_manifest,fail_before,changelog_fragments,private_text_gate,dco_signoff}.py + tests | CI gates over process artefacts | 6 scripts, 9 test files | 2026-11-14 to 2026-12-06 | 2026-12-06 | Agents | Yes |
 | Private-text gate | .github/private-text-terms.txt + PTG-101..108 | Refuses home paths, a top-level `data/` directory and agent-tooling vocabulary in PR diffs, titles and bodies | 18 lines (4 terms) | 2026-12-04 (#1535) | Same | Agents | New |
@@ -142,7 +142,7 @@ It also carries an `Evidence class` (code+test / code-only / doc-only) and a `Ga
 - **Problem visible?** Yes, in the pre-spec era. docs/CAMPAIGN_PROGRESS.md@9ec118beb lines 36-44: "**CORRECTION (user, same day).** An earlier revision of this file claimed blocker 2 was closed. That claim was WRONG and has been withdrawn." The progress log overstated done-ness and the human caught it.
 
 ### P2 A fix keeps coming back
-**What they do:** "Every bug needs a root-cause write-up, a regression test and a lesson" (AGENTS.md@9ec118beb lines 11-12). The postmortem TEMPLATE's load-bearing field is "Why tests missed it" (docs/DEVELOPMENT.md lines 413-418: "say which layer should have caught it"). Other measures:
+**What they do:** "Every bug needs a root-cause write-up, a regression test and a lesson" (AGENTS.md@9ec118beb lines 11-12). The postmortem TEMPLATE's load-bearing field is "Why tests missed it" (docs/DEVELOPMENT.md@9ec118beb lines 422-427: "say which layer should have caught it"). Other measures:
 - `fail_before.py` proves mechanically that a regression test fails at the merge base (CONV-308, added by #1550 on 2026-12-06).
 - Lessons are extended rather than duplicated when a failure mode recurs (docs/LESSONS.md lines 3-6).
 - A changed-line PIT mutation lane runs, and work-budget tests turn "more work for the same answer" into a failure (docs/VERIFICATION.md lines 116-130).
@@ -153,7 +153,7 @@ It also carries an `Evidence class` (code+test / code-only / doc-only) and a `Ga
 - Hot spots: since 2026-01-01, NodeStorageEngineWriter.java was touched by 33 fix commits, KeyValueLeafPage.java by 26 and PageKind.java by 25.
 - 630 commit messages in 2026 match revert, regress, again, still and similar. Genuine reverts are few: `23112c848` 2026-09-09 "Revert generic grouping mechanism after paired negative result"; `b9b506a98` 2026-08-23 "Revert the projection ordering rework…"; `93d0885c0` 2026-05-24.
 
-**Cost:** about 10 postmortems a day. 350 postmortem-directory files were added from 2026-11-14 to 2026-12-06 (including evidence JSON), 199 non-evidence files at HEAD, plus 97 lesson fragments. Lesson rows grow into paragraphs, for example the "lost-spine" row in docs/LESSONS.md.
+**Cost:** about 10 postmortems a day. 350 postmortem-directory files were added from 2026-11-14 to 2026-12-06 (including evidence JSON), 199 non-evidence files at HEAD (198 postmortems plus TEMPLATE.md), plus 96 lesson fragments. Lesson rows grow into paragraphs, for example the "lost-spine" row in docs/LESSONS.md.
 
 **Where it breaks:** the lessons file is append-and-extend. Nothing shows a lesson being read before a change. It is not loaded into AGENTS.md. Inferred: lessons reach agents only through review rounds.
 
@@ -422,7 +422,7 @@ Command: `for c in $(git log --format=%h -- AGENTS.md); do git show $c:AGENTS.md
 | Force-tracked replay scratch under build/replay | — | 2026-10-22 | Evidence moved out of build output | "Move replay benchmark evidence out of Gradle build output" | `2d067f1b5` (#1310) |
 | Task-data dumps under top-level `data/` and agent PR-body files | 2026-11-23 (#1353) | 2026-12-04 | docs/postmortems/evidence/, docs/async-commit-failure-design.md, and the PTG-102 gate refusing new `data/` files | "text from the machines and the development tooling it was written on" | `fb9ca8ad3` (#1535) |
 | Free-text mutation justifications in PRs | 2026-11-14 | 2026-11-21 | Machine-checked `[[mutant]]` disposition records | "a free-text justification in a PR could not be read by CI" | spec/RETIRED.md CONV-103 row; #1466 |
-| Appending directly to CHANGELOG.md and LESSONS.md | 2026-03 / 2026-11-14 | 2026-11-23 | Fragment directories | "turn each merge into a rebase for every other open pull request" | DEVELOPMENT.md §9 |
+| Appending directly to CHANGELOG.md and LESSONS.md | 2026-03 / 2026-11-14 | 2026-11-23 | Fragment directories | "turn each merge into a rebase for every other open pull request"; the adopting commit names the conflicts: "PR 1475 conflicted only in docs/LESSONS.md, PR 1480 twice in CHANGELOG.md" | DEVELOPMENT.md §9; `d879d2b62` (#1486) |
 | Localized HOT writer patches (Stage G, 11 attempts) | 2026-05 | 2026-05-20 (approx.) | A structural "single-path" redesign | "cannot be fixed via localized patches in the existing writer architecture" | docs/HOT_FIX_DESIGN_V2.md §1 |
 | Separate `/diff?format=tree` (SRV-1) | 2026-11-28 issue | 2026-11-28 decision | `diffAgainst` on the existing read | Maintainer: "Just as the other views work. Yes" | https://github.com/sirixdb/sirix/pull/1552 (issues left open) |
 | The old generic PR template as the primary template | 2026-06-01 | Superseded 2026-11-14 but not deleted | The lower-case template | Collision (#1421 open) | Both files at HEAD |
@@ -441,7 +441,7 @@ Command: `for c in $(git log --format=%h -- AGENTS.md); do git show $c:AGENTS.md
 
 ## Costs, limits, and what does not transfer
 
-- **Suits:** a correctness- and performance-critical engine with a persistent format, where "a page written wrong today is still read years later" (DEVELOPMENT.md line 3). The owner here is an expert who can answer precise option questions and can afford heavy CI: PIT lanes, a cross-platform matrix, nightly benchmarks. Requirement IDs, mutation dispositions and work budgets work because behaviour is precisely specifiable: bytes, results, counted work.
+- **Suits:** a correctness- and performance-critical engine with a persistent format, where "a page written wrong today is still being read in five years" (DEVELOPMENT.md line 4). The owner here is an expert who can answer precise option questions and can afford heavy CI: PIT lanes, a cross-platform matrix, nightly benchmarks. Requirement IDs, mutation dispositions and work budgets work because behaviour is precisely specifiable: bytes, results, counted work.
 - **Cost:**
   - Process artefacts dominate merged changes: since 2026-11-14, 83 of 98 first-parent commits touch spec/, postmortems, lessons, changelog, process docs or .github.
   - Doc, md and toml lines changed: 45,997, against 238,571 other lines (`git log --first-parent --numstat`, classified by path).

@@ -21,13 +21,13 @@ A local-first Go archive (daemon, CLI, TUI, Svelte web UI, HTTP API, MCP server)
 | Long-lived | First commit 2026-01-28 (`e9965d86` "Initial commit"), latest 2026-12-09: about 10.5 months, with activity in every month. Commits per month: Jan 110, Feb 136, Mar 21, Apr 37, May 43, Jun 46, Jul 75, Aug 110, Sep 204, Oct 283, Nov 485, Dec (9 days) 159. | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
 | Commit count | 1,709 commits; 1,565 merged PRs, 293 closed unmerged, 114 open | `git rev-list --count HEAD`; pulls API |
 | Authors | 75 author identities. wesm 474 (27.7%), rodboev 449 (26.3%), salmonumbrella ("Rusty Shackleford") 287 (16.8%), mariusvniekerk 116 (6.8%), cpcloud 61 (3.6%). The top 3 have 70.8% and the top 5 have 81.2%. Bots: renovate 42, dependabot 36, kenn-hound[bot] 8. | `git shortlog -sne HEAD` |
-| Mostly model-written | 710 of 1,709 commits (41.5%) carry a model `Co-authored-by` (Claude, Codex, Antigravity, GPT, Gemini, Cursor), a "Generated with" footer or a "Model used:" line. That is 69 of the last 100 commits and 252 of the 389 since the disclosure rule of 2026-11-10. Trailer counts: Claude Opus 5.5 345 (+9), Claude Opus 4.5 148+35, Codex 125, Antigravity 98, Claude Opus 4.6 37+21, GPT-6.1 Terra 23, GPT-6 18, Claude Fable 5.2 16, and others. 282 commits carry "🤖 Generated with Claude Code". Monthly share: Jan 98/110 and Feb 114/136, then 12–48 per month May–Oct, then Nov 243/485 and Dec 93/159. The mid-year dip lines up with squash-merge PR bodies that left trailers out (rodboev has 44 of 449 commits tagged; his PR prose reads model-like but is not marked). Absence of trailers does not prove human authorship here. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%B` (commands in the body text) |
+| Mostly model-written | 710 of 1,709 commits (41.5%) carry a model `Co-authored-by` (Claude, Codex, Antigravity, GPT, Gemini, Cursor), a "Generated with" footer or a "Model used:" line. That is 69 of the last 100 commits and 252 of the 389 since the disclosure rule of 2026-11-10. Trailer counts: Claude Opus 5.5 345 (+9), Claude Opus 4.5 148+35, Codex 125, Antigravity 98, Claude Opus 4.6 37+21, GPT-6.1 Terra 23, GPT-6 18, Claude Fable 5.2 16, and others. 283 commits carry "🤖 Generated with Claude Code". Monthly share: Jan 98/110 and Feb 114/136, then 12–48 per month May–Oct, then Nov 243/485 and Dec 93/159. The mid-year dip lines up with squash-merge PR bodies that left trailers out (rodboev has 44 of 449 commits tagged; his PR prose reads model-like but is not marked). Absence of trailers does not prove human authorship here. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%B` (commands in the body text) |
 | Tiny team | Partial. Three humans write about 71% of commits, and three merge almost everything (sample of 62 merged PRs: wesm 29, mariusvniekerk 17, cpcloud 15, rodboev 1). There is also a long tail of more than 60 outside contributors, many of them running their own agents. | `git shortlog`; `merged_by` from the pulls API on the sample |
 
 Verdict: large (yes, strongly), long-lived (yes, about 10.5 months), mostly model-written (partly: 41.5% marked overall, about 65–70% since November, and the real share is understated by unmarked squash bodies), tiny team (partly: a core of 3–5 maintainers and a long tail of contributor-agents). Useful mainly as a multi-agent, multi-contributor project with machine review at every PR.
 
 ## What the project is
-- Purpose: "a local-first, open-source archive for email, chat, meetings, calendars, and contacts" (README.md@2f0a9679 lines 21–26). It is alpha software: "APIs, storage format, and CLI flags may change" (README.md lines 28–30).
+- Purpose: "a local-first, open-source archive for email, chat, meetings, calendars, and contacts" (README.md@2f0a9679 lines 21–26). It is alpha software: "APIs, storage format, and CLI flags may change" (README.md lines 27–28).
 - Architecture, per AGENTS.md@2f0a9679 lines 9–13, with three boundaries:
   1. One daemon owns archive access (`cmd/msgvault`, `internal/api`, `internal/scheduler`). It serves the Svelte web UI and `/api/v1/`, and the CLI, TUI, MCP and remote clients go through it.
   2. Authoritative storage (SQLite by default or PostgreSQL, plus a content-addressed attachment store) is kept separate from rebuildable indexes (DuckDB/Parquet, FTS5, vector).
@@ -55,7 +55,7 @@ Verdict: large (yes, strongly), long-lived (yes, about 10.5 months), mostly mode
 | Docs contributor guide | docs/README.md | Page ownership table, writing rules, changelog fragments, "living architecture vs historical records" | 169 lines | 2026-06-21 | 2026-12 | maintainers | Yes |
 | Developer guide | docs/development.md | Build/test/CI/merge queue, timing waits, schema/API version rules, SQL guidelines (moved out of AGENTS.md) | 827 lines (310 on 2026-09-23) | 6e39c047 2026-06-21 | 546253cd 2026-12-06 | maintainers; 50 commits | Yes, grows fast |
 | Architecture docs | docs/architecture/{overview,storage,postgresql,search-ranking,backup-format}.md | Current system: responsibilities, invariants, "Not implemented" lists | 5 files | 2026-06 | 2026-11 | maintainers | Yes |
-| Engineering records | docs/internal/ (27 files, about 15,000 lines) | Design docs, superpowers-style plans/specs, PG tracker, audits. The README says they "are not current operating instructions" | e.g. web-ui-overhaul-pr4-plan.md 2,701 lines | 2026-04 onward | 2026-12-08 | mostly written once (most files have 1–2 commits) | Archive; index maintained |
+| Engineering records | docs/internal/ (27 files, about 16,100 lines) | Design docs, superpowers-style plans/specs, PG tracker, audits. The README says they "are not current operating instructions" | e.g. web-ui-overhaul-pr4-plan.md 2,701 lines | 2026-04 onward | 2026-12-08 | mostly written once (most files have 1–2 commits) | Archive; index maintained |
 | Changelog and fragments | docs/changelog.md + docs/changelog.d/*.md | Release notes; per-PR fragments since 2026-11-23 | 2,282 lines; 158 fragments | 2026 | 2026-12-08 | PR authors' agents; maintainers in catch-up sweeps | Yes |
 | Docs checks | scripts/check-docs.sh, docs/scripts/check_*.py, ci "check documented commands against latest release" | Built-site checks, media placement, Markdown companions, release-command check | 103 + scripts | 2026-06 | 2026-11 | maintainers | Yes |
 | Roadmap issues | GitHub issues titled "Roadmap: …" (24 found) | Intent, outcomes, delivery sequence, design constraints, "what works today" gap analysis, status, linked-PRs block | — | #534 2026-07-30 onward | 2026-12-07 | mainly salmonumbrella (model-assisted), also rodboev, wesm, contributors | Yes |
@@ -73,7 +73,7 @@ Verdict: large (yes, strongly), long-lived (yes, about 10.5 months), mostly mode
   - 94 PRs carry such prefixes: 13 merged, 64 closed unmerged, 17 open. 81 of the 94 are by salmonumbrella (2 merged), and 13 by wesm (11 merged) (`awk` over prs.tsv).
   - AGENTS.md now caps fork PRs at "at most one unreviewed PR per stack and 10 open PRs total" (AGENTS.md@2f0a9679 line 55).
 - **Doing.**
-  - Each contributor drives their own agents. PR bodies end with `Model used:` (200 commit bodies, 263 PR bodies). The models named include Opus 5.5, Gemini 4 Neon, GPT-6.1 Terra, GPT-6 Codex and Fable 5.2, sometimes split by role ("GPT-6.1 Terra (implementation); Opus 5.5 (PR description)": 6 PRs; "Gemini 4 Neon (writing), Opus 5.5 (fact checks)": 21 PRs).
+  - Each contributor drives their own agents. PR bodies end with `Model used:` (200 commit bodies, 264 PR bodies). The models named include Opus 5.5, Gemini 4 Neon, GPT-6.1 Terra, GPT-6 Codex and Fable 5.2, sometimes split by role ("GPT-6.1 Terra (implementation); Opus 5.5 (PR description)": 6 PRs; "Gemini 4 Neon (writing), Opus 5.5 (fact checks)": 21 PRs).
   - Commit bodies sometimes record agent-on-agent validation: "Validation: approved by spec review subagent; scanned the spec for TODO/TBD/FIXME placeholders" (6e39c047 2026-06-21).
 - **Review.**
   - roborev-ci[bot] posts a "Combined Review" on each push, with a verdict and findings by severity: 60 of 62 sampled merged PRs, up to 52 rounds on #1535 and 53 on #1323.
@@ -85,13 +85,13 @@ Verdict: large (yes, strongly), long-lived (yes, about 10.5 months), mostly mode
 - **Follow-up.**
   - Deferred findings go into a follow-up issue (#1555) or a roadmap's "Adjacent" or "Deferred" rows.
   - Release notes go into `docs/changelog.d/` fragments. Maintainers run periodic docs catch-up PRs before releases (a4257083, 51acef11, 3191ad17, f628b12e).
-  - Maintainers take over or rebuild contributor PRs: 31 PR bodies say "Supersedes #…" or "Supersedes https…", 18 of them by rodboev and 10 by wesm.
+  - Maintainers take over or rebuild contributor PRs: 32 PR bodies say "Supersedes #…" or "Supersedes https…", 18 of them by rodboev and 10 by wesm.
 
 ### Unit of work 1: Open loops (intent → contributor stack → maintainer rebuild → merge → follow-ups)
 1. **Intent.** Roadmap #534 (People, salmonumbrella, 2026-07-30), step 22: "Track open loops per conversation … (in progress)". On 2026-10-18 salmonumbrella opens Roadmap #1369 "Open loops" with Outcomes and a Delivery sequence ("The ten core PRs below are implemented and open for review; they are not yet merged").
-2. **Agent work.** A 10-PR stack, #1305–#1316 (all opened 2026-10-17). salmonumbrella comments on #1369: "Could you please review the direction when you have a chance? Sorry for the stacked PRs."
+2. **Agent work.** A 10-PR stack, #1305 and #1308–#1316 (all opened 2026-10-17). salmonumbrella comments on #1369: "Could you please review the direction when you have a chance? Sorry for the stacked PRs."
 3. **Rework.** rodboev folds slices into #1305 ("Folded into …/pull/1305 … Reopen it if that one doesn't land", #1316 comment, 2026-10-20). On 2026-10-22 he records on #1369 what changed from the plan: "derives results when a list is requested; freshness, background derivation, and MCP remain separate work, and mute controls are deferred".
-4. **Maintainer rebuild.** wesm, 2026-10-31 on #1369: "The core open-loops series is now a seven-part stack … #1305, #1311, #1312, #1315, and #1357 are closed in favor of it. Source freshness, background derivation, mute, and Kata linking are not in the stack; any of them can return as a follow-up." PR #1616's body: "This PR starts a six-part stack that rebuilds the open-loops series from #1305 and #1315 as reviewable layers … Review risk concentrates in the walker in `internal/loops/detect.go`."
+4. **Maintainer rebuild.** wesm, 2026-10-31 on #1369: "The core open-loops series is now a seven-part stack … #1305, #1311, #1312, #1315, and #1357 are closed in favor of it. Source freshness, background derivation, mute, and Kata linking are not in the stack; any of them can return as a follow-up built on it." PR #1616's body: "This PR starts a six-part stack that rebuilds the open-loops series from #1305 and #1315 as reviewable layers … Review risk concentrates in the walker in `internal/loops/detect.go`."
 5. **Review.** roborev-ci on the stack, e.g. "Changes require fixes for 7 findings. High: … `TestLoopsHelpStatesEachGracePeriod` compares hardcoded help prose … Fix: Delete" (comment on #1616's stack).
 6. **Merge.** #1616–#1621 merged 2026-11-02 to 2026-11-08 by wesm (prs.tsv).
 7. **Follow-up.** salmonumbrella, 2026-11-10 on #1369: "Three small follow-ups to open loops, each its own PR". #1369 is still open at HEAD.
@@ -111,7 +111,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - #1215 has a "## Status" section: "Ready to merge. All 13 PRs and the #1100 prerequisite pass CI and are mergeable against current main."
   - #2553 has a table with an "Issue" column whose cells read "none yet" or "#2550".
   - Contributors post status as comments ("Roadmap status: #589 has merged … #611 is open", #534, 2026-08-14).
-- **Earlier practice.** CLAUDE.md carried "## Implementation Status / ### Completed / ### Not Yet Implemented" from the first commit (af9c7a1c 2026-01-28). It was updated once, when the Web UI moved to Completed in 84f50105 (2026-07-25). It was dropped in 377d8dd7 (2026-09-08).
+- **Earlier practice.** CLAUDE.md carried "## Implementation Status / ### Completed / ### Not Yet Implemented" from af9c7a1c (2026-01-28), the commit right after the "Initial commit" e9965d86. It was updated once, when the Web UI moved to Completed in 84f50105 (2026-07-25). It was dropped in 377d8dd7 (2026-09-08).
 - **Evidence it is not a status catalog.**
   - docs/internal/README.md@2f0a9679 lines 5–6: "A recorded proposal or task list does not establish that a feature is implemented, approved, or scheduled."
   - docs/README.md lines 99–100: "Do not infer completion or approval from a plan's existence or checkboxes."
@@ -132,7 +132,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - Commit subjects matching flak/stabiliz/determinis/synctest/wait for/deadline/race/timing/sleep per month: Apr 8, Aug 7, Sep 8, Oct 15, Nov 15, Dec 4 (`git log --format='%ad %s' | grep -iE …`).
   - A whole PR label, `autopr` (31 PRs by rodboev), is mostly "test(…): wait for …" or "make … deterministic". Example: #2151 "test(web): wait for desktop controls before checking shortcuts".
   - kenn-hound[bot] commits are the same kind: "test(mcp): wait for both search reads before disconnecting" (f9251b4a 2026-11-17).
-- **Duplicated code from parallel agent PRs.** Roadmap #1002 (rodboev, 2026-09-29): "Msgvault features each build their own consent tables, key stores and helpers … A bug fixed in one copy stays in the others." It lists 16 PRs merged in August and September that each added copies. Its 7 PRs (#1013–#1018, #1145, #1204) merged 2026-10-02 to 10-11 and remove "about 3,000 to 4,200 lines".
+- **Duplicated code from parallel agent PRs.** Roadmap #1002 (rodboev, 2026-09-29): "Msgvault features each build their own consent tables, key stores and helpers … A bug fixed in one copy stays in the others." It lists 16 PRs merged in August and September that each added copies. Its 7 PRs (#1013, #1015–#1018, #1145, #1204; #1014 is not one of them) merged 2026-10-02 to 10-11 and remove "about 3,000 to 4,200 lines".
 - **Cost.** About 1 in 25 commits in Oct–Nov are flake fixes. A bot (kenn-hound) and an `autopr` lane exist for them.
 - **Problem visible?** Yes, both as the repeated flake commits and as the consolidation roadmap.
 
@@ -147,7 +147,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
 - **Where items vanished or were left to luck.**
   - #1002 was closed with "Work leases and run history stay deferred, as the issue says, so I'm closing this" (rodboev, 2026-10-16). No open issue on leases or run history exists. The only "lease" issue is #2363, a separate bug. The deferral now lives only in a closed issue.
   - The CLAUDE.md "Not Yet Implemented: App-level encryption" line disappeared with CLAUDE.md on 2026-09-08 (377d8dd7). REVIEW-FIX-PLAN.md still says "L7 Plaintext token storage: Known gap, tracked in CLAUDE.md as 'not yet implemented'". That pointer is now dangling. The item survives only in SECURITY.md.
-  - Open loops: "Source freshness, background derivation, mute, and Kata linking are not in the stack; any of them can return as a follow-up" (wesm on #1369). Inferred: whether they return depends on someone re-filing them. salmonumbrella asked "can you please add Kata linking … as step 8?" the same day.
+  - Open loops: "Source freshness, background derivation, mute, and Kata linking are not in the stack; any of them can return as a follow-up built on it" (wesm on #1369). Inferred: whether they return depends on someone re-filing them. salmonumbrella asked "can you please add Kata linking … as step 8?" the same day.
 - **Problem visible?** Yes, partially. Deferred items are recorded well at the moment of deferral, but a closed issue becomes their grave.
 
 ### P4 The instructions keep growing
@@ -212,7 +212,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - Five catch-up docs PRs since 2026-09-08 (list in "How practices changed").
   - The most-touched files in `fix` commits are docs/cli-reference.md (62), docs/configuration.md (37) and docs/api-server.md (37). Docs change together with code in fixes.
 - **What I checked myself.**
-  - **Drift found.** v0.27.0 was tagged at 830ce8f4 (2026-12-08) and published as a GitHub release, but docs/changelog.md@HEAD has no 0.27.0 section. Its top headings are "## Unreleased" and "## 0.26.0", and 154 fragments were still in changelog.d at the tag. README.md line 29 still says "see the 0.26.0 changelog".
+  - **Drift found.** v0.27.0 was tagged at 830ce8f4 (2026-12-08) and published as a GitHub release, but docs/changelog.md@HEAD has no 0.27.0 section. Its top headings are "## Unreleased" and "## 0.26.0", and 154 fragments were still in changelog.d at the tag. README.md lines 28–29 still say "see the 0.26.0 changelog".
   - **Drift found.** ea40eace (2026-12-08, PR #2258 opened 2026-11-17) edited `## Unreleased` in changelog.md directly. That breaks the fragment rule, and the "move its note into a fragment when you rebase it" instruction was not followed (docs/README.md lines 76–77). No mechanical check rejects it.
   - **Holds.** AGENTS.md's cited Makefile targets (lint-ci, docs-check, huma-check, api-check, web-check, web-test, test-pg-both, test-pg-nocgo) all exist. `internal/api/operation_policy.go`, `web/src/lib/settings/cron.ts` and `cron-corpus.json` exist.
   - **Holds.** REVIEW-FIX-PLAN.md's fixes were applied in the same squash: `sanitizeEmail` null-byte replacement at internal/microsoft/oauth.go:932, and `nosniff` at :550. The file itself is stale: a plan for work already done, left at the repository root since 2026-04-02.
@@ -233,7 +233,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - 94 stacked-series PRs: 64 closed unmerged, 13 merged, 17 open.
   - Closed-unmerged PRs per month: Oct 108, Nov 75, against 2–23 in earlier months. 140 of the 293 closed-unmerged PRs are salmonumbrella's.
   - Open-loops stack rebuilt by a maintainer (unit of work 1). MCP Events 13-PR stack closed in full.
-- **Cost.** Maintainer rework and takeovers (31 "Supersedes" PRs), plus review rounds.
+- **Cost.** Maintainer rework and takeovers (32 "Supersedes" PRs), plus review rounds.
 - **Problem visible?** Yes, strongly.
 
 ### P10 Cannot trust the output
@@ -249,7 +249,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - **Agents must not run reviews on their own.** "Never run `roborev review` in any form, or invoke a roborev skill, unless the user explicitly asks". Reason: "Automated review runs can consume resources and create persistent review state even when review was not part of the requested task" (24225f6e 2026-07-10). Narrowed to the `review` subcommand in f152bdb6.
   - **Model disclosure so reviewers can "check it accordingly".** 4ce26c5e 2026-11-10.
   - **Tests must exercise real behaviour.** "Test behavior and contracts, not source text, configuration tautologies, or mocked versions of the same logic" (CONSTITUTION.md §5). Also AGENTS.md line 32.
-  - **Test plans left out of PR bodies.** The rule dates from b82fa49a 2026-03-24 ("Do not include test plans"). PR bodies with "## Test plan/Validation" fell from 49 in Feb to 1–7 per month afterwards (jq over PR bodies).
+  - **Test plans left out of PR bodies.** The rule dates from b82fa49a 2026-03-24 ("Do not include test plans"). PR bodies with "## Test plan/Validation" fell from 49 in Feb to 0–7 a month from April on, with none in August (jq over PR bodies).
   - **PR bodies tell the human where review risk sits** (#1616: "Review risk concentrates in the walker in `internal/loops/detect.go`"). AGENTS.md line 53: "focus descriptions on problem, resulting behavior, and review boundaries".
 - **Cost.** Review rounds: #1535 got 52 roborev comments and #1323 got 53. The 62-PR sample averaged 7.4 bot comments per PR (461 in total). A March plan file records "12 roborev CI review cycles on PR #228" (REVIEW-FIX-PLAN.md line 5); the bot posted 15 comments on #228.
 - **Where it breaks.** Human review is mostly absent from the GitHub record (1 approval in 62). Trust rests on CI, the bot and the merger's judgment, which is not recorded.
@@ -283,7 +283,7 @@ The cost is visible: 10 PRs written, then closed, then re-implemented as 6, acro
   - Changelog fragments are deleted at release (`make changelog-release`).
 - **Evidence of sprawl.**
   - Non-fragment Markdown added per month: Jun 38, Jul 24, then 4–18.
-  - docs/internal holds 27 files and about 15,000 lines of mostly write-once plans. web-ui-overhaul-pr4-plan.md has 2,701 lines and one commit.
+  - docs/internal holds 27 files and about 16,100 lines of mostly write-once plans. web-ui-overhaul-pr4-plan.md has 2,701 lines and one commit.
   - Stray files in the root: REVIEW-FIX-PLAN.md, .kata.toml and PRODUCT.md were each committed once inside an unrelated contributor or feature squash and never touched again.
   - check-docs.sh still excludes `docs/superpowers/**` (line 59), a directory that no longer exists.
 - **Problem visible?** Partly. Sprawl is contained to docs/internal and the root strays.
@@ -372,7 +372,7 @@ Partly found, and done in GitHub issues rather than files.
 - **Not recorded.** What the merging maintainer actually read. There are almost no GitHub approvals (1 of 62).
 
 ## How practices changed over time
-- 2026-01-28: CLAUDE.md (231 lines) with an Implementation Status section. `.roborev.toml` (4 lines) from the first commit.
+- 2026-01-28: CLAUDE.md (231 lines) with an Implementation Status section. `.roborev.toml` (4 lines) from the same commit (af9c7a1c).
 - 2026-02-05: custom security review bot added (c0649251). Removed 2026-02-08 (63b11dfb) in favour of roborev.
 - 2026-02-07: commit-every-turn rule (8c076543).
 - 2026-02-13: roborev threat-model "do not flag" guidance begins (070db692).
@@ -419,7 +419,7 @@ Partly found, and done in GitHub issues rather than files.
 - **"Author says"** (#1002): the consolidation removes "about 3,000 to 4,200 lines". Measured from the PR API: #1016 −1,884 net, #1013 +168, #1015 +593, #1017 −34, #1018 −125, #1204 −741, #1145 −1. Net about −2,024 lines including tests, which is below the estimate (the issue's figure excluded tests and also counted a test-deletion PR).
 - **Roadmap #1215, "Ready to merge. All 13 PRs …"** Contradicted: all 13 `[MCP Events N/13]` PRs are closed unmerged (prs.tsv).
 - **AGENTS.md rule 4 (model trailers on every commit).** Partly followed: 252 of 389 commits since 2026-11-10 carry a model signal.
-- **README line 29, "see the 0.26.0 changelog".** Stale: v0.27.0 was released 2026-12-08, with no changelog section.
+- **README lines 28–29, "see the 0.26.0 changelog".** Stale: v0.27.0 was released 2026-12-08, with no changelog section.
 - **REVIEW-FIX-PLAN.md L7 points to "tracked in CLAUDE.md as 'not yet implemented'".** Stale since 2026-09-08.
 
 ## Costs, limits, and what does not transfer
@@ -470,7 +470,7 @@ Partly found, and done in GitHub issues rather than files.
 | Living architecture pages with "Not implemented" lists | P3, P8 | 2026-06/09 | In use | docs/architecture/postgresql.md lines 172–183 |
 | Follow-up issue for deferred review findings | P3, P10 | 2026-10-28 | In use | #1555 |
 | Design-vs-shipped gap issue, closed with spec update | P3, P7, P8 | 2026-06-19 | Done once; pattern | #397, 549ae7e1 |
-| Settled decisions written into the review-agent config ("do not flag") | P6, P10 | 2026-02-13 | In use, growing (84 lines) | .roborev.toml; 070db692, a88e2d9b, f5d8f3c8 |
+| Settled decisions written into the review-agent config ("do not flag") | P6, P10 | 2026-02-04 | In use, growing (84 lines) | .roborev.toml; 0ff64fcf (first "do not flag"), 070db692, a88e2d9b, f5d8f3c8 |
 | Agent review bot on every PR (roborev-ci, multi-agent combined review) | P10 | by 2026-02-16 | In use (60/62 sampled) | sample_reviews; #1016, #1535 |
 | Agents forbidden from triggering reviews themselves | P10, P11 | 2026-07-10 | In use | 24225f6e, f152bdb6; AGENTS.md line 45 |
 | Merge queue with a single required "CI gate"; 0 required approvals; maintainer-only merge | P10 | 2026-11-02 (queue) | In use | rulesets API; docs/development.md lines 412–439 |
@@ -483,7 +483,7 @@ Partly found, and done in GitHub issues rather than files.
 | Numbered stacked PR series | P9 | 2026-10 | Changed: capped; rows not pre-filed | prs.tsv; #2553 |
 | Open-PR caps for fork PRs | P9, P11 | 2026-11-12 | In use (changed the same day) | d9c7e5b9, a361f1d6 |
 | PR body: benefit statement, review boundaries, no test plan, `Model used:` | P10, P11 | 2026-03-24 / 10-05 / 11-10 | In use | b82fa49a, ed44430c, 4ce26c5e |
-| Maintainer takeover or rebuild of contributor PRs ("Supersedes", keep authorship) | P9, P10 | 2026-02 | In use (31 PRs) | #1287, #1288, #1616 |
+| Maintainer takeover or rebuild of contributor PRs ("Supersedes", keep authorship) | P9, P10 | 2026-02 | In use (32 PRs) | #1287, #1288, #1616 |
 | Changelog fragments per PR | P8, P9 | 2026-11-23 | In use, not mechanically enforced | 5ebd5f34; ea40eace violated it |
 | Periodic docs and changelog catch-up audits before release | P8 | 2026-09-08 | In use (5 PRs) | 377d8dd7, 3191ad17, f628b12e, 51acef11, a4257083 |
 | Docs in the code repo, with a built-site check and a release-command check | P8 | 2026-06-21 / 11-10 | In use | 6e39c047, c6d42157, scripts/check-docs.sh |

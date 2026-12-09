@@ -20,10 +20,10 @@ An open-source "operating system for AI-native organisations" (goals, projects, 
 |---|---|---|
 | Large | 4362 tracked files; 678,726 lines of `.ts`/`.tsx` (2113 `.ts`, 1117 `.tsx`), 311 `.sql` migration files; 1237 pull requests | `git ls-files \| wc -l`; `git ls-files -z -- '*.ts' '*.tsx' \| xargs -0 cat \| wc -l`; PR list via REST API |
 | Long-lived | First commit 2025-02-15 (`464fc89b`, "Initialize T3 App"), latest 2026-12-09; 20 active months out of 23 (no commits in 2025-05, 2025-06, 2025-11); 2926 commits | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c`; `git rev-list --count HEAD` (scout said 2924; HEAD has moved) |
-| Mostly model-written | 807 of 2926 commits (27.6%) carry a `Co-Authored-By: Claude …` trailer. By month: 0 before 2025-07; 21/190 in 2025-08; 85/401 in 2026-02; 71/147 in 2026-05; 7/133 in 2026-07; 63/168 in 2026-09; 185/225 in 2026-10; 220/264 in 2026-11; 15/18 in 2026-12. PR bodies containing "Claude Code": 31/188 (Jun 2026), 9/113 (Jul), 22/178 (Aug), 95/161 (Sep), 211/225 (Oct), 256/268 (Nov). Trailer models: Claude Opus 4.5 to 5.5, Sonnet 4.5/4.6, Fable 5 to 5.2. 52 commit messages carry a "Generated with [Claude Code]" footer; 6 commits are authored by "Claude" | awk over `git log --format='%B%x01'`; GitHub search `is:pr created:<month> "Claude Code" in:body` |
+| Mostly model-written | 807 of 2926 commits (27.6%) carry a `Co-Authored-By: Claude …` trailer. By month: 0 before 2025-07; 21/190 in 2025-08; 85/403 in 2026-02; 70/145 in 2026-05; 7/131 in 2026-07; 62/160 in 2026-09; 182/229 in 2026-10; 223/267 in 2026-11; 16/19 in 2026-12. PR bodies containing "Claude Code": 31/188 (Jun 2026), 9/113 (Jul), 22/178 (Aug), 95/161 (Sep), 211/225 (Oct), 256/268 (Nov). Trailer models: Claude Opus 4.5 to 5.5, Sonnet 4.5/4.6, Fable 5 to 5.2. 52 commit messages carry a "Generated with [Claude Code]" footer; 6 commits are authored by "Claude" | awk over `git log --format='%B%x01'`; GitHub search `is:pr created:<month> "Claude Code" in:body` |
 | One person or tiny team | positonic (1206 commits) and "J△MΞS" (1623; squash merges made through the GitHub UI) share one email: 2829 of 2926 commits (96.7%). Others: Prajjawalk 66, 0xandi 25, Claude 6. 1204 of 1237 PRs opened by positonic | `git shortlog -sne HEAD`; PR authors from the API |
 
-Verdict: large yes; long-lived yes (22 months); one person yes; mostly model-written only for the last three months (over 80% trailered since 2026-10), 28% overall by trailer. Inferred: the 2026-06 to 2026-08 PRs (PR-template bodies, "Ships: <ticket>" footers, worktree branch names) are probably agent-written without trailers, but absence of a trailer does not prove human authorship, so the overall share is a lower bound.
+Verdict: large yes; long-lived yes (22 months); one person yes; mostly model-written only for the last three months (82% trailered since 2026-10: 421 of 515; October alone 79%), 28% overall by trailer. Inferred: the 2026-06 to 2026-08 PRs (PR-template bodies, "Ships: <ticket>" footers, worktree branch names) are probably agent-written without trailers, but absence of a trailer does not prove human authorship, so the overall share is a lower bound.
 
 ## What the project is
 
@@ -181,7 +181,7 @@ Unit of work 2, the assistant-quality incident `woody.spider` (ticket 957):
 Found, in three forms, the first one fully automated.
 
 1. Feature registry with EARS requirements (ADR-0039, 2026-07-09, `ed45706d`). Wishes are written as Features (one paragraph, a status, a vision), argued in an optional PRD page, and turned into requirement rows: "one free-text EARS-flavoured `statement` … checkable met/unmet, ordered … **Rows are canonical**; the PRD is the argument that produced them and ages into history." User stories were dropped because "the triples are filled to satisfy the template, not to record information … agents verify statements, not empathy." Tickets are one per scope; on merge, `exponential-requirements.yml` ticks the scope's unchecked requirements; the Product Roadmap (ADR-0035) shows features by status in swimlanes by Objective, with an "Unaligned" lane as "a governance signal ('we are building things that serve no OKR')". It is live: 850 runs, last 100 successful, 40 requirement rows ticked across the last 30 merges. Weakness stated in the workflow itself: a tick means "the PR merged green", not "the behaviour was verified", and a scope split over several PRs over-claims. Half of the sampled merges were linked to no ticket, so the checklist covers planned feature work, not fixes.
-2. Principles audit matrix (`dev-docs/AGENT_PRINCIPLES_AUDIT.md`, 2026-10-11). Four "fixed principles" for agents (ADR-0071, written for users in `content/docs/method/agent-principles.md`) are investigated against the code operation by operation: enforcement point, test, status, "Next" ticket. The copy may call a principle "enforced" only when every row is. Each Phase 3 ticket "updates the rows it closes, in the same PR". Measured over its history (rows minus the legend row): at `94dcb693` (2026-10-11) 8 enforced, 20 gap, 1 tool-surface only, 5 guidance; at `5b9677d2` (same day) 13/16/1/4; at `152b0791` (2026-11-14) 22/5/1/4; at HEAD 23 enforced, 5 gap, 1 tool-surface only, 4 guidance. This is the hypothesis in its clearest form: wish → investigation → checklist that shows where things stand → closed row by row.
+2. Principles audit matrix (`dev-docs/AGENT_PRINCIPLES_AUDIT.md`, 2026-10-11). Four "fixed principles" for agents (ADR-0071, written for users in `content/docs/method/agent-principles.md`) are investigated against the code operation by operation: enforcement point, test, status, "Next" ticket. The copy may call a principle "enforced" only when every row is. Each Phase 3 ticket "updates the rows it closes, in the same PR". Measured over its history (rows minus the legend row): at `94dcb693` (2026-10-11) 8 enforced, 20 gap, 1 tool-surface only, 5 guidance; at `5b9677d2` (same day) 13/16/1/4; at `152b0791` (2026-11-14) 22/5/1/4; at HEAD 23 enforced, 5 gap, 1 tool-surface only, 4 guidance, plus 2 rows marked `partial` (also present at `152b0791`). This is the hypothesis in its clearest form: wish → investigation → checklist that shows where things stand → closed row by row.
 3. Docs against product. The 2026-09 audit read the user docs against the app in three passes and listed defects; the fixes became `docs:check` rules and a quarterly checklist ticket.
 
 Also relevant: design/PRODUCT.md writes the owner's wishes for the product's feel (anti-references, principles) and is wired into a design skill through `.claude/settings.json`, but nothing records whether screens meet it. CONTEXT.md keeps Cycle-brief aims as human-judged, "never derived from tickets".
@@ -219,7 +219,7 @@ Moved out: the beads protocol (−50 lines, 2026-06-17 and 2026-11-15), the Task
 - 2025-07-09: CLAUDE.md appears (152 lines); first Claude trailers in 2025-07.
 - 2025-08-09 to 08-13: Task Master: two PRD-derived task tags (calendar/onboarding, WhatsApp), 35 tasks all done in four days; `auto-implement-all-tasks.sh` loops `claude -p` over `/project:tm/next`; `.claude/agents` build-tester and log-analyzer; husky pre-commit colour check (`911e958d`); PR template and develop/fast-track git commands (`b2e07d54` 2025-08-18); Serena MCP (`aa18aa48` 2025-08-19); ESLint integration (`269f9edf` 2025-08-24). CodeRabbit reviews PRs from #48 (2025-09).
 - 2025-09 to 2025-12: low activity (21, 10, 0, 66 commits). 2025-12-29/30 PWA revert storm.
-- 2026-01: 343 commits; `.claude/prompts` and imported `.claude/skills` (react best practices).
+- 2026-01: 341 commits; `.claude/prompts` and imported `.claude/skills` (react best practices).
 - 2026-02-11: "feat: hook code up to exponential" (`b145d4c3`): the product becomes the tracker; AGENTS.md (beads); 2026-02-13 beads mandate in CLAUDE.md ("Create a beads issue BEFORE writing code"); Kombai design reviews; 2026-02-23 `.ralphrc`.
 - 2026-04-08: `docs/` → `dev-docs/` bulk move (30 renames); Serena removed from `.mcp.json`.
 - 2026-05-04: prod-wipe hardening of the test DB.
@@ -228,7 +228,7 @@ Moved out: the beads protocol (−50 lines, 2026-06-17 and 2026-11-15), the Task
 - 2026-07-09: Features V2 (areas, EARS requirements); 2026-07-19 design/PRODUCT.md; 2026-07-23 merge hooks (promote + requirements) and trunk-based `git-flow.md`.
 - 2026-08-03/04: agent visual testing (seeded fixture, Playwright); PR-Agent taught house rules and moved to Claude Opus 5.
 - 2026-09-09: Decision model (ADR-0060); 2026-09-28/29 docs audit, Docs v2, `docs:check` in CI, quarterly audit cron.
-- 2026-10-02 to 10-11: PR-Agent parked (unfunded key), reactivated, auto-merge gate dry run then live, moved to GLM 5.3; Greptile reviews in Oct only; principles audit matrix; `/to-tickets` routing fixed in CLAUDE.md. Trailered share rises above 80%.
+- 2026-10-02 to 10-11: PR-Agent parked (unfunded key), reactivated, auto-merge gate dry run then live, moved to GLM 5.3; Greptile reviews in Oct only; principles audit matrix; `/to-tickets` routing fixed in CLAUDE.md. Trailered share rises to about 80% (182 of 229 commits in October).
 - 2026-10-29: estimation anchors.
 - 2026-11: Codex connector reviews; diff budget 128k; beads deleted (`96e5e607`); contracts and tool canary; AGENT_QUALITY.md.
 - 2026-12-09 (HEAD): feature work on Metrics "Bug flow", merged by the bot.
@@ -266,7 +266,7 @@ Moved out: the beads protocol (−50 lines, 2026-06-17 and 2026-11-15), the Task
 - Requirements "ticked when met" (user docs) — backed by CI logs, with "met" meaning "PR merged green".
 - "Every incident leaves a check behind" (AGENT_QUALITY.md). Backed by several instances (test-DB guard, docs sidebar rule, contracts, canary); the doc's own status table says the eval set is not started.
 - Author says (blog, 2026-02-24) the method is "you steer, AI drives". The repository backs the "AI drives" half with the auto-merge gate and tracker hooks; the "steer" half lives in the hosted tracker and is not visible here.
-- Scout notes: commit count 2924 (now 2926); 806 trailered (I count 807); "82 of the latest 100" consistent with 220/264 in Nov; Ralph "loop with logs" — the logs directory holds one empty file, so there is no evidence the loop ran.
+- Scout notes: commit count 2924 (now 2926); 806 trailered (I count 807); "82 of the latest 100" consistent with 223/267 in Nov; Ralph "loop with logs" — the logs directory holds one empty file, so there is no evidence the loop ran.
 
 ## Costs, limits, and what does not transfer
 
@@ -309,7 +309,7 @@ Moved out: the beads protocol (−50 lines, 2026-06-17 and 2026-11-15), the Task
 | Pre-commit and ESLint style gates; token ratchet | P2, P10 | 2025-08-14 / 2026-10-23 | in use (hex only) | `.husky/pre-commit`; `scripts/check-design-tokens.ts` |
 | PR-Agent review with `[blocker]`/`[minor]` tags | P10 | 2026-06-29 / 2026-10-09 | in use | `.pr_agent.toml` |
 | Auto-merge gate pinned to reviewed sha; schema PRs human-only; human-only ack label | P10, P11 | 2026-10-09 | in use | `pr-agent-automerge.yml`; CLAUDE.md lines 477-496 |
-| Agents do not merge PRs | P10 | 2026-10 | in use | CLAUDE.md line 481 |
+| Agents do not merge PRs | P10 | 2026-10 | in use | CLAUDE.md line 480 |
 | Agent identity separate from the human's (`HOME=` prefix, external agent principals) | Other, P10 | 2026-08-07 | in use | CLAUDE.md lines 192-205; `26268da8` (first appearance of the prefix), `4fee395c` 2026-11-09 |
 | `docs:check` in CI; quarterly docs audit ticket by cron | P8 | 2026-09-28 / 2026-09-29 | in use (user docs only) | `scripts/check-docs.ts`; `docs-quarterly-audit.yml` |
 | Design intent file fed to a design skill | P7 | 2026-07-19 | in use, lightly | `design/PRODUCT.md`; `.claude/settings.json` |
@@ -325,7 +325,7 @@ Moved out: the beads protocol (−50 lines, 2026-06-17 and 2026-11-15), the Task
 ## Open questions and thin evidence
 
 - The tracker is outside git. How many features have requirement rows, how many are ticked, and whether the owner reads the roadmap or the metrics cannot be checked here; the only direct evidence is 30 CI logs (40 ticks).
-- The Ralph loop: config only; no logs, no commit mentions it except its own creation. The scout's "Ralph loop with logs" is not supported. The February 2026 burst (401 commits, many tiny `feat:` commits on 2026-02-23 and 02-26) might be loop output, but nothing ties it to Ralph.
+- The Ralph loop: config only; no logs, no commit mentions it except its own creation. The scout's "Ralph loop with logs" is not supported. The February 2026 burst (403 commits, many tiny `feat:` commits on 2026-02-23 and 02-26) might be loop output, but nothing ties it to Ralph.
 - Model authorship in 2025 and mid-2026 is not measurable from trailers. Positonic-account PR comments are mostly agent-written by style; I could not count human-typed comments reliably.
 - The skills (`/to-prd`, `/to-tickets`, `/start-ticket`, `/ship-ticket`, `/estimate-points`, `/wayfinder`, adversarial review) and the global hooks live outside this repository (`positonic/skills` marketplace `syntrofi`), so their content and growth were not read.
 - Whether deferrals written as "follow-up" in 214 PR bodies became tickets is unknown.

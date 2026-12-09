@@ -79,7 +79,7 @@ A packaged prompt system (slash commands, subagent definitions, workflow prompts
 - 149 workflow, agent and command files embed the same one-line, roughly 3 KB shell resolver for `gsd-tools` (`grep -rl '_GSD_SHIM_NAME="gsd-tools.cjs"'`).
 - `plan-phase.md` is 1,574 lines and `execute-phase.md` is 1,433 lines.
 
-**The maintainers' own practice, which differs from what they prescribe.** gsd-core does not commit a `.planning/` directory. It was tracked only from 2026-01-08 to 2026-02-08: 73 commits, last `a52248cb0` "chore: remove project-specific planning files". `d0db04f32`, 2026-01-19, "chore: stop tracking .planning/ (already gitignored)". `.planning/` is in `.gitignore`@15007d14e l.37. The maintainers instead work through:
+**The maintainers' own practice, which differs from what they prescribe.** gsd-core does not commit a `.planning/` directory. It was tracked only from 2026-01-08 to 2026-02-08 (`a52248cb0` "chore: remove project-specific planning files"); two CI commits on 2026-02-25/26 (`896499120`, `f9fc2a3f3`) deleted the last stray files. 73 commits touch `.planning` in all. `d0db04f32`, 2026-01-19, "chore: stop tracking .planning/ (already gitignored)". `.planning/` is in `.gitignore`@15007d14e l.37. The maintainers instead work through:
 - GitHub issues ("approved-enhancement" before code, issue template text in https://github.com/open-gsd/gsd-core/issues/4649)
 - about 115 ADRs in `docs/adr/`
 - a 1,245-line, 640 KB root `CONTEXT.md` of "single-line predicate(s) (`CLASS.subkey=value`)" that "Agent briefs cite … verbatim" (CONTEXT.md@15007d14e l.1-7)
@@ -132,7 +132,7 @@ A packaged prompt system (slash commands, subagent definitions, workflow prompts
 - **P10 (trust versus review).** The plan-checker, verifier, decision gates, `human_needed` routing, `⚠️ PRESENT_BEHAVIOR_UNVERIFIED` for runtime-behaviour truths without tests (planning-artifacts.md l.239), and UAT.
   - Original stance, initial README at `1fe3fa427`: "put it in YOLO mode, and go to the beach … I trust the workflow". YOLO was the "recommended default in new-project" from 1.4.14.
 - **P11 (overwhelm over months).** STATE.md as "the spine", `/gsd-progress`, `/gsd-resume-work`, milestone archiving to `milestones/vX-*` and MILESTONES.md.
-  - Adopter evidence: most adopters stop after 1-4 months (see Adoption).
+  - Adopter evidence: most adopters stop the phase loop within a day to about four and a half months (see Adoption).
 - **P12 (document sprawl).** The method is itself a sprawl generator: about 15 file kinds per phase plus root files. TableTop-Beamer has 1,185 files under `.planning` at HEAD. The method's mitigations are archiving phases into `milestones/` and deleting REQUIREMENTS.md at milestone close (FileScopeMCP `878aefa` "chore: remove REQUIREMENTS.md for v1.7 milestone close").
 - **Other: context rot (the stated core problem).** Quote from README.md@15007d14e l.24 under Notable excerpts. This is an orchestration claim, not a project-management one.
 
@@ -196,15 +196,15 @@ Inferred: several thousand repositories have committed GSD state files. This is 
 | Repository | Size and age | Artefacts added | `.planning` commits | Last touch versus last commit | Still in use? | What the artefacts look like |
 |---|---|---|---|---|---|---|
 | McFredward/TableTop-Beamer (lead adopter) | 2,433 commits, 2026-03-23 to 2026-12-07; solo; 819 commits with Claude trailers | 2026-03-23 `b5b006d` | 1,144 of 2,259 in window | 2026-06-28 `3d6b1a0` "Removed temporary folder" versus 2026-12-07 `f8585f0`; 174 commits after, none touching `.planning` | **Dropped**, left in place: 1,185 files remain | See notes 1 |
-| amikos-tech/chroma-go | 535 commits since 2023-08 | 2026-03-18 `1d3e4ff` "docs: map existing codebase" | 61 of 77 in window (squash merges carry `.planning` changes) | 2026-08-02 `5cdd8ea` versus 2026-10-28 `a6f9527`; 4 commits after (2 fixes, 2 dependency bumps) without `.planning` | **Lapsed** | See notes 2 |
-| SebastienMelki/sebuf | 397 commits since 2025-08; 486 with Claude trailers | 2026-02-05 `a10179c` | 75 of 153 in window | 2026-04-16 `6ce1c0b` (committed 2026-04-21) versus 2026-08-06; 59 after | **Dropped**: roadmap abandoned, CLAUDE.md kept | See notes 3 |
+| amikos-tech/chroma-go | 535 commits since 2023-08 | 2026-03-18 `1d3e4ff` "docs: map existing codebase" | 61 of 75 in window (squash merges carry `.planning` changes) | 2026-08-02 `5cdd8ea` versus 2026-10-28 `a6f9527`; 4 commits after (2 fixes, 2 dependency bumps) without `.planning` | **Lapsed** | See notes 2 |
+| SebastienMelki/sebuf | 397 commits since 2025-08; 486 with Claude trailers | 2026-02-05 `a10179c` | 75 of 139 in window | 2026-04-16 `6ce1c0b` (committed 2026-04-21) versus 2026-08-06; 59 after | **Dropped**: roadmap abandoned, CLAUDE.md kept | See notes 3 |
 | musicislife08/TelegramGroupsAdmin | 2,201 commits since 2025-10; 1,809 with Claude trailers | 2026-03-15 `39979a33` | 99, of which 97 in March 2026; 948 in window | Real GSD use ended 2026-03-19 (`72490e39` "archive v1.2 phase directories"); 2 incidental touches in September | **Replaced** | See notes 4 |
 | berntpopp/gene-curator | 2,197 commits since 2023-12; 1,347 with Claude trailers | 2026-01-22 `28c9008e` | 61 in Jan and Feb 2026, then 50 in Oct 2026 | GSD STATE.md frozen 2026-02-28 | **Replaced inside the same directory** | See notes 5 |
-| trek-e/Stash2Plex (gsd-core's main maintainer) | 614 commits since 2026-01-24 | 2026-01-24 `06531b7` "docs: initialize project" | 223 (181 in Feb 2026) | Phase work stopped 2026-03-05; `289aeef` (2026-03-13) "chore: migrate .planning to .gsd for GSD-2"; `.gsd` touched only twice (last 2026-03-16) | **Dropped by the method's own maintainer** | See notes 6 |
+| trek-e/Stash2Plex (gsd-core's main maintainer) | 614 commits since 2026-01-24 | 2026-01-24 `06531b7` "docs: initialize project" | 223 (181 in Feb 2026) | Phase work stopped 2026-03-04 (`c437c85`, `014e562`); `289aeef` (2026-03-13) "chore: migrate .planning to .gsd for GSD-2"; `.gsd` touched only twice (last 2026-03-16) | **Dropped by the method's own maintainer** | See notes 6 |
 | DataZooDE/polars-statistics | 530 commits since 2025-12-09 | 2026-08-11 `196f179` | 240 of 409 in window | 2026-11-11 `cd1229b` = last commit overall | **Still in use** (3 months) | See notes 7 |
-| admica/FileScopeMCP (300 stars) | 603 commits since 2025-03 | 2026-03-02 `eb50811` | 191 of 406 | 2026-04-24 `878aefa` versus 2026-05-10; 102 commits after | **Stopped at a clean milestone boundary** | See notes 8 |
-| kevinb361/netbox-automation | 116 commits since 2026-01-15 | 2026-01-15 `417bfe1` | 47 | `.planning` untracked 2026-01-15/16 (`0505231`, `a41af52`) | **Taken private, then replaced** | See notes 9 |
-| matteobruni/typedoc-plugins | 283 commits since 2023-04 | 2026-03-03 `71626e0` | 5, all in one day | 22 commits after | **Tried once** | Phase 1 has CONTEXT and PLAN but no SUMMARY. Never executed |
+| admica/FileScopeMCP (300 stars) | 603 commits since 2025-03 | 2026-03-02 `eb50811` | 191 of 404 in window | 2026-04-24 `878aefa` versus 2026-05-10; 102 commits after | **Stopped at a clean milestone boundary** | See notes 8 |
+| kevinb361/netbox-automation | 116 commits since 2026-01-15 | 2026-01-15 `417bfe1` | 47 | Phase work ended 2026-01-16; `.planning` untracked 2026-01-15/16 (`0505231`, `a41af52`); GSD intel index files under `.planning/intel/` added 2026-04-27 (`d9bc741`) and still refreshed at the last commit, 2026-11-29 (`6075657`) | **Taken private, then replaced** (except the intel index) | See notes 9 |
+| matteobruni/typedoc-plugins | 283 commits since 2023-04 | 2026-03-03 `71626e0` | 5, all in one day | 22 commits after, all on 2026-03-04, the repository's last commit date | **Tried once** | Phase 1 has CONTEXT and PLAN but no SUMMARY. Never executed |
 
 Notes:
 
@@ -234,11 +234,11 @@ Notes:
    - Uses a newer GSD Core (`state_head`, quick-batch).
 8. **FileScopeMCP.** STATE.md is coherent at close (v1.7 shipped, 4/4, 8/8). REQUIREMENTS.md was deleted at close.
    - Later commits use the repository's own issue notes and baselines, with Claude Opus trailers, and no GSD.
-9. **netbox-automation.** STATE.md was re-added 2026-07-16 by `670dc70` "chore(planning): migrate Saga spine" with `saga_state_version: 1.0`, a different tool's schema. It reports "dormant since 2026-01-16".
+9. **netbox-automation.** STATE.md was re-added 2026-07-16 by `670dc70` "chore(planning): migrate Saga spine" with `saga_state_version: 1.0`, a different tool's schema. It reports "dormant since 2026-01-16". GSD's intel index (`.planning/intel/*.json`, the layout of gsd-core's `gsd-intel-updater` agent) was bootstrapped 2026-04-27 (`d9bc741`) and is still updated in ordinary fix commits (`6075657`, 2026-11-29).
 
 ## What happens in use
 
-- **Typical life is one to four months, then stop.** 8 of the 10 adopters stopped touching `.planning` while the repository kept going (table above). Only polars-statistics is active at its last commit, and only after 3 months. In 6 cases the files stay in the tree unmaintained (TableTop, chroma-go, sebuf, TelegramGroupsAdmin, Stash2Plex, typedoc). One untracked them (netbox), and one deleted a file at milestone close (FileScopeMCP).
+- **Typical life is a day to about four and a half months, then stop.** 8 of the 10 adopters stopped GSD's phase work while the repository kept going (table above): typedoc after 1 day, netbox after 2, TelegramGroupsAdmin after 5, Stash2Plex after about 6 weeks, FileScopeMCP after about 8, sebuf after about 10, TableTop after about 3 months and chroma-go after about 4.5 (first to last phase-work touch). Six of them stopped touching `.planning` altogether; TelegramGroupsAdmin touched it twice more in September, and netbox still refreshes GSD's `.planning/intel/` index files (last 2026-11-29, `6075657`). gene-curator replaced GSD inside the same directory. Only polars-statistics is active at its last commit, and only after 3 months. In 6 cases the files stay in the tree unmaintained (TableTop, chroma-go, sebuf, TelegramGroupsAdmin, Stash2Plex, typedoc). One untracked them (netbox), and one deleted a file at milestone close (FileScopeMCP).
 - **What survives longest.**
   - **Quick tasks** tied to GitHub issues (chroma-go through 2026-08, polars-statistics `quick-batches`).
   - **Debug notes** (Stash2Plex `.planning/debug/` written two months after phase work stopped).

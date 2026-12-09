@@ -145,7 +145,7 @@ Superpowers is a pack of agent skills for Claude Code and about fifteen other ha
   - A commenter on 2026-06-02: "I tried asking for 'what do we have to do, to finish the project' and the output from a 2m workflow was not human readable".
 - **P12 (document sprawl): makes it worse.**
   - One dated spec and one dated plan per feature, with no index and no retirement rule. Adopters accumulate 40–90 files (table below) and some ban the directory (NEXUS).
-  - The maintainer's own answer was to delete all 17 historical plans from the repository (`9f4bd1b`, 2026-10-21, "Remove historical planning docs", 13,608 lines).
+  - The maintainer's own answer was to delete all 17 plans under `docs/superpowers/plans/` (`9f4bd1b`, 2026-10-21, "Remove historical planning docs", 13,608 lines); four older plans in the pre-v5 `docs/plans/` remain at `22f0b463`.
 
 ## How it changed over time
 
@@ -301,8 +301,8 @@ Caveat: repositories that squash-merge feature branches hide edits made on the b
   - **Hooks and local rules bound to the artefacts.** TelegramGroupsAdmin injects project rules when a plan or spec is edited. Smana attaches repository gates to each Superpowers phase in a table.
 - **Outright rejection of the artefacts.** Project-NEXUS deleted the plans and blocks the directory name by script.
 - **The maintainer's own practice matches the adopters.**
-  - The method's own repository deleted every historical plan (`9f4bd1b`) and kept the specs.
-  - In those 17 plans, 6 of 724 checkboxes were ticked (`boxes.sh` at `9f4bd1b^`), although the work had shipped.
+  - The method's own repository deleted all 17 plans under `docs/superpowers/plans/` (`9f4bd1b`) and kept the specs; four pre-v5 plans in `docs/plans/` were left in place.
+  - In those 17 plans, 6 of 630 checkboxes were ticked (`boxes.sh` at `9f4bd1b^`), although the work had shipped.
 - **Overhead complaints are frequent and drove several reversals.**
   - Token budgets burned by SDD review chains: https://github.com/obra/superpowers/issues/1152 ("consumes full 5h token budget in a single run").
   - Slowness: https://github.com/obra/superpowers/issues/743.
@@ -375,7 +375,7 @@ The hypothesis: write the high-level wishes or decisions, check the product agai
 ## Claims versus evidence
 
 - **Author says** "Steps use checkbox (`- [ ]`) syntax for tracking" (writing-plans SKILL.md line 59).
-  - Not backed. No executor ticks them. 6 of 724 boxes were ticked in the method's own plans. Adopters: 0/2,322 (The Anchor), 70/1,918 (LexCraft), 151/2,198 (Smana).
+  - Not backed. No executor ticks them. 6 of 630 boxes were ticked in the method's own 17 deleted plans. Adopters: 0/2,322 (The Anchor), 70/1,918 (LexCraft), 151/2,198 (Smana).
   - Maintainers acknowledge it in #1075 (open) and draft PR #2395 ("needs evals").
 - **Author says** "delete this plan's workspace — the git history is the record now" (final-review.md).
   - Contradicted for deferred items and rulings. "git records what was done, not what was deliberately left undone" (comment on #2253, 2026-09-27).

@@ -41,7 +41,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 ## The management surface
 | Artefact | Path | Purpose | Size (HEAD) | Created | Last changed | Written by | Maintained? |
 |---|---|---|---|---|---|---|---|
-| Main rulebook | `CLAUDE.md` | House rules: 5 numbered RULEs, "ABSOLUTE RULE — no unasked choices", gates table, epistemic and attribution gates, layout, naming, response style | 1,254 lines / 111,753 bytes; 86 commits | 2026-03-26 (`780c9c601b`, 84 lines) | 2026-11-08 | gentine with Claude (77 of 86 commits), Balwada 8 (merges), Pacal 1 | Yes. Grows with every failure. |
+| Main rulebook | `CLAUDE.md` | House rules: 5 numbered RULEs, "ABSOLUTE RULE — no unasked choices", gates table, epistemic and attribution gates, layout, naming, response style | 1,254 lines / 111,753 bytes; 86 commits | 2026-03-26 (`780c9c601b`, 84 lines) | 2026-11-08 | gentine with Claude (77 of 86 commits), Balwada 8 (4 of them merges), Pacal 1 | Yes. Grows with every failure. |
 | Agent orientation | `AGENTS.md` | "short version plus the map" for any agent; the DINO/NEMO campaign is the "active campaign" | 108 lines; 1 commit | 2026-08-27 (`24be4d763c`, Balwada) | 2026-08-27 | Balwada with Claude | No. Frozen, and stale (see P8). |
 | Ralph loop (frankbria/ralph-claude-code) | `.ralphrc`, `.ralph/PROMPT.md`, `.ralph/AGENT.md`, `.ralph/fix_plan.md` | Autonomous loop configuration, prompt, build notes, task queue | 72 / 59 / 27 / 632 lines | 2026-04-02 (`f2e63dd7d4`, "Cubed-sphere correction with Ralph Loop") | `.ralphrc` 2026-07-29; `fix_plan.md` 2026-07-30 (17 commits) | gentine (enable), Balwada (DINO run) | Dormant since 2026-07-30. `PROMPT.md` and `AGENT.md` are the unedited `ralph enable` templates. |
 | Ralph plugin state (Claude official ralph-loop) | `.claude/ralph-loop.local.md` | Live loop prompt with completion promise "DONE" | — (deleted) | 2026-04-08 (`9a9180f4b3` "Ralf loop") | deleted 2026-04-16 (`0a7d63f777`) | gentine | Plugin disabled 2026-06-12 (`b92419d15d`) |
@@ -59,7 +59,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 | Pre-registrations and receipts | `docs/ocean/fidelity/PREREG_*.md` (637 at the top level), `*receipt*` (641 names) | Number to be produced plus CONFIRM/REFUTE criteria written before a run; receipts afterwards | 1,825 files under `docs/ocean/fidelity/` | 2026-08 | 2026-11 | Balwada loop | In use for the ocean lane |
 | Citation gate | `scripts/validate/ocean_fidelity/testcases/nemo_testcase_receipt_citation_gate.py` plus `..._reanchor.py`; 24 `test_*_receipt_citations.py` | Checks that `file:line` citations in receipts still point at the cited text | — | about 2026-09-05 (`116cfdedfa` "the citation gate was shift-blind") | 2026-11 | Balwada loop | In use; 356 "re-anchor" commits |
 | Living tracker issues | #1226 → #1455 → #1699 (DINO/NEMO); #2380, #2474 | GitHub issue as checklist and evidence ledger | #1455: 74 comments | 2026-07-19 | #1699 closed 2026-09-14 | Balwada's agents, gentine's agents | Replaced by per-defect issues |
-| Shrink-only CI ratchets | `tests/test_no_hardcoded_constants.py`, `test_dispatch_hardening.py`, `test_physics_contracts.py` (`CONTRACT_TODO`), `test_no_inline_physics_coeffs.py` + `_inline_coeff_baseline.py`, `test_param_specs.py`, `unit/test_param_bounds_agree.py`, `test_no_private_cross_imports.py` | Encode rules as tests with grow-only or shrink-only baselines | e.g. `CONTRACT_TODO` 80 → 3 entries (Jun 10 → Jul 3); inline-coefficient baseline 613 → 56 lines (Jun 13) | 2026-06-09 onward | 2026-11 | gentine with Claude | Yes (run locally; see CI row) |
+| Shrink-only CI ratchets | `tests/test_no_hardcoded_constants.py`, `test_dispatch_hardening.py`, `test_physics_contracts.py` (`CONTRACT_TODO`), `test_no_inline_physics_coeffs.py` + `_inline_coeff_baseline.py`, `test_param_specs.py`, `unit/test_param_bounds_agree.py`, `test_no_private_cross_imports.py` | Encode rules as tests with grow-only or shrink-only baselines | e.g. `CONTRACT_TODO` 81 → 3 entries (created 2026-06-09 in `25f4408a45`; 3 on main from 2026-07-03, PR #752); inline-coefficient baseline 613 → 56 lines (Jun 13) | 2026-06-09 onward | 2026-11 | gentine with Claude | Yes (run locally; see CI row) |
 | CI | `.github/workflows/ci.yml` (259 lines), `mpi-*.yml`, `release.yml`, `claude.yml`, `claude-code-review.yml` | Lint, import-linter, mypy, unit tests, ratchets; Claude PR review | — | 2026-03-02 to 2026-10-16 | ci.yml 2026-12-04 | gentine | Files maintained, but Actions has not run since 2026-05-27 (945 CI runs and 492 Claude-review runs, latest 2026-05-27). Only GitHub-side Copilot code review and dependency-graph runs appear later. |
 | Branch rules | Rulesets "Review to merge into main" (2026-06-12, empty `include`) and "Rule_master" (2026-10-07, default branch, 1 approval, thread resolution) | Require review | — | 2026-06-12 | 2026-10-08 | owners | Configured, but 28 of 30 sampled merged PRs have no GitHub review at all |
 | Contributor guide | `CONTRIBUTING.md` | Non-negotiables; "Merging: one at a time, and verify it landed" | 180 lines; 5 commits | 2026-06-01 | 2026-08-10 | gentine | Partly stale ("CI must be green") |
@@ -76,7 +76,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
   - March: 264 (0 squash). Almost everything was pushed directly.
   - April: 181 (26). May: 273 (14).
   - June: 278 (127). July: 220 (207).
-  - From August, every first-parent commit is a squash PR or a merge: Aug 110/110, Sep 42/32, Oct 48/48, Nov 22/22.
+  - From August, almost every first-parent non-merge commit is a squash PR (total/squash): Aug 110/110, Sep 42/32, Oct 48/48, Nov 22/22, Dec 12/12.
   - Source: `git log --first-parent --no-merges` plus a grep for `\(#[0-9]+\)$`.
 - Work units: an issue or campaign tracker, then an agent session (with Claude-Session trailer), then many small commits on a feature branch (`fix/` 831, `feat/` 471, `perf/` 92, `port/` 64, `fidelity/` 37 head-branch prefixes), then a PR with a long agent-written body (median 2,479 characters, p90 5,619), then a merge by gentine.
 - Review happens before the PR, inside the agent session, not on GitHub. Codex and GLM adversarial review is done locally and its verdicts are written into commit and PR bodies (`CLAUDE.md` "DUAL adversarial review is the DEFAULT"). The words "review round" appear in 2,775 commit subjects.
@@ -99,7 +99,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 2. Gate first: `a8b10ca4d4` (2026-07-27) "feat(validate): #1226 machine-enforced fidelity bar gate — 4/38 terms actually at the bar". The docstring says terms "recorded as 'MATCHED'/'FAITHFUL'/'CLOSED'" at 0.99x were moving on, so "This gate removes the judgment call".
 3. Loop: `4971e68a41` (2026-07-28) points `.ralph/fix_plan.md` at the task file. `.ralphrc` is edited (`604ee4698c`, 2026-07-29): "REMOVED 2026-07-28: Bash(git push *). An unattended loop making autonomous numerics commits should not be able to reach the shared remote … The human pushes after reviewing", and the timeout goes from 15 to 45 minutes. The fix_plan requires that the gate's `AT BAR n | DEBT n | UNMEASURED n` line be reported "at the START and END of every loop".
 4. Human steering lives inside the task file: "HUMAN DECISIONS (2026-07-30)", "ESCALATION 1–3", a "TOKEN ECONOMY" rule ("Subagent lanes are ~95% of this campaign's spend … ONE Sonnet lane per iteration"), and a "Per-row STOPPING RULE" (`.claude/ralph_dino_fidelity_to_bar_task.md` lines 17–37 and 139–175).
-5. Close: `abc0aef791` (2026-07-30) "#1226 session close — handoff state, two-null acceptance result, resume conditions". Tracking moved to https://github.com/climate-federation/legoESM/issues/1455, a "living checklist (successor to #1226/#1397)" whose body says "Please do not close while unchecked boxes remain". It got 74 comments and was closed 2026-09-01 with a 15-row box-by-box table: 8 DONE, 6 "STILL-LIVE → #1699", 1 SUPERSEDED. Its wording: "residual work transferred to #1699 rather than erased."
+5. Close: `abc0aef791` (2026-07-30) "#1226 session close — handoff state, two-null acceptance result, resume conditions". Tracking moved to https://github.com/climate-federation/legoESM/issues/1455, a "living checklist (successor to #1226/#1397)" whose body says "Please do not close while unchecked boxes remain". It got 74 comments and was closed 2026-09-01 with a 15-row box-by-box table: 7 DONE, 7 "STILL-LIVE → #1699", 1 SUPERSEDED. Its wording: "residual work transferred to #1699 rather than erased."
 6. Follow-up: #1699 was closed 2026-09-14 by gentine in "a sweep over every open issue, with codex on the code and GLM on the disposition", as an umbrella with "no acceptance criteria". The closing comment says "It is not done" and "Nothing is lost: the child issues stay open".
 
 ## Findings by problem
@@ -108,7 +108,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 - What they do: they turn "done" into a script's exit code and a tally line.
   - The DINO gate prints `AT BAR n | DEBT n | UNMEASURED n`, and the Ralph task defines done as that gate exiting 0 (`.claude/ralph_dino_fidelity_to_bar_task.md` lines 3–9).
   - `project_status.md` is a generated table of template maturity (`run_tested` / `init_only` / `structurally_validated`) and validity.
-  - Shrink-only baselines show the remaining debt, for example `CONTRACT_TODO` 80 → 3 modules.
+  - Shrink-only baselines show the remaining debt, for example `CONTRACT_TODO` 81 → 3 modules.
   - `supported_matrix.py` calls itself "the single source of truth for which dynamical core + discretization + grid combinations are genuinely distinct implementations".
   - Living issues carry checkboxes (#1455).
 - Evidence the problem existed:
@@ -125,7 +125,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 - The problem shows clearly in the history:
   - The cubed-sphere edge-artifact saga: Ralph loop `f2e63dd7d4` (2026-04-02, "boundary_fix … eliminates edge artifacts") → "Ralph iter 60" fixes (2026-04-17) → 1,280 "FV3_3D iter" commits in May. The loop log says "Edge artifacts: Asymptotically converging, not eliminated" (`docs/science/specs/FV3_3D.md` HEAD lines 20–30). Then the FV3-native grid phases (July, `6f808d9a2d`). Finally retirement: "User decision: 2026-11-13. FV3 duo is the only supported cubed-sphere atmosphere dynamical core" (`docs/architecture/cube_duo_only_retirement.md`, `e137cbf996`). Commits mentioning edge artifacts or cube imprint: Mar 15, Apr 15, May 94, Jun 13, Jul 4.
   - `fix_plan.md` warns about this pattern: "for THIS term the oracle's choice is STATIC, the OPPOSITE of the three live-ladder fixes already made — do not 'fix' it in the direction that felt right last time". `d2f528e7f0` (2026-07-29) is titled "static-depth-ladder defect, THIRD call site".
-  - 103 commits whose subject starts "Revert"; 555 subjects matching revert|regress|again|refix|still|reintroduc; "retract" appears in 529 commit messages (Jul 43, Aug 224, Sep 202, Oct 54).
+  - 103 commits whose subject starts "Revert"; 550 subjects matching revert|regress|again|refix|still|reintroduc; "retract" appears in 529 commit messages (Jul 43, Aug 224, Sep 202, Oct 54).
 - Cost: the review churn is large (2,775 "review round" subjects).
 
 ### P3 Deferred things vanish
@@ -138,18 +138,18 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
   - RULE 5 asks agents to "Record the gap as a KNOWN DIFFERENCE where the code lives (docstring) and in the PR body".
   - Agent PR bodies have `NEEDS-USER` sections (#2796).
 - Where it breaks:
-  - #1699, which received six "STILL-LIVE" rows from #1455, was closed after 13 days as an umbrella without acceptance criteria. The comment says "the child issues stay open". Inferred: the transferred rows (K33 bucket, +0.404 W/m² residual, restart-start instability, sub-annual output, y60 extension) were rows in an issue body, not child issues, so closing it took them out of any open list. I did not find dedicated open issues for them (titles in issues.tsv searched for K33, restart-start, y60: none).
+  - #1699, which received seven "STILL-LIVE" rows from #1455, was closed after 13 days as an umbrella without acceptance criteria. The comment says "the child issues stay open". Inferred: the transferred rows (K33 zero bucket, +0.404 W/m² form residual, Rule-8 ladder tracking-worse, restart-start instability, formation vs ventilation, sub-annual output, y60 extension) were rows in an issue body, not child issues, so closing it took them out of any open list. I did not find dedicated open issues for them (titles in issues.tsv searched for K33, restart-start, y60: none).
   - `docs/next_implementations.md` (2026-07-02) says it "tracks the remaining MED / LOW gaps as scoped future work". It has one commit and was never updated.
   - The CLAUDE.md naming debt still quotes "`T_sfc`(368)/`T_surface`(59)" from 2026-05-29 (`782ae65af0`). My count at HEAD over `packages/` and `src/` (`git grep -w -o`) is T_sfc 697 and T_surface 156. The method may differ from theirs, but the debt clearly did not shrink.
   - `docs/land/known_issues_todo.md` was deleted 2026-08-04 (`d253ed9b8e`, subject "Delete docs/land/known_issues_todo.md", no stated reason or successor).
 
 ### P4 The instructions keep growing
-- What they do: every failure becomes a dated rule with a quoted user directive (64 dates in CLAUDE.md HEAD; 16 "User directive"-style headers). They tried shrinking twice, and then moved enforcement into gates.
+- What they do: every failure becomes a dated rule with a quoted user directive (64 dates in CLAUDE.md HEAD; 10 lines quoting a "User directive"). They tried shrinking twice, and then moved enforcement into gates.
 - Evidence: CLAUDE.md went 84 lines (2026-03-26) → 186 (2026-05-25 shrink) → 233 (07-20) → 497 (07-31) → 1,016 (08-21) → 1,254 (11-08). Most growth was July 25 to August 21 (240 → 1,016) and came from rules written after failures: "after 8 retracted claims" (`772388ea63`), "attribution gates from the 2026-07 failure set" (`aab9be8dc8`), "diagnosis-discipline rules from the OMIP session (~5 wasted arms)" (`c9e90486da`).
 - The response-style section alone records the user asking for brevity again and again: "RULE 1 … Eleventh ask", "Twelfth ask" (2026-09-08), "RULE -3 … (2026-08-18, FIFTH callout)", "RULE -2 … (THIRD callout)", "PLAIN LANGUAGE FIRST — the rule that finally worked". It also says: "RULE -2 and RULE 0 below already said this and I still shipped multi-section replies."
 - Turning point: PR #1636 / `1b78058860` (2026-08-21), "chore: gates for the rules, not more emphasis on them". Its RULE 2: "Both rules broken in the session that prompted this were ALREADY in this file … adding a MECHANICAL GATE does." It adds a table of 9 gated rules and 5 "honour-system" rules.
 - Cost: about 112 KB loaded into every session. Inferred: roughly 28k tokens at 4 bytes per token.
-- Where it breaks: rules contradict each other and the file says how to resolve it ("That section disagree with this one → this one win", CLAUDE.md line 52). The PR #1636 body says "`CLAUDE.md` shrank", but its parent has 880 lines / 89,886 bytes and the result has 974 lines / 93,529 bytes.
+- Where it breaks: rules contradict each other and the file says how to resolve it ("That section disagree with this one → this one win", CLAUDE.md lines 53–54). The PR #1636 body says "`CLAUDE.md` shrank", but its parent has 880 lines / 89,886 bytes and the result has 974 lines / 93,529 bytes.
 - Layering to keep the core small: `AGENTS.md` (108 lines, "the short version"), the oracle-fidelity skill, per-campaign Ralph task files, and four memory wiki-links (`[[reuse-the-working-path-dont-rebuild]]` and others) pointing to Claude memory outside the repository.
 
 ### P5 Cannot tell which part a change belongs to
@@ -182,8 +182,8 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 
 ### P8 Documents drift from the code
 - What they do:
-  - A citation gate re-checks every `file:line` cited in fidelity receipts. A rigid shift is allowed "only if the cited text is byte-identical" (`7f505799b6`). There are 356 "re-anchor" commits (Sep 142, Oct 188).
-  - "Prose is pointer, never citable fact" and "every number cited anywhere must come from a committed probe with provenance stamps" (AGENTS.md).
+  - A citation gate re-checks every `file:line` cited in fidelity receipts. A rigid shift is allowed when "the cited text at the new lines is byte-identical to the text at the old lines" ("This is the rigid shift the preregistration allows", `7f505799b6`). There are 356 "re-anchor" commits (Sep 142, Oct 188).
+  - "Prose is pointer, never citable fact" (CLAUDE.md HEAD lines 250–251; also "PROSE IS A POINTER, NEVER A CITABLE FACT", line 604) and "every number cited anywhere must come from a committed probe with provenance stamps" (AGENTS.md).
   - A docs truth sweep on 2026-12-04 (PR #2774 and issues #2775–#2785) found doc claims that were false. Examples: #2778 "FEDERATION.md: import-linter contracts called 'zero-ignore', but three of four carry ignore lists"; #2785 "v1.0.1 is tagged but CHANGELOG.md has no 1.0.1 entry"; #2780 "legoesm test / legoesm benchmark are offered by the CLI but always raise".
   - The README states which steps were re-verified, at which sha and when ("Steps 3–6 were re-run on `main` at `da9d4a82b2` on 2026-12-03").
 - My own checks at HEAD:
@@ -244,7 +244,7 @@ Scout notes versus my measurements: 24,657 commits and 646 MB confirmed. The sco
 - The problem shows strongly:
   - Markdown files at month ends: Mar 23 → Apr 63 → May 202 → Jun 314 → Jul 534 → Aug 851 → Sep 1,427 → Oct 1,876 → Nov 2,480. Source: `git ls-tree` at month ends.
   - Markdown files added per month: Sep 764, Oct 817.
-  - At HEAD, 2,481 `.md` files totalling 76.5 MB and 923,690 lines. 1,754 are in `docs/ocean` and 869 sit flat in `docs/ocean/fidelity/`, 637 of them prefixed `PREREG_`.
+  - At HEAD, 2,481 `.md` files totalling 76.5 MB and 923,690 lines. 1,754 are in `docs/ocean` and 799 sit flat in `docs/ocean/fidelity/` (868 files of all kinds), 637 of them prefixed `PREREG_`.
   - 2,885 tracked paths contain "roundNNN", for example 24 per-round `test_…_roundNNN_receipt_citations.py`.
   - Only 85 `.md` files were ever deleted, 55 of them in March.
 - Cost: inferred. Nobody can read this. What makes it navigable is the gate scripts and the single "synthesis" and "state" docs. The sprawl is the audit trail the epistemic rules demand (pre-register, receipt, cite).
@@ -348,10 +348,10 @@ How it is kept small, or why it is not:
   - Stated reason: "umbrella issues without acceptance criteria rot and generate triage noise". Replaced by per-defect issues.
 - **Asking the user every side decision**
   - Introduced 2026-08-21 / 10-16. Changed 2026-11-03.
-  - Replaced by a majority vote of GLM, codex and author for detail choices. The user asked three times in one day.
+  - Replaced by a majority vote of GLM, codex and author for detail choices. The user asked three times in one day ("User, repeated three times in one day", CLAUDE.md HEAD lines 341–342, the 2026-11-03 REFINEMENT).
 
 ## Claims versus evidence
-- Author says: "5900+ commits have merged unverified" (`a5b524e132`). Backed: workflow runs end 2026-05-27, and 6,168 commits are dated between 2026-05-27 and 2026-08-01 (`git rev-list --count --since=2026-05-27 --until=2026-08-01 HEAD`).
+- Author says: "5900+ commits have merged unverified" (`a5b524e132`). Backed: workflow runs end 2026-05-27, and 6,178 commits are dated between 2026-05-27 and 2026-08-01 (`git rev-list --count --since=2026-05-27 --until=2026-08-01 HEAD`).
 - PR #1636 says "`CLAUDE.md` shrank". Not backed by size: 880 → 974 lines, 89,886 → 93,529 bytes against the parent.
 - `57c01a2368` says "CLAUDE.md shrink (~46% byte reduction)". I measure 35% (33,234 → 21,552 bytes against the parent). Directionally true.
 - `CONTRIBUTING.md` says "CI must be green". Contradicted: no CI runs since 2026-05-27; PRs show no checks.
@@ -360,7 +360,7 @@ How it is kept small, or why it is not:
 - `NEXT_STEPS.md`: "Task 12: 10-Year AMIP Run at C48/L40 ✅ COMPLETE" (2026-03-09). Inferred unsupported: no run record is committed, and later issues report AMIP lanes failing at defaults (#2781).
 - `validate_templates` docstring said "a template that validates here is runnable" (quoted in #2779). False until `0a2ff6b2a4`, which removed the claim.
 - README: Getting-started steps "re-run on `main` at `da9d4a82b2` on 2026-12-03". The README itself notes "no committed run record" for steps 1–2. The repository partly backs this.
-- #1699 closing: "Nothing is lost: the child issues stay open". Partly backed. The six transferred rows had no dedicated child issues that I could find.
+- #1699 closing: "Nothing is lost: the child issues stay open". Partly backed. The seven transferred rows had no dedicated child issues that I could find.
 - The scout note "project_status.md (7 commits 2026-06-03 to 2026-12-04)": 7 commits confirmed, first on 2026-06-04. It is a template-status table, not a project status file.
 
 ## Costs, limits, and what does not transfer
@@ -425,7 +425,7 @@ How it is kept small, or why it is not:
 - How the "Rule_master" ruleset (one approval required) coexists with unreviewed self-merges. Inferred: admin bypass. Not verifiable read-only.
 - Model attribution before April. March commits have trailers only 17% of the time, but `f2e63dd7d4` (April 2, no trailer) has Claude-style output tables. The human-versus-model share for early work is uncertain.
 - Whether the "round N" ORCA2 lane (about 2,800 commits) ran as an unattended loop like Ralph. The commits carry Claude-Session trailers, and the PRs are batched by round ranges, but no loop configuration file for it was found.
-- The fate of the six rows transferred from #1455 to #1699. I searched issue titles only, not bodies or comments of later issues.
+- The fate of the seven rows transferred from #1455 to #1699. I searched issue titles only, not bodies or comments of later issues.
 - Comments on most issues and PRs were not read. Review dynamics between the two maintainers, for example whether Balwada ever reviews Gentine's PRs, rest on a 30-PR sample.
 - Naming-debt counts: my `git grep -w -o` count may use a different method from the 2026-05-29 count in CLAUDE.md.
 - Claude memory files referenced by `[[...]]` links (e.g. `[[reuse-the-working-path-dont-rebuild]]`) live outside the repository, so part of the instruction layer cannot be seen.

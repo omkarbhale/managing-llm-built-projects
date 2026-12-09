@@ -16,7 +16,7 @@ A one-person C++20/CUDA derivatives-pricing library (payoff scripting language, 
 |---|---|---|
 | Large | 1,565 tracked files; C++ `.cpp` 107,237 lines + `.hpp` 42,363 + `.cu` 4,049; Python 56,807; TS/TSX 58,706; markdown 26,076 lines in 74 files. `include/`+`src/` = 97,685 lines. Code bytes grew 1.4 MB (2026-08-31) → 6.9 MB (09-30) → 8.9 MB (10-31) → 11.5 MB (11-30) → 12.2 MB (12-09) | `( cd <clone> && git ls-files -z -- '*.cpp' \| xargs -0 cat \| wc -l )` etc.; `git ls-tree -r -l <rev>` summed over code extensions |
 | Long-lived | First commit 2026-01-05 (`a5fdfde`), last 2026-12-08. Months: 2026-01 2, 02 13, 03 11, 07 7, 09 317, 10 100, 11 413, 12 98. Real activity is Sept–Dec 2026 (~3.3 months, 928 of 961 commits); Jan–Jul is a small human prototype | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
-| Mostly model-written | 588 of 643 non-merge commits (91%) carry `Co-Authored-By: Claude ...` (Opus 5.5 387, Sonnet 5 98, Opus 5 93, Fable 5.2 15). Since 2026-09-01: 588 of 610 (96%); every non-merge commit Oct–Dec has the trailer. The 22 September commits without a trailer are in the same conventional-commit, WP-referencing style (Inferred: also model-written; absence of a trailer proves nothing). All 336 PR bodies end with "Generated with Claude Code"; 28 of 140 issue bodies do. Every commit to `CLAUDE.md` (56/56), `blueprint/` (237/238), `.claude/` (12/12) carries the trailer | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-commit loop; API metadata in `tools-HadrienT-quant-modeling/items.tsv` |
+| Mostly model-written | 588 of 643 non-merge commits (91%) carry `Co-Authored-By: Claude ...` (non-merge trailer lines: Opus 5.5 383, Sonnet 5 98, Opus 5 92, Fable 5.2 15). Since 2026-09-01: 588 of 610 (96%); every non-merge commit Oct–Dec has the trailer. The 22 September commits without a trailer are in the same conventional-commit, WP-referencing style (Inferred: also model-written; absence of a trailer proves nothing). All 336 PR bodies end with "Generated with Claude Code"; 28 of 140 issue bodies do. Every commit to `CLAUDE.md` (56/56), `blueprint/` (237/238), `.claude/` (12/12) carries the trailer | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-commit loop; API metadata in `tools-HadrienT-quant-modeling/items.tsv` |
 | One person / tiny team | All commits by HadrienT (641 + 56 merges under one address, 132 + 130 GitHub-web merges and 1 commit under the noreply address) plus 1 commit authored "Claude" (`03a1e8c`, 2026-10-03). All 140 issues and 336 PRs opened by HadrienT; 0 reviews on any PR | `git log --format='%an\|%ae\|%P'`; `gh-axi pr list` review column = none for 336/336 |
 
 Verdict: qualifies on all four criteria, with one qualification: "long-lived" rests on ~3.3 months of intense model-driven work (Sept–Dec 2026) on top of an older, small human prototype; the scout's "11 months" is calendar span, not activity. The scout's "64 of the latest 100 commits carry trailers" is right when merges are counted (64/100); among the latest 100 non-merge commits it is 100/100.
@@ -47,7 +47,7 @@ Verdict: qualifies on all four criteria, with one qualification: "long-lived" re
 | Target layout | `etc/structure.md` | Target layout of the pricing module | 365 lines | 2026-02-14 | 2026-12-01 | mixed | Rarely |
 | Design explainer | `etc/bytecode-aad-gpu-ordre-2.md` | What goes beyond the reference books; CLAUDE.md: "Keep it up to date when this code changes" | 1,187 lines | 2026-10-03 | 2026-12-01 | Claude | Yes (18 commits) |
 | Bibliography | `etc/bibliographie.md` | Reading list | 316 lines | 2026-10-01 | 2026-11-11 | Claude | Occasionally |
-| Research notes | `reports/…md`, `research_notes/…/` (8 files) | "Deep research run 2026-12-05" on published closed forms usable as test oracles | 8 files | `2206122` 2026-12-07 | same | Claude | Being moved out (open PR #480) |
+| Research notes | `reports/…md`, `research_notes/…/` (8 files) | "Deep research run 2026-12-05" on published closed forms usable as test oracles | 8 files | `2206122` 2026-12-07 | same | Claude | Moved out after the studied HEAD (PR #480, merged 2026-12-09) |
 | Runbook | `deploy/RUNBOOK.md` | Operations of the self-hosted site | 658 lines | 2026-09-09 | 2026-12-01 | Claude | Yes (24 commits) |
 | Issue tracker | GitHub Issues | "The project's 'JIRA'"; tasks, bugs, tracking issues, deferred lists, session-resume notes, maintainer decisions | 140 issues, 26 open; 226 comments | issue #4 (WP 00) | ongoing | Claude through the owner's `gh` account | Yes |
 | PRs | GitHub PRs | One per lot or fix; bodies with measurements and gate results; stacks combined into one PR | 336 (273 merged, 61 closed, 2 open), 0 reviews | #8 2026-09-09 | ongoing | Claude | Yes |
@@ -92,7 +92,7 @@ What they do: three layers of status, none of which needs running the code. (a) 
 
 Evidence: 33 of 34 WP files carry a status at HEAD (loop over `blueprint/wp/*.md` grepping the status row). #217's body opens "Where the performance chantier stands, so that a new session can pick it up from here" and lists "Deployed", "Open PRs (not merged)", "Measured, not adopted", "Left, each a lot of its own", "Decisions pending".
 
-Cost: the status rows are long prose (WP 33's status cell is ~1,000 characters); #217 accumulated 27 comments. WP 26 grew from 408 to 3,309 lines in four weeks (101 commits), much of it measurement logs.
+Cost: the status rows are long prose (WP 33's status cell is ~1,000 characters); #217 accumulated 27 comments. WP 26 grew from 408 to 3,309 lines in 23 days (`c6b7e00` 2026-11-10 to `8308ff7` 2026-12-03; 101 commits counting merges, 90 without), much of it measurement logs.
 
 Where it breaks: WP 23 (2,951 lines) has no status row at all, although `c446659` said "WP 23 and 24 follow with their own PRs"; only WP 24 followed. WP 25 says "In progress" while #217 (2026-11-17) says "ML (#176) put aside by the maintainer" and #435 (2026-12-04) says "WP 25 is set aside". The rule ties status updates to "the PR of the lot that changes it", so a decision taken without a lot (setting ML aside) never reaches the WP. Issue #384's closing comment had to be corrected: "#383 is handled in PR #385, which is **not merged yet** (it was open when this issue closed)".
 
@@ -134,7 +134,7 @@ Where it breaks: C++ boundary rules ("no engine branches on a product type") hav
 
 ### P6 Decisions do not persist
 
-What they do: decisions are dated and attributed to the maintainer, and written where the next session reads them: in CLAUDE.md for cross-cutting rules ("**Performance first, the books as references (decided by the maintainer on 2026-11-12).**"), in numbered decision lists in WPs (WP 33 §3 D1–D6; WP 23 §14.12 "Décisions D2, D3 et D4 (2026-10-02)"; per-WP ADR series ADR-A1…A10, G1…G7, M1…M5, S1…S8, X1…X2), and in tracking-issue comments ("**Maintainer's decisions, 2026-11-16 evening** (asked one by one)" in #217, twelve decisions). Six commit subjects end "(maintainer's decision)" (e.g. `ebc38b8`, "Delete the hand-written GPU derivatives (maintainer's decision, WP 27 §14.13)"). `blueprint/decisions.md` header: "révoquer [une décision] demande d'écrire ici pourquoi, pas de la contourner en douce".
+What they do: decisions are dated and attributed to the maintainer, and written where the next session reads them: in CLAUDE.md for cross-cutting rules ("**Performance first, the books as references (decided by the maintainer on 2026-11-12).**"), in numbered decision lists in WPs (WP 33 §3 D1–D6; WP 23 §14.12 "Décisions D2, D3 et D4 (2026-10-02)"; per-WP ADR series ADR-A1…A10, G1…G7, M1…M5, S1…S8, X1…X2), and in tracking-issue comments ("**Maintainer's decisions, 2026-11-16 evening** (asked one by one)" in #217, twelve decisions). Six commit subjects contain "(maintainer's decision" (e.g. `ebc38b8`; `3732b00`, "Delete the hand-written GPU derivatives (maintainer's decision, WP 27 §14.13)"). `blueprint/decisions.md` header: "révoquer [une décision] demande d'écrire ici pourquoi, pas de la contourner en douce".
 
 Evidence that decisions do get reopened, visibly: the Yahoo Finance fallback policy changed three times and each change was written down: CLAUDE.md said "to be removed"; `d50aaa0` (2026-09-19) "The maintainer decided otherwise: they stay, so the API keeps working while data-ingest is not reliable"; `eaa6db9` (2026-11-26) removed them ("removed by the maintainer on 2026-11-26 (WP 31: Yahoo's data is not trusted)"). The "stop adding products" rule ("Roadmap rule not to be bypassed") was lifted in `c3e4165` (2026-11-17) with a one-line commit.
 
@@ -190,7 +190,7 @@ Where it breaks: the tracking issue #217 is itself long (27 comments) and its bo
 
 ### P12 Document sprawl
 
-What they do: an explicit rule against session handoff files: "**Never** a markdown handoff file between sessions. A task that outlives the session is an issue." (present since the first CLAUDE.md, `f7e0c70`, as "**Jamais** de fichier markdown de passation entre sessions"). Design lives in one WP per topic; "A work package that no longer serves anything is deleted, not left stale" (WP 99 deleted). Duplicated docs merged (#378 C2). Research notes moved to the agent-environment repository next to the knowledge-base manifests (open PR #480: "it now lives in AgenticEnv, next to its ingestion manifests").
+What they do: an explicit rule against session handoff files: "**Never** a markdown handoff file between sessions. A task that outlives the session is an issue." (present since the first CLAUDE.md, `f7e0c70`, as "**Jamais** de fichier markdown de passation entre sessions"). Design lives in one WP per topic; "A work package that no longer serves anything is deleted, not left stale" (WP 99 deleted). Duplicated docs merged (#378 C2). Research notes moved to the agent-environment repository next to the knowledge-base manifests (PR #480, merged 2026-12-09 after the studied HEAD: "it now lives in AgenticEnv, next to its ingestion manifests").
 
 Evidence: only 2 markdown files ever deleted (`git log --diff-filter=D`: `blueprint/wp/99-recovered-work.md`, `etc/ROADMAP.md` plus `.txt` duplicates); no handoff/notes/plan files exist in history. Markdown files 35 (2026-09-30) → 40 → 51 → 74 (2026-12-09); December's +24 are mostly vendored NVIDIA skills (11 files) and research notes (8).
 
@@ -269,7 +269,7 @@ Skills: hpc-finance (171 lines) is the method skill and the most edited (8 commi
 - 2026-11-26: "Resume" issue #384 as a session handoff.
 - 2026-12-01: cleanup issue #378 lots (doc dedup, dead code, execution-path table).
 - 2026-12-04: context-cost day: #434 compact test output, #435 CLAUDE.md trim into skills, #436 MCP tools, #437 Haiku CI watcher, #444.
-- 2026-12-05 → 12-08: WP 33 with maintainer decisions up front; overnight stack combined into #476; NVIDIA skills vendored; research notes added then proposed for move to AgenticEnv (#480, open).
+- 2026-12-05 → 12-08: WP 33 with maintainer decisions up front; overnight stack combined into #476; NVIDIA skills vendored; research notes added then moved to AgenticEnv (#480, merged 2026-12-09, after the studied HEAD).
 
 ## Tried and abandoned
 
@@ -281,7 +281,7 @@ Skills: hpc-finance (171 lines) is the method skill and the most edited (8 commi
 - Pre-push hook running cmake+ctest: claimed in the first CLAUDE.md ("Le hook pre-push lance `cmake + ctest`"), found not installed in PR #52 (2026-09-19); still defined in `.pre-commit-config.yaml`, replaced by the three test levels and `test_affected.py --pr` (2026-11-11).
 - Local LLM (`llama-server`) for the product's scripting assistant: replaced by the Anthropic API 2026-11-19 (`930ff21`, issue #333 cost study, #337). Product-side, but it freed the V100s the GPU tests competed with (#217: "GPU tests then hit `out of memory` (environment, not regression)").
 - French as the documentation language: dropped 2026-10-31 (`27349b1`); old French docs kept.
-- In-repo research notes: added 2026-12-07 (`2206122`), proposed for removal 2026-12-09 (PR #480, open) because they belong next to the knowledge-base ingestion manifests in AgenticEnv.
+- In-repo research notes: added 2026-12-07 (`2206122`), removed by PR #480 (opened and merged 2026-12-09, after the studied HEAD) because they belong next to the knowledge-base ingestion manifests in AgenticEnv.
 
 ## Claims versus evidence
 

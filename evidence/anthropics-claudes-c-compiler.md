@@ -69,7 +69,7 @@ Scout figures: "claude 3980, carlini 2" and "trailers on 76 of the latest 100 co
 
 ## How work flows
 
-- **Claiming.** An agent looking for work writes `current_tasks/<snake_case_task>.txt` and commits it with a subject like "Lock: …", "Lock task: …", "Take lock: …" or "Take task …". In all, 2,005 commit subjects start with "Lock". It pushes to the shared bare upstream. When it finishes, it commits the fix, then deletes the lock in a commit such as "Remove task lock: … (completed)" or "Unlock task: …". About 579 subjects follow that pattern. 2,059 of the 3,982 commits touch only `current_tasks/` (awk over `git log --name-only`).
+- **Claiming.** An agent looking for work writes `current_tasks/<snake_case_task>.txt` and commits it with a subject like "Lock: …", "Lock task: …", "Take lock: …" or "Take task …". In all, 2,005 commit subjects start with "Lock". It pushes to the shared bare upstream. When it finishes, it commits the fix, then deletes the lock in a commit such as "Remove task lock: … (completed)" or "Unlock task: …". About 579 subjects follow that pattern. 2,036 of the 3,982 commits touch only `current_tasks/` (over `git log --name-only`).
   - Author says (blog): "If two agents try to claim the same task, git's synchronization forces the second agent to pick a different one." The repository backs this only partly. The lock is keyed by a filename each agent invents, so the same work can be claimed under two names (see P9).
 - **Lock content has no fixed schema.** Early locks are mini-specs: "Task:", "Currently:", "Plan: 1…6" (current_tasks/implement_array_subscript_and_lvalue_assignments.txt at ce657fb2). Field use across all lock additions: "Status:" 906, "Task:" 778, "Started:" 282, "Root cause:" 219, "Plan:" 133, "Files to modify:" 41. The status value is spelled at least 10 ways ("in_progress" 634, "IN PROGRESS" 81, "In progress" 60, "LOCKED" 15, …). The average lock shrank from 15-19 lines a day (01-23 to 01-28) to 7-9 lines (02-03 to 02-05). Lines of 2 or fewer: 52 on 02-05, against 1-6 a day in the first week. Late locks can be one line: "Fixing postgres project to compile and pass tests on x86." (42784d77).
 - **Sizing.** Each agent sizes its own work. Most commits are one bug or feature with one commit and one lock. Larger efforts get a numbered plan in `ideas/`, executed as a commit series (walk 1).
@@ -100,7 +100,7 @@ Scout figures: "claude 3980, carlini 2" and "trailers on 76 of the latest 100 co
 ### P1 Cannot tell what is done
 
 - **What they did.** They used four kinds of "where are we" surface, one after another:
-  - (a) The README status block with live pass rates, 01-23 to 01-27. 18 distinct values, from "x86-64: ~13% passing" (26f6f8b2) to "x86-64: 99.6% passing (2979/2990)". Removed in 99c9052f, "Rewrite README.md as a clean project README".
+  - (a) The README status block with live pass rates, 01-23 to 01-27. 29 distinct x86-64 pass rates, from "x86-64: ~13% passing" (26f6f8b2) to "x86-64: 99.6% passing (2979/2990)". Removed in 99c9052f, "Rewrite README.md as a clean project README".
   - (b) Per-architecture failure inventories. `ideas/fix_remaining_x86_tests.txt` (01-25): "Total: 402 failing out of 29893 (98.6% pass rate)", grouped by root-cause category with sample test names.
   - (c) Project matrices: `ideas/project_triage.txt` ("Status of all 16 verification targets as of 2026-01-27"), then `ideas/new_projects.txt` ("Format: project_name: PASS/FAIL (notes)"), then `ideas/new_projects_myasm.txt`. The last is a markdown table of 279 projects × {x86, i686, arm, riscv}, each cell PASS, FAIL, TODO or SKIP, with a notes column naming the fix.
   - (d) The `current_tasks/` directory, as the live list of work in progress.
@@ -113,7 +113,7 @@ Scout figures: "claude 3980, carlini 2" and "trailers on 76 of the latest 100 co
     - `fix_arm_asm_quad_prel64_relocation.txt` was added inside the fix commit 40eb2f21 itself and never removed.
     - `fix_macro_param_prefix_substitution.txt` (e3b5b1b1, 12:17) was locked 4 minutes after 9a6cabd1 (12:13) had fixed the same bug under the lock name `fix_x86_macro_param_boundary`.
     - `ideas/fix_riscv_kernel_boot_hang.txt` stays in the backlog although 0de43078 reports "verify_kernel.py --arch riscv: SUCCESS (was FAIL before fix)".
-- **Whether the problem shows.** Yes. 23 commits exist only to clear stale locks ("Remove 10 stale current_tasks lock files that were over 2 hours old", 64e99bd8), and 14 harness resets clear all locks.
+- **Whether the problem shows.** Yes. 21 commits clear stale locks, 6 of them alongside other work ("Remove 10 stale current_tasks lock files that were over 2 hours old", 64e99bd8), and 14 harness resets clear all locks.
 
 ### P2 A fix keeps coming back
 
@@ -195,9 +195,9 @@ Scout figures: "claude 3980, carlini 2" and "trailers on 76 of the latest 100 co
 
 - **What they did.** Lock files claim work by filename. There was no central assignment. The harness reset all locks on each new run (14 times).
 - **Evidence of failure modes:**
-  - **Stale locks from dead agents**: 23 cleanup commits; locks older than "2 hours" were swept by convention (002201a4, 64e99bd8). One swept lock was `fix_riscv_kernel_boot_hang.txt`, claimed at a55065e4 01:24 and swept at 07:08.
+  - **Stale locks from dead agents**: 21 commits clear stale locks; locks older than "2 hours" were swept by convention (002201a4, 64e99bd8). One swept lock was `fix_riscv_kernel_boot_hang.txt`, claimed at a55065e4 01:24 and swept at 07:08.
   - **Same task under different names**: befaa9c1 "Remove duplicate task lock: x86 asm variable assignment (already locked)"; the macro-prefix bug fixed and re-claimed 4 minutes apart (P1). 47 lock paths were created more than once (`fix_clippy_warnings.txt` 4 times).
-  - **Work already done elsewhere**: 76 subjects match "already fixed/completed/passes|duplicate|another agent". Examples: 4566b5fc "RISC-V CSR immediate encoding already fixed in bb04cda6"; 8239c9ec "Switch task: drop squashfuse (already passes), pick tree-sitter".
+  - **Work already done elsewhere**: 42 subjects say the work was already done, already locked or done by another agent (`git log --format=%s | grep -iE 'already|another agent|duplicate (task|lock)'` gives 43; one is unrelated). Examples: 4566b5fc "RISC-V CSR immediate encoding already fixed in bb04cda6"; 8239c9ec "Switch task: drop squashfuse (already passes), pick tree-sitter".
   - **Lock commits carrying unrelated code**: a55065e4 "Lock task: fix RISC-V kernel boot hang" also changes `src/frontend/preprocessor/pipeline.rs` and two lowering files.
   - **Conventions drift between agents**: a root `LOCK` file (01-24 to 02-01), a `completed_tasks/` archive, and 10+ spellings of the status value.
   - **Batch claiming late in the run**: 02-03 17:30-18:03, eleven "Lock: fix_<project> (in_progress)" commits in 33 minutes (3a886bfb to 3feff027). json-c was unlocked within 2 minutes as "already passes all architectures" (2bdeab01).
@@ -344,7 +344,7 @@ This repository does it **partly, with tests as the encoding of intent rather th
 
 ## Costs, limits, and what does not transfer
 
-- **Bookkeeping cost.** 52% of all commits (2,059 of 3,982) touch only `current_tasks/`. A further 23 commits clean stale locks and 14 reset everything. Lock churn dominates the history, and `git log` is unreadable as a narrative without filtering.
+- **Bookkeeping cost.** 51% of all commits (2,036 of 3,982) touch only `current_tasks/`. 21 commits clear stale locks and 14 reset everything. Lock churn dominates the history, and `git log` is unreadable as a narrative without filtering.
 - **Documentation cost.** A full agent role spent on docs, with 424 doc-touching commits. Line-count tables forced repeated edits.
 - **Suits:**
   - A task with an external, near-complete, machine-checkable oracle: a compiler against GCC and test suites.

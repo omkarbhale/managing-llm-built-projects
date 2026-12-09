@@ -68,8 +68,8 @@ Verdict: it meets all four criteria. Size is at the low end of "large" (about 62
 - **Intent arrives** as a conversation with the developer (spec status lines say "approved (conversation, 2026-10-23)"; `docs/superpowers/specs/2026-10-23-meridian-work-unit-resolution-design.md`), as a GitHub issue (harperreed filed 13 product-wish issues, #40–#52, within seconds of each other on 2026-08-06), or as a bug the agent finds and files (#70–#72, #112–#115).
 - **Design and plan.** For a non-trivial feature the agent writes a dated spec under `docs/superpowers/specs/` and then a plan under `docs/superpowers/plans/`. Both are reviewed by further agent passes before code is written: commits such as 47519cb "docs(spec): address spec review — pin layout math and colour agreement", 18c4efc "docs(plan): fix plan-review blockers — Task 9 integration…", and ffbb600/e9708b9 "docs(spec): fix cross-package placement + defer SigLIP (review pass 1)" / "(review pass 2)" (2026-09-10 to 09-16). 18 PR bodies link their spec or plan.
 - **Sizing.** Large features are split into numbered stacked PRs with one plan each. Graph slices became `2026-10-21-graph-slices-pr1..pr4.md` and PRs #120–#123, all merged within about 36 hours. PR bodies state file overlap explicitly, for example #60: "touches no files #59 touches — branched from `main`, so the two are independent."
-- **Build.** The work is done by "subagent-driven" execution: PR #123 says "Subagent-driven (fresh implementer per task + an independent adversarial pre-merge review → MERGE-READY, no blockers)"; PR #121 says the same. Commits are conventional and typed: feat 329, fix 307, docs 141, test 27, refactor 27, review 8. Bodies have a median of 8 lines and a 90th percentile of 25 (measured over all non-merge commits).
-- **Review.** CodeRabbit reviews almost every PR. The agent answers each round with commits titled "address CodeRabbit on #145" or "address review on #144" (30 non-merge commit subjects mention CodeRabbit; 30 more say "address review"). No second human reviews. Reviewer logins across all PRs are only `coderabbitai[bot]` (71 PRs), `sugi-chan` (9 PRs, replies on his own PRs) and `harperreed` (3 of his own PRs). 39 PRs have no review at all.
+- **Build.** The work is done by "subagent-driven" execution: PR #123 says "Subagent-driven (fresh implementer per task + an independent adversarial pre-merge review → MERGE-READY, no blockers)"; PR #121 reports "Per-task reviews + a full **independent pre-merge review** → **MERGE-READY, no blockers**". Commits are conventional and typed: feat 329, fix 307, docs 141, test 27, refactor 27, review 8. Bodies have a median of 8 lines and a 90th percentile of 25 (measured over all non-merge commits).
+- **Review.** CodeRabbit reviews almost every PR. The agent answers each round with commits titled "address CodeRabbit on #145" or "address review on #144" (30 non-merge commit subjects mention CodeRabbit; 14 more match "address … review"). Second human reviews are almost absent. Reviewer logins across all PRs are only `coderabbitai[bot]` (71 PRs), `sugi-chan` (9 PRs: replies on his own PRs, plus the only APPROVED review in the history, on yjaguar's PR #25, 2026-06-25, before the ruleset existed) and `harperreed` (3 of his own PRs). 39 PRs have no review at all.
 - **Merge.** The developer merges on GitHub. Merge commits are authored "Michael Sugimura" (97 of 113 merges).
 
 **Unit of work walked end to end: per-noosphere model targets (PR #145, 2026-12-05 to 12-07)**
@@ -111,7 +111,7 @@ Verdict: it meets all four criteria. Size is at the low end of "large" (about 62
   - The silo feature merged (#88), was reverted by mistake (#89, "a misread of the review, which was actually ✅ ship-it", PR #91) and was reapplied (#91), all on 2026-08-24.
   - #141 was merged into its base feature branch instead of main and had to be re-landed as #143.
   - Most fix-touched files (`git log --grep='^fix' --name-only`): `orchestrator/src/routes/ingest.py` 21, `frontend/public/cosmic-viz.html` 21, `sqlite_store.py` 20, `worker/src/db.py` 19, `orchestrator/src/db.py` 18. The two copies of `db.py` are near the top, which supports the case for the mirror test.
-- Where it breaks: the guards live in the worker suite, which CI does not run (test.yml has no worker job; PR #27 body says so). One worker guard has failed for days without anyone fixing it: CLAUDE.md line 170 says "A source-scan test (`worker/tests/test_summarization_model_routing.py`) enforces the split". Yet PRs #138, #139, #144, #145, #146, #147, #148 and #149 (2026-12-02 to 12-08) each report "The 7 failures are the known ones in `test_summarization_model_routing.py`". The file has not been changed since f58d88e (2026-10-29).
+- Where it breaks: the guards live in the worker suite, which CI does not run (test.yml has no worker job; PR #27 body says so). One worker guard has failed for days without anyone fixing it: CLAUDE.md line 170 says "A source-scan test (`worker/tests/test_summarization_model_routing.py`) enforces the split". Yet PRs #138, #139, #144, #145, #146, #147, #148 and #149 (2026-12-02 to 12-08) each report the same 7 failures in `test_summarization_model_routing`; #146–#149 call them "the known ones in `test_summarization_model_routing.py`", #144 and #145 "the pre-existing … ones on main". The file has not been changed since f58d88e (2026-10-29).
 - Cost: the restore after #27 was "re-deriving the whole process from the spec + judge skill (commits 9829613..a9037e0)" (CLAUDE.md line 272).
 
 ### P3 Deferred things vanish
@@ -197,7 +197,7 @@ Verdict: it meets all four criteria. Size is at the low end of "large" (about 62
   - Experiments carry honest n-sizes ("Evidence is **n=1** (bake-off) / **n=2** (board) — directional, not significant", ADR-0001).
   - A domain-level human gate inside the product: graph corrections are "advisory, human-gated — it orders the queue, never auto-applies" (CLAUDE.md line 460).
 - Gate gaps found:
-  - The `main` ruleset requires one approving review and the checks `orchestrator pytest` and `frontend e2e`. In practice there are no human approvals by anyone but the author (reviewer logins above).
+  - The `main` ruleset requires one approving review and the checks `orchestrator pytest` and `frontend e2e`. In practice no human has approved a PR since the ruleset was created; the only approval in the history is sugi-chan's on yjaguar's PR #25 (2026-06-25), before it (reviewer logins above).
   - PRs #122, #123, #124 and #125 merged with `orchestrator pytest` failing (check runs for #122/#123 confirmed through the API). #138, #139 and #140 also merged with a failing check.
   - PR #126 then admitted "CI on `main` was actually red on a different set — a real regression from our own slice work that only runs in CI". Those tests `importorskip("mcp")` and so skipped locally.
   - The worker suite (564 tests, including all the simmer guards) never runs in CI.
@@ -225,7 +225,7 @@ Verdict: it meets all four criteria. Size is at the low end of "large" (about 62
 - Cost: there is no single place to look; status questions need archaeology.
 
 ### Other: Self-merging past your own protections
-- The ruleset (created 2026-07-13) requires review and checks, yet 0 PRs have an approving review from a second person, and failing required checks were merged at least 7 times after the ruleset existed (#122–#125, #138–#140). Inferred: an admin bypass is routine, so the ruleset documents an intent rather than enforcing it.
+- The ruleset (created 2026-07-13) requires review and checks, yet 0 PRs merged after it have an approving review from a second person (the only approval in the history, on #25, predates it), and failing required checks were merged at least 7 times after the ruleset existed (#122–#125, #138–#140). Inferred: an admin bypass is routine, so the ruleset documents an intent rather than enforcing it.
 
 No evidence found for: none of P1–P12 is without evidence.
 
@@ -311,15 +311,15 @@ Verdict: the wishes-to-checklist-to-status loop was tried in spring 2026 and dro
 | Jiffy issue-to-agent bot | 2026-10-27 (#112) | 2026-11-05 after 5 failed attempts | Developer-driven Claude Code sessions | "Setup failed" | https://github.com/2389-research/orrery/issues/112 |
 | Cloud multi-tenant architecture (product, with its doc set) | Mar–Apr 2026 | 848817c 2026-04-12 | Local-first SQLite | future_work.md "Local-first simplification — removed all Firebase/Firestore/Google Cloud dependencies"; tags preserve it | `docs/archived/*` |
 | Agentic `refine()` simmer | 2026-03 | #27/#29, June | Decomposed loop (ADR-0001) | "~27× cheaper, ~3.8× faster" (n=1) | ADR-0001; tag `exp/pre-decomposition-simmer` |
-| Issue #35 proposals (CODEOWNERS, SDK pin, required simmer check) | proposed 2026-08 (4 months before study) | Not implemented | — | Open issue | https://github.com/2389-research/orrery/issues/35 |
+| Issue #35 proposals (CODEOWNERS, SDK pin, required simmer check) | proposed 2026-07-13 (about 5 months before study) | Not implemented | — | Open issue | https://github.com/2389-research/orrery/issues/35 |
 
 ## Claims versus evidence
 
 - Claim (CLAUDE.md line 255): the simmer invariants are "enforced by `worker/tests/test_simmer_core.py`". The test exists and covers them, but the worker suite is not in CI (test.yml) and the ruleset does not require it. Enforcement is local only.
-- Claim (CLAUDE.md line 170): "A source-scan test (`worker/tests/test_summarization_model_routing.py`) enforces the split." The test fails with 7 failures, which PRs #138–#149 report as "known".
+- Claim (CLAUDE.md line 170): "A source-scan test (`worker/tests/test_summarization_model_routing.py`) enforces the split." The test fails with 7 failures, which PRs #138, #139 and #144–#149 report as known or pre-existing.
 - Claim (`contracts/README.md`): "`openapi.json` … `test_openapi_contract.py` fails until it matches the app". Backed: orchestrator pytest runs in CI, pinned to the lockfile (test.yml lines 34–41), and feature PRs regenerate it (#145 "`contracts/openapi.json` is regenerated, additively").
 - Claim (test.yml header): tests run "on every PR … Without this… regressions sneak in." Backed in part: CI runs, but red checks were merged (#122–#125).
-- Claim (PR #91): the revert #89 was "a misread of the review, which was actually ✅ ship-it". Consistent with the timeline: #88, #89 and #91 all merged on 2026-08-24 within minutes, and the worker code is "byte-identical".
+- Claim (PR #91): the revert #89 was "a misread of the review, which was actually ✅ ship-it". Consistent with the timeline: #88, #89 and #91 all merged on 2026-08-24 within about an hour (21:01, 21:51 and 22:03 UTC), and the worker code is "byte-identical".
 - Claim (docs/README.md): "New specs go in `active/`". Contradicted: no file has been added to `active/` since April. New specs go to `docs/superpowers/specs/`.
 - Claim (docs/adr/README.md): "an ADR's Context cites the experiments that justified it". Backed for ADR-0001, the only one.
 - Author says (issue #35, CLAUDE.md): agents "repeatedly" simplify the simmer stages. The repository shows one instance (#27). Thin.
@@ -384,7 +384,7 @@ Verdict: the wishes-to-checklist-to-status loop was tried in spring 2026 and dro
 - Whether the merges with red required checks used an admin bypass, or whether the ruleset was set to a mode that allowed them: the ruleset says `enforcement: active`. Bypass actors were not readable in the API response.
 - Whether the simmer fence prevented later drift: the simmer files were barely touched after 2026-06-26, so its effect cannot be measured.
 - The "agents repeatedly simplify" claim rests on one documented incident (#27).
-- How much the human reads: no PR has a human review comment by a non-author. The inference that PR bodies are the human's reading surface comes from their style, not from recorded behaviour.
+- How much the human reads: apart from sugi-chan's approval of yjaguar's PR #25, no PR has a human review by a non-author. The inference that PR bodies are the human's reading surface comes from their style, not from recorded behaviour.
 - Session-level practice (prompts, how subagents are launched) is not in the repo; only its outputs are (plan headers, PR text). No `.claude/` directory, skills or hooks are committed.
 - Spec and plan files may have been edited in uncommitted working trees; committed history shows them as write-once.
 - "Michael Sugimura" and "sugi-chan" share one noreply email; I treat them as one person.

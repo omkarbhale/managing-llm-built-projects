@@ -28,7 +28,7 @@ ArtCraft is a desktop app (Tauri + Rust + TypeScript, plus a newer pure-Rust egu
 | Authors | `main`: 12 identities (Dylan M. Taylor 36, Brandon Thomas 20, FredApps 10, BFlat 6, dependabot 1, 7 others with 1 each). Historical: 59 identities; Brandon Thomas 8,879 of 14,972 (59%). 2026 historical: Brandon Thomas 688, BFlat/bflatastic 362, Tanish Manku 49, hanashi 43 | `git shortlog -sne` |
 | PR authors | 95 distinct PR authors since 2026-09-11. Merged PRs created since then: dylanmtaylor 31, echelon 23, FredApps 10, bflatastic 6; outside contributors mostly unmerged | REST PR listing |
 | Size at HEAD | 5,852 tracked files. 3,257 `.rs` files, about 275k lines excluding `crates/vendor`. 1,666 `.ts`/`.tsx` files, about 210k lines. Historical tree: 18,811 files, 24.7 MB of `.rs` | `git ls-tree -r`, `git cat-file --batch \| wc -l` (counts include one batch header per file) |
-| Model-written signals | `Co-authored-by: Claude Opus 5.5` on 6 of 80 `main` commits. 0 Claude/Codex trailers in 14,972 historical commits. "Generated with Claude Code" in a few PR bodies (for example #2043). Agent tooling in the repository: root `CLAUDE.md` from 2026-03-23; `agent_notify_server` "for long-running agents (Claude Code, in particular)" on 2026-05-21; an agent reviewer persona "ReviewerA" posting 123 reviews in 4 hours; issues opened by a bot that say "AI-generated issue (Haiku)". House rule 15 (2026-11-06 to 2026-11-24) forbade agent attribution: "A pull request does not say an agent wrote it." | `git log --format=%B \| grep -i co-authored-by`; `dc6006f625`; PR reviews |
+| Model-written signals | `Co-authored-by: Claude Opus 5.5` on 6 of 80 `main` commits. 5 Claude trailers in 14,972 historical commits (2026-02-28 to 2026-06-25, for example `99592a1bff`, #1053). "Generated with Claude Code" in a few PR bodies (for example #2043). Agent tooling in the repository: root `CLAUDE.md` from 2026-03-23; `agent_notify_server` "for long-running agents (Claude Code, in particular)" on 2026-05-21; an agent reviewer persona "ReviewerA" posting 123 reviews in 4 hours; issues opened by a bot that say "AI-generated issue (Haiku)". House rule 15 (2026-11-06 to 2026-11-24) forbade agent attribution: "A pull request does not say an agent wrote it." | `git log --format=%B \| grep -i co-authored-by`; `dc6006f625`; PR reviews |
 | PR-body signal | Average non-Dependabot PR body length was 11–69 characters per year in 2022–2025. By month in 2026: 01:59, 04:129, 06:205, 07:372, 10:1,552, 11:1,952. echelon's 498 merged PRs from 2026-01 to 2026-09 average 11 characters | `jq` over the PR listing |
 
 Verdict: large (yes); long-lived (yes, 2015 to now, but `main` restarted 2026-09-11); mostly model-written (strong signals of heavy agent use from 2026-03 on, but authorship is not provable from trailers, which were discouraged by policy for part of the period); one person or a tiny team (no: a small core team of 3 to 5, an organisation-wide standards process, and 95 outside PR authors since the reset).
@@ -70,7 +70,7 @@ Verdict: large (yes); long-lived (yes, 2015 to now, but `main` restarted 2026-09
 | CI: release | `artcraft-{macos,windows,linux}-publish.yml`, `freebsd.yml`, `packaging-lint.yml`, `notify-services.yml` | Release builds on `release` branches; nightly FreeBSD; packaging lint; notify `artcraft-services` | 124–252 lines | 2026-09-11 to 2026-11-27 | 2026-12 | dylanmtaylor, FredApps | Yes |
 | Review bot | `.coderabbit.yaml` | CodeRabbit auto-review; skips Dependabot | 6 lines | 2026-10-20 (#2510) | same | echelon (with a Claude trailer) | Yes; 120 CodeRabbit reviews on post-reset PRs, 195 actionable comments in 60 that reported a count |
 | Static analysis | `sonar-project.properties` | Sonar config; drove a batch of "(Sonar Sxxxx)" fix PRs on 2026-11-10/11 | small | 2026-10-21 | 2026-11 | dylanmtaylor | Yes |
-| Dependency bot | `.github/dependabot.yml` | Cargo, npm and Actions bumps | small | 2026-10-18 (#2460) | 2026-11 | dylanmtaylor | Yes; 54 Dependabot PRs since the reset, 1 merged |
+| Dependency bot | `.github/dependabot.yml` | Cargo, npm and Actions bumps | small | 2026-09-11 (`0004726a36`); reworked 2026-10-18 (#2460) | 2026-11 | dylanmtaylor | Yes; 54 Dependabot PRs since the reset, 1 merged |
 | Agent reviewer | GitHub reviews by FredApps headed "ReviewerA — source-read COMMENT (not an approval)" | Bulk triage of the open-PR backlog | 123 reviews on 2026-11-01, 03:12–07:13 UTC | 2026-11-01 | 2026-11-01 | agent operated by FredApps (inferred) | One sweep |
 | Issue-filing bot | `app/autocraft-bot` issues "AI-generated issue (Haiku). Not a maintainer decision." | Files Discord reports as issues | 13 issues since 2026-11-24 | 2026-11-24 | 2026-12-08 | bot | Yes |
 | Org standards | `storytold/craft-contrib` RFCs and `standards/*.md` | Where rules change ("Rules change only through an RFC merged in storytold/craft-contrib", `AGENTS.md` rule 2) | 26 files under `rfcs/` (craft-contrib clone) | outside repo | outside repo | org | Yes |
@@ -149,7 +149,7 @@ Verdict: large (yes); long-lived (yes, 2015 to now, but `main` restarted 2026-09
   - Issue #2948 asks "Where can I track PDF-to-Excel (.xlsx) export for milestone M10?"; no milestones exist in this repository (`gh api repos/storytold/artcraft/milestones?state=all` returns 0 items).
 - **Cost.** craft-libs#778's body is 106 KB with 289 comments: a large, agent-maintained document.
 - **Where it breaks.**
-  - Status embedded in instruction files goes stale and is loaded into every agent session. The pagescene file still says "IN PROGRESS — branch `feature/scene-builder`" (lines 79 and 217), though that branch's last commit is 2026-07-09 (`git log -1 origin/feature/scene-builder`).
+  - Status embedded in instruction files goes stale and is loaded into every agent session. The pagescene file still says "IN PROGRESS — branch `feature/scene-builder`" (line 79; line 217 marks a second feature "IN PROGRESS"), though that branch's last commit is 2026-07-09 (`git log -1 origin/feature/scene-builder`).
   - Handoff checklists were deleted at the reset with their boxes unchecked (#1947).
 
 ### P2 A fix keeps coming back
@@ -185,7 +185,7 @@ Verdict: large (yes); long-lived (yes, 2015 to now, but `main` restarted 2026-09
 ### P4 The instructions keep growing
 
 - **What they do.**
-  - Early phase: accretion. Total instruction lines went 53 (2026-03-23) → 366 (2026-03-31) → 655 (2026-04-21) → 959 (2026-06-16) → 1,510 across 17 files (2026-09-10) (`git ls-tree` plus `wc -l` at `7e644c3e98`, `400bccc155`, `9bd3726d7a`, `ebe1287182` and `7fb81500a7`; symlinks count 0).
+  - Early phase: accretion. Total instruction lines went 53 (2026-03-23) → 366 (2026-03-31) → 655 (2026-04-21) → 959 (2026-06-16) → 1,510 across 18 files (2026-09-10) (`git ls-tree` plus `wc -l` at `7e644c3e98`, `400bccc155`, `9bd3726d7a`, `ebe1287182` and `7fb81500a7`; symlinks count 0).
   - The reset cut this to 1,067 lines by removing service-only files (`0004726a36`).
   - Late phase: an organisation-level fix. One shared block, an integrity check, a "4 KB cap" on the repository's own section ("reworded to fit the 4 KB cap", #2954), and the RFC-0072 size rule: "only what an agent needs on every task... A rule that only some tasks need goes to a standard first."
 - **Evidence of growth and duplication.**
@@ -339,7 +339,7 @@ Related, for rules rather than product: `AGENTS.md` "Where the shared rules meet
 | `crates/AGENTS.md` | 58 (04-21), 59, 61 (fresh start) |
 | `generate_video/AGENTS.md` | 127 (2026-06-16 onward) |
 | `frontend/libs/components/pagescene/AGENTS.md` | 368 (07-12), 454 (08-06), 477 (08-07), 513 (08-25 to HEAD) |
-| All instruction files | 53 → 366 → 655 → 959 → 1,510 (17 files, 2026-09-10) → 1,067 (fresh start) → about 1,130 at HEAD (13 real files plus 7 one-line symlinks/imports) |
+| All instruction files | 53 → 366 → 655 → 959 → 1,510 (18 files, 2026-09-10) → 1,067 (fresh start) → about 1,130 at HEAD (13 real files plus 7 one-line symlinks/imports) |
 
 - **Structure.** At HEAD the root file has two layers.
   - The shared org block, rules 1–37 under Authority, Starting a task, Changing code, Clean room and licences, Tests, and Pull requests. It uses RFC 2119 keywords: "When you depart from a SHOULD, say so and why in the PR."
@@ -492,7 +492,7 @@ Related, for rules rather than product: `AGENTS.md` "Where the shared rules meet
 
 ## Open questions and thin evidence
 
-- **Authorship share.** It cannot be measured. Trailers are rare (6 of 80 on `main`; 0 historical), and a rule forbade attribution for 18 days. The "ReviewerA" persona and FredApps' identity (a human operating agents, or an agent account) are inferred, not stated.
+- **Authorship share.** It cannot be measured. Trailers are rare (6 of 80 on `main`; 5 of 14,972 historical), and a rule forbade attribution for 18 days. The "ReviewerA" persona and FredApps' identity (a human operating agents, or an agent account) are inferred, not stated.
 - **Pre-reset review and gates.** Inferred from a 46-PR sample (every 15th merged PR, 2026-03 to 2026-08). Earlier years were not sampled for reviews.
 - **Branch protection and required checks.** Unverified (API 404).
 - **The agent notifier and `.claude/rules`.** Whether the notifier was moved to `artcraft-services` is not checked. Whether Claude Code still auto-loads `.claude/rules` is not verified here.

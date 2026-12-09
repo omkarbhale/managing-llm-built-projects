@@ -204,7 +204,7 @@ Notes for the first three rows:
 - OntoLedgy: a `bugs/` folder with Status, Priority and Resolution headers.
 
 **Rubber-stamping.**
-- Gap from approval request to response, across records that survive: 6 s median (OntoLedgy, n=6), 59 s (fwornle, n=10), 65 s (kube-ingress-dash, n=20), 198 s (usbipd-mac, n=26), 324 s (terraform-provider-rtx, n=63), 563 s (keyrx, n=170 responded).
+- Gap from approval request to response, across records that survive: 6 s median (OntoLedgy, n=6), 59 s (fwornle, n=10), 65 s (kube-ingress-dash, n=20), 203 s (usbipd-mac, n=26), 324 s (terraform-provider-rtx, n=63), 563 s (keyrx, n=170 responded).
 - Approvals within 60 s: OntoLedgy 3 of 5, fwornle 5 of 7, kube-ingress-dash 9 of 20, terraform-provider-rtx 13 of 51, keyrx 9 of 166.
 - Inferred: a requirements or design document cannot be read closely in under a minute, so a large share of approvals in four of six repositories are skim-or-trust approvals.
 - Caveats: the gap includes time before the human looked; deleted records are missing; the sample is small.

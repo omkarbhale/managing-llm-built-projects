@@ -28,7 +28,7 @@ The governance repository of the "Craft" suite (about 38 Rust desktop/web app an
 | Commits | 164 (120 non-merge, 44 merge) | `git rev-list --count HEAD`; `--no-merges` / `--merges` |
 | Authors | About 22 human identities plus `Cursor Agent` (2 commits) and `dependabot[bot]` (1). FredApps 48 and aiongg 41 (both counting two e-mail identities) make 89/164 = 54%. Next: benandez (Martin Ball) 17, wdunn001 7, dylanmtaylor 8, skylartaylor 11 (3 identities) | `git shortlog -sne HEAD` |
 | Model-written signals | 38 of 120 non-merge commits carry a `Co-authored-by: Claude Opus 5.5` (35, including 3 marked "1M context"), `Claude Sonnet 5.5` (1) or `Cursor` (7) trailer, and 2 more are authored by "Cursor Agent": 40/120 = 33%. By author: benandez 14, FredApps 10, adikshan11 6, 1Git2Clone 4, others 1 each. aiongg's 27 non-merge commits carry none. PR bodies say "Generated with Claude Code" (#102, #87). On #17 a period-start comment is signed "_@Jeremy8776 had the idea. Claude Code had the keyboard._" | `git log --format=%B \| grep -iE '^co-authored-by:'`; https://github.com/storytold/craft-contrib/pull/17 |
-| Caveat on trailers | From 2026-11-06 to 2026-11-20 house rule 15 said "**No agent attribution.** A pull request does not say an agent wrote it." In that window only 8 of 57 non-merge commits carry trailers, against 21 of 36 before it. A missing trailer here says nothing about human authorship | `standards/house-rules-core.md` L19 @1eaa257; trailer counts by date window from `git log --no-merges` |
+| Caveat on trailers | From 2026-11-06 to 2026-11-20 house rule 15 said "**No agent attribution.** A pull request does not say an agent wrote it." In that window (by author date, both days included) 13 of 57 non-merge commits carry trailers, against 14 of 25 before it and 11 of 38 after it. A missing trailer here says nothing about human authorship | `standards/house-rules-core.md` L19 @1eaa257; trailer counts by author-date window from `git log --no-merges` |
 
 Verdict:
 - Not large as a repository (about 4.7k lines of prose), but it is the decision layer of a very large, agent-heavy multi-repository suite.
@@ -79,7 +79,7 @@ Scale and agent-heaviness of the governed estate (Author says, in RFCs; partly b
 | Dependabot | `.github/dependabot.yml` | Daily grouped Actions bumps | 16 lines | 16b7a18 2026-11-16 | same | dylanmtaylor | Yes |
 | CodeRabbit config | `.coderabbit.yaml` | Only skips Dependabot PRs | 6 lines | f4097e4 2026-10-20 | same | echelon | No CodeRabbit comments seen on #1, #18, #30, #72, #102 or #107 (issue-comment logins checked) |
 | Labels | GitHub | 9 GitHub defaults plus `dependencies` and `github_actions`; no RFC-state labels | 11 | n/a | n/a | n/a | Unused for RFC state (Inferred from the list) |
-| Adoption tracker issue | https://github.com/storytold/craft-contrib/issues/95 | Per-app checkbox list for adopting RFC-0018 | 19 apps | 2026-11-27 | 2026-11-27 | FredApps | No updates or comments since it was opened |
+| Adoption tracker issue | https://github.com/storytold/craft-contrib/issues/95 | Per-app checkbox list for adopting RFC-0018 | 19 apps | 2026-11-26 | 2026-11-26 | FredApps | No updates or comments since it was opened |
 | Integrity check (external) | storytold/craft-common-actions `actions/house-rules/house_rules.py` (428 lines) and `.github/workflows/house-rules.yml` | Fails an app repo whose `AGENTS.md` block differs from `standards/app-agents.md` at the recorded commit; warns if stale | n/a | 70fc5d4 2026-11-06 | 461562b 2026-11-24 | FredApps, aiongg | Yes |
 
 ## How work flows
@@ -163,7 +163,7 @@ Scale and agent-heaviness of the governed estate (Author says, in RFCs; partly b
 - RFC-0017 L7-9: WordCraft's "status line holds a 'previously …' chain of 100+ entries, and the line is duplicated, likely after a bad merge".
 - Status documents also overstate. RFC-0052 L28-31: "PhotoCraft, TextureCraft and FigCraft also count some desktop-only ids as live, so their reports read higher than their engine registries do".
 
-**Within this repository** there is no status view of the decisions themselves: no index of RFC states, no labels for comment periods, no list of which apps adopted which RFC. The one exception is issue #95, a manual per-app checklist for RFC-0018 with no update since it was opened 2026-11-27.
+**Within this repository** there is no status view of the decisions themselves: no index of RFC states, no labels for comment periods, no list of which apps adopted which RFC. The one exception is issue #95, a manual per-app checklist for RFC-0018 with no update since it was opened 2026-11-26.
 
 **Where it breaks.** Adoption is partial.
 - Issue #100 (2026-11-30): "None of the apps I checked (DeckCraft, WordCraft, GridCraft, PdfCraft, DesignCraft) names that path, so every PR edits `ROADMAP.md` directly."
@@ -201,7 +201,7 @@ Scale and agent-heaviness of the governed estate (Author says, in RFCs; partly b
 - PhilC58's 2026-11-20 comment on merged #72 asks to keep two nuances of rule 15. I found no open issue or PR carrying it, and the earlier issue #44 was closed with "please follow up on #72 if the wording falls short" (FredApps, https://github.com/storytold/craft-contrib/issues/44).
 - helenkwok's parallel post-merge gap was picked up (PR #80), so the outcome depends on someone volunteering.
 - RFC-0003 L67 still says "What happens when two PRs exist anyway is covered by RFC-0004". RFC-0004 (#5) was closed unmerged, and its content moved to `standards/claims.md` via RFC-0072.
-- Old proposals stall without a decision. #8 (triage), #9 (roles and review capacity) and #10 (infrastructure ownership) have been open since 2026-10-15 while 37 PRs are open in total (REST `pulls?state=open`).
+- Old proposals stall without a decision. #8 (triage) and #9 (roles and review capacity) have been open since 2026-10-15; #10 (infrastructure ownership), opened the same day, stayed open until it merged on 2026-12-09 (13:05 UTC). Just before that, 37 PRs were open in total; that afternoon maintainers closed or merged eight of them (#10, #12, #50, #65-#68 and #115); with two new ones, 31 remained open (REST `pulls?state=all`, created_at/closed_at).
 - The repo's own deletion step (#87) has been open since 2026-11-24.
 
 ### P4 The instructions keep growing
@@ -227,7 +227,7 @@ Scale and agent-heaviness of the governed estate (Author says, in RFCs; partly b
 
 **Where it breaks.**
 - The budget was never checked by a tool (#112 body).
-- After the limit was lifted, the very next merge (RFC-0102, 2026-12-06) took the file past 8 KB.
+- Contributors read 8 KB as 8,000 bytes (FredApps on #110: "the file is 7,999 bytes"). On that reading the file was already 8,023 B after #107 merged (`3b1ccbf`), 19 minutes before #112 lifted the limit. The next merges then grew it: #110 to 8,071 B (`d6b8bbc`) and RFC-0102 (2026-12-06) to 8,213 B (`ab7013e`), past 8,192 B (`git log --first-parent -- standards/app-agents.md`).
 
 ### P5 Cannot tell which part a change belongs to
 
@@ -275,7 +275,7 @@ Scale and agent-heaviness of the governed estate (Author says, in RFCs; partly b
 2. **Contradicting live documents.** `house-rules-core.md` rule 14 (L18) says "Respond in 7 days, a reminder at 14, closure eligible at 30". `pull-requests.md` "After opening" 1 (L48) and `app-agents.md` rule 37 say 3/7/14. The README (L35) explains the old files stay "until a repository moves", and #6's closing comment says 3/7/14 "replaces house rule 14's 7/14/30". Both are still served from `standards/`.
 3. **Stale RFC numbers.**
    - `rfcs/0035-shared-test-and-dev-tooling-crates.md` L845 says "Open RFC-0012 (storytold/craft-contrib#18)". That RFC merged as RFC-0018.
-   - RFC-0015 L3 and L42 cite "RFC-0012" for the CLI conventions, while open PR #12 is a different RFC-0012.
+   - RFC-0015 L3 and L42 cite "RFC-0012" for the CLI conventions, while PR #12 (open until 2026-12-09) is a different RFC-0012.
    - Fix PR #94 has been open since 2026-11-26.
 4. **Wrong cross-reference.** `rfcs/0102-no-script-hosts.md` L57: "Settled: RFC-0072 §8 now asks for a minimal shared file instead of a byte limit (#108)". The change was #112. #108 was the file cleanup.
 5. **Dangling references.** RFC-0003 L67 and L70-73, RFC-0014 L5 and L44-46, and RFC-0017 L65 and L80 cite RFC-0004 and RFC-0006, which are absent at HEAD (closed, or deleted in #108). A relative-link check found no broken file links: the references are bare text, not links.
@@ -317,7 +317,7 @@ Shapes required of what is presented for review:
 
 **Gates in this repository.**
 - Human approval only. Branch protection is asserted ("Branch protection enforces this", house-rules-core rule 8) but I could not read the settings.
-- Six merged PRs have no review at all (REST `pulls/N/reviews` empty): #76 (a process change, merged 5 minutes after opening, with an owner-early reason), #102 (a new MUST standard, merged by its author), #108, #112, #110 and #116. See "Claims versus evidence".
+- Five merged PRs have no review at all (REST `pulls/N/reviews` empty): #76 (a process change, merged 5 minutes after opening, with an owner-early reason), #102 (a new MUST standard, merged by its author), #108, #112 and #116. #110 has only two COMMENTED reviews (FredApps, "Commenting rather than approving") and no approving review. See "Claims versus evidence".
 
 ### P11 Overwhelm over time
 
@@ -331,7 +331,7 @@ Shapes required of what is presented for review:
 
 **Evidence of the problem.**
 - The volume is very large: 9,915 open PRs across 38 repositories on 2026-11-06 (RFC-0017).
-- 37 open PRs in this governance repository alone, many from outside contributors proposing new apps (#65-#68 and #115 each "Add XCraft to the suite").
+- 37 open PRs in this governance repository alone (as of 2026-12-09 before 13:00 UTC), many from outside contributors proposing new apps (#65-#68 and #115 each "Add XCraft to the suite"; all five closed later that day).
 - Comment-period discipline slipped under load in early December: #105 was merged early and reverted; #107 and #110 were merged before their stated period ends.
 
 ### P12 Document sprawl
@@ -374,7 +374,7 @@ The hypothesis is: write high-level wishes or decisions, investigate where the p
 
 **How well it worked, and what happened over time:**
 - **Recency and partiality.**
-  - Issue #95 shows no progress or comments since 2026-11-27, 12 days before this study. Every box was unchecked when opened.
+  - Issue #95 shows no progress or comments since 2026-11-26, 13 days before this study. Every box was unchecked when opened.
   - The RFC-0017/0044 fragment mechanics are not yet adopted in the apps sampled (issue #100; DeckCraft `AGENTS.md`).
   - RFC-0052's column was adopted quickly in DeckCraft, WordCraft and PhotoCraft (their `AGENTS.md` local sections cite it).
 - **No status view across RFCs.** Nothing here shows, for each accepted RFC, which repositories have adopted it. The adoption state lives in each RFC's prose, in per-app PRs, in one tracking issue, and in the stale-copy warnings of the integrity check.
@@ -448,7 +448,7 @@ The hypothesis is: write high-level wishes or decisions, investigate where the p
 - RFC-0006 said the person running an agent "reads review comments and answers them, and is accountable for what the agent opens".
 
 **What the owners trust themselves to skip.**
-- Six PRs merged with no review at all: #76, #108 and #112 (aiongg's own), #110 (chasse20's, merged by aiongg), #102 (benandez's own) and #116 (skylartaylor's own revert). Stated rationales: "it changes only how numbers are given" (#76), "a wording change, not substantial" (#112), "No rule changes, so it's an ordinary pull request" (#108).
+- Five PRs merged with no review at all: #76, #108 and #112 (aiongg's own), #102 (benandez's own) and #116 (skylartaylor's own revert). #110 (chasse20's, merged by aiongg) had only comment reviews, no approval. Stated rationales: "it changes only how numbers are given" (#76), "a wording change, not substantial" (#112), "No rule changes, so it's an ordinary pull request" (#108).
 - Inferred: in practice the owners rely on their own judgement of "meaning-changing" versus "wording".
 
 ## How practices changed over time
@@ -465,7 +465,7 @@ The hypothesis is: write high-level wishes or decisions, investigate where the p
 | 2026-11-18..20 | RFC-0071 test rules and RFC-0072 single shared `app-agents.md` (8 KB) with linked standards; own `AGENTS.md` cut to 6 lines | c59bcb7, 785d40e, 0d3a114 |
 | 2026-11-20 | RFC-0076: RFC number = PR number; renames follow over the next week | faf5301, 3ceaa33, 621cfa4, b4ca1fb |
 | 2026-11-23 / 11-27 | RFC-0044 item files; RFC-0052 headless column | e0bf5c9, 0f2dcc3 |
-| 2026-11-27 | Adoption-tracking issue for RFC-0018 | https://github.com/storytold/craft-contrib/issues/95 |
+| 2026-11-26 | Adoption-tracking issue for RFC-0018 | https://github.com/storytold/craft-contrib/issues/95 |
 | 2026-12-04..06 | RFC-0000 rewritten: in-place amendments, numbered §§, period restarts on meaning change (#107); seven RFC files deleted (#108); byte limit replaced by "minimal" (#112); "AMEND" PR titles appear | b2002d9, cacd92c, e58680f, d6f6dfe |
 | 2026-12-06 | RFC-0102 (processes standard plus breach register) | ab7013e |
 | 2026-12-07 | RFC-0105 merged and reverted within hours for merging before the period ended | 667d5fb, 4c019fa; https://github.com/storytold/craft-contrib/pull/116 |
@@ -492,7 +492,7 @@ The hypothesis is: write high-level wishes or decisions, investigate where the p
 
 | Claim | Where | What the evidence shows |
 |---|---|---|
-| "After the period, the pull request merges with approval from a maintainer other than the author" | RFC-0000 §4.1 | #76, #102, #108, #110, #112 and #116 merged with no review (REST `pulls/N/reviews` empty). #76 and #72 give owner-early reasons as §4.3 requires. #107 merged 36 s after an approval that asked to wait until 2026-12-12. #110 merged 2 minutes after its period was restarted to end 2026-12-09. #105 was merged early and reverted for that reason |
+| "After the period, the pull request merges with approval from a maintainer other than the author" | RFC-0000 §4.1 | #76, #102, #108, #112 and #116 merged with no review (REST `pulls/N/reviews` empty); #110 merged with only two COMMENTED reviews, no approval. #76 and #72 give owner-early reasons as §4.3 requires. #107 merged 36 s after an approval that asked to wait until 2026-12-12. #110 merged 2 minutes after its period was restarted to end 2026-12-09. #105 was merged early and reverted for that reason |
 | "Each repository's `AGENTS.md` starts with a copy of standards/app-agents.md" | README L35 | True for photocraft, wordcraft, deckcraft and craft-libs (contents API, 2026-12-09), but all four copies are at 5b1a2b1 and miss later changes to rules 1, 2, 20, 26 and 33 |
 | "An edited copy or an invalid revision fails; an intact older copy warns that it is stale" | RFC-0072 L64-66 | Backed by craft-common-actions `house_rules.py` docstring and workflow @18fba6c |
 | "Branch protection enforces this" (main via PR only) | house-rules-core rule 8 (2026-11-06) | Settings not readable. On the first-parent history every commit since 2026-10-21 is a PR merge or a `(#N)` squash; the only exceptions are the initial README (5cc4f3a) and three CI commits pushed directly on 2026-10-21 (f82963c, e2f0b10, 2e87f7d), before the rule (`git log --first-parent`) |
@@ -512,7 +512,7 @@ The hypothesis is: write high-level wishes or decisions, investigate where the p
 **Costs observed:**
 - Constant churn on one 8 KB file: 14 commits (including merges) in 18 days.
 - Two process redesigns in seven weeks: numbering, then the amendment model.
-- 37 open proposals.
+- 37 open proposals (before eight were closed or merged on 2026-12-09).
 - Slipping comment-period discipline.
 - Stale downstream copies.
 - A deletion step (#87) blocked for two weeks on three small repos.

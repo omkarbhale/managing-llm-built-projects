@@ -20,8 +20,8 @@ A self-hosted "software factory": a TypeScript monorepo (CLI, web dashboard, eng
 |---|---|---|
 | Large | 8,519 tracked files. TS: 1,529,003 lines in 5,592 files. TSX: 469,161 lines in 1,050 files. 3,781 test files with 1,071,476 lines. 863 markdown files with 182,044 lines. | `git ls-files -z -- '*.ts' \| xargs -0 cat \| wc -l` and similar, at HEAD |
 | Long-lived | First commit 2026-03-25 (`4929694e6` "chore: initialize taskplane tasks"), last non-bot commit 2026-10-23. About 7 months. Commits per month: Mar 835, Apr 2,635, May 4,328, Jun 2,617, Jul 2,631, Aug 1,009, Sep 282, Oct 128, Dec 1 (bot). The GitHub repo was created 2026-04-13. History before that comes from `dustinbyrne/kb` ("Built on the great work of dustinbyrne/kb", README.md@eaa4917). | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c`; `gh api repos/Runfusion/Fusion` |
-| Mostly model-written | 10,096 of 14,466 commits (69.8%) have an agent author identity (`Fusion …`, `copilot-swe-agent`) or an agent trailer. 12,415 (85.8%) count once commits whose subject carries a board task id (`FN-`/`KB-`/`HAI-`) are added; every board task is executed by an agent. Trailers: `Co-authored-by: Fusion (runfusion.ai)` 2,018; Claude Opus 4.7 653; Opus 4.8 629; Opus 5 560; Fable 5 206; Opus 4.6 70; `Fusion` 220. 6,931 commits carry a `Fusion-Task-Id:` trailer (5,013 distinct tasks). The remaining 2,051 commits include 48 bot commits; most of the rest are terse gsxdsm commits ("Update Agents", "Fix agents"), and those may also be agent-made. A missing trailer does not prove human authorship. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%an%x1f%s%x1f%B` |
-| One person or tiny team | 54 author identities. gsxdsm: 9,234 + 18 + 1 commits (about 64%). Fusion agent identities: 4,377 (`Fusion <noreply@runfusion.ai>` 2,852, Apr 14–Jul 22; `Fusion (runfusion.ai)` 1,257, May 15–21; `Fusion Agent` 254, Jul 8–Sep 1). Dustin Byrne: 373, all Mar 25–28 (the kb origin). Phil Larson: 176. Everyone else is under 35 each. Bots: dependabot 41, copilot-swe-agent 8, github-actions 7. gsxdsm also authored about 1,577 of 2,128 issues and 1,173 of 1,601 PRs. | `git shortlog -sne HEAD`; `gh-axi issue/pr list --state all` |
+| Mostly model-written | 10,096 of 14,466 commits (69.8%) have an agent author identity (`Fusion …`, `copilot-swe-agent`) or an agent trailer. 12,415 (85.8%) count once commits whose subject carries a board task id (`FN-`/`KB-`/`HAI-`) are added; every board task is executed by an agent. Trailers: `Co-authored-by: Fusion (runfusion.ai)` 2,018; Claude Opus 4.7 653; Opus 4.8 629; Opus 5 560; Fable 5 206; Opus 4.6 70; `Fusion` 220. 6,928 commits carry a `Fusion-Task-Id:` trailer line (5,024 distinct tasks). The remaining 2,051 commits include 48 bot commits; most of the rest are terse gsxdsm commits ("Update Agents", "Fix agents"), and those may also be agent-made. A missing trailer does not prove human authorship. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%an%x1f%s%x1f%B` |
+| One person or tiny team | 54 author identities. gsxdsm: 9,234 + 18 + 1 commits (about 64%). Fusion agent identities: 4,377 (`Fusion <noreply@runfusion.ai>` 2,852, Apr 14–Jul 22; `Fusion (runfusion.ai)` 1,257, May 15–22; `Fusion Agent` 254, Jul 8–Sep 1). Dustin Byrne: 373, all Mar 25–28 (the kb origin). Phil Larson: 176. Everyone else is under 35 each. Bots: dependabot 41, copilot-swe-agent 8, github-actions 7. gsxdsm also authored about 1,577 of 2,128 issues and 1,186 of 1,601 PRs. | `git shortlog -sne HEAD`; `gh-axi issue/pr list --state all` |
 
 Verdict: meets all four criteria. It is large (about 2.0M lines of TS/TSX), long-lived for this field (7 months, 14.5k commits), mostly model-written (at least 70% explicitly marked, 86% including board-task commits), and run by one person (gsxdsm) with occasional outside contributors.
 
@@ -71,7 +71,7 @@ Verdict: meets all four criteria. It is large (about 2.0M lines of TS/TSX), long
 
 ## How work flows
 - Intake. The operator (or an agent) creates a card in plain language.
-  - AGENTS.md@eaa4917 §Essential rules: "Create tasks directly by default … Do not create missions unless the human operator explicitly requests a mission" (added `aa3480e96`, 2026-09-12).
+  - AGENTS.md@eaa4917 §Essential rules: "Create tasks directly by default … Do not create missions unless the human operator explicitly requests a mission" (added in `aa3480e96` and `1e7dd12cf`, both 2026-09-12).
 - Specification. A planning (triage) agent writes `PROMPT.md`. Section names found in `packages/core/src/agents/agent-prompts.ts`@eaa4917:
   - `## Original Description` (the operator's words verbatim, since #2129 `8fe122d77` 2026-07-15) and `## What This Delivers` (plain-language summary, `c31c15a8c` FN-195 2026-08-27).
   - `## Before → After Transformation`, `## Steps`, `## File Scope`, `## Review Level`, `## Dependencies`.
@@ -84,7 +84,7 @@ Verdict: meets all four criteria. It is large (about 2.0M lines of TS/TSX), long
   - Big mechanical migrations ran as "fleets" of stacked PRs that drive a census number down (#3077 "self-healing 25 → 11").
 - Execution. Agents commit per step with `FN-NNNN:` subjects and `Fusion-Task-Id` trailers. AGENTS.md still documents `feat(FN-XXX):` as the convention; see P8.
 - Review and merge. Inside the board: Code Review agent gate, then the thin trusted gate (Lint, Typecheck, Build, Gate), then squash-merge to main.
-  - Most work never goes through a GitHub PR. 1,230 of 12,873 first-parent commits on main are PR merges (6 in Mar, 1 in Apr, 45 May, 165 Jun, 902 Jul, 81 Aug, 27 Sep, 2 Oct). Measured with `git log --first-parent`, matching `(#N)$` or `Merge pull request`.
+  - Most work never goes through a GitHub PR. 1,230 of 12,873 first-parent commits on main are PR merges (6 in Mar, 1 in Apr, 45 May, 165 Jun, 902 Jul, 81 Aug, 27 Sep, 2 Oct, 1 Dec). Measured with `git log --first-parent`, matching `(#N)$` or `Merge pull request`.
   - PRs, mostly from Claude Code sessions in July and from outside contributors, get CodeRabbit and Greptile. The agent answers the bots in first person (#2566: "Valid — a stale-closure bug I introduced. Fixed.").
 - Release. A human-only `pnpm release` (AGENTS.md §Releasing: "Never run a release from inside a Fusion task").
 - Follow-up. The GitHub mirror issue gets a "Done" comment with commit, files, merge time and "Target release" (#3690).
@@ -101,7 +101,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
 1. Plan `docs/plans/2026-07-18-001-refactor-ir-driven-lifecycle-cutover-plan.md`@eaa4917 (374 lines, `status: active`). It has requirements R1–R12 (e.g. "R2. No engine lifecycle code selects a move target … by literal column id"), units U1–U12, an operator-specified "Benchmark column contract", and "Deferred to Follow-Up Work" (5 items, including "Capturing the landed design into docs/solutions/ and CONCEPTS.md (post-land /ce-compound)").
 2. Six session handoff docs on 2026-07-19 chain `supersedes:` (`…-005-u10-flip-residual-handoff.md`: "the flip now costs 102"; `…-006-u10b-post-flip-handoff.md`: "U10b done — the flip landed").
 3. PRs #2341 → #2342 → #2335 ("refactor(cutover 2/3) … legacy execution deleted", 80 files, "🤖 Generated with Claude Code"), merged 2026-07-19.
-4. The R2 literal-column backlog was then made a CI ratchet. `scripts/lib/lifecycle-column-census-baseline.json` went from byFile=854 (`8e211d187`, 2026-07-29) to 1 (`c66b434b7`, 07-31) to 0 (`26f2a2080`, 08-28), with 163 literals reclassified "deliberate".
+4. The R2 literal-column backlog was then made a CI ratchet. `scripts/lib/lifecycle-column-census-baseline.json` went from a column total of 854 (`8e211d187`, 2026-07-29) to 1 (`c66b434b7`, 07-31) to 0 (`26f2a2080`, 08-28), with 163 literals reclassified "deliberate".
 5. CONCEPTS.md was corrected (#2545, `94e4b7453` 2026-07-29, "CONCEPTS.md taught the legacy enum as the model"). AGENTS.md gained tombstone notes ("U10 (R9): the pre-graph cutover machinery is DELETED and stays deleted", AGENTS.md@eaa4917 l.398).
 6. The plan still says `status: active` and the handoffs say `status: ready` at HEAD.
 
@@ -118,7 +118,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
   - `docs/incidents/2026-05-23-lost-work-tasks.md`@eaa4917: "a board audit found 14 tasks marked Done but missing from `main`". 9 were lost work needing re-execution. Three engine bugs caused it, one being `findLandedTaskCommit` blindly accepting the first `git log --grep` hit.
   - The answer was more machinery: landing evidence, merge proofs, `Fusion-Task-Id` trailers, and later required post-merge evidence gates (`f98115ec8` FN-9369).
 - Static status documents decay:
-  - ROADMAP.md was last edited 2026-07-26 while about 1,500 more commits landed.
+  - ROADMAP.md was last edited 2026-07-26; 2,172 more commits landed after that (`git rev-list --count --after=...`).
   - 30 of 84 plans say `status: active`; 21 of those 30 were committed once and never updated; no plan was touched after 2026-07-30.
   - STRATEGY.md has one commit.
 - Cost and limits:
@@ -169,7 +169,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
   - → 75,326 (09-17).
 - The cuts:
   - `bd48f1961` 2026-05-17 "docs: compress AGENTS.md (1028 → 449 lines)", which removed "changelog-style fix logs" and "Collapse three identical 5-tier Model Selection Hierarchy lists into one".
-  - `d04c7803e` 2026-05-21 FN-5339 "trim AGENTS.md to essential rules, move detailed guidance to … agents.md, architecture.md, dashboard-guide.md, settings-reference.md, and testing.md". The receiving docs grew: architecture.md 633 → 2,577 lines, testing.md 0 → 1,179.
+  - `d04c7803e` 2026-05-21 FN-5339 "trim AGENTS.md to essential rules, move detailed guidance to … agents.md, architecture.md, dashboard-guide.md, settings-reference.md, and testing.md". The receiving docs kept growing: architecture.md went 1,703 → 1,763 lines in that commit and is 2,577 at HEAD (633 on 2026-04-15); testing.md was created there at 99 lines and is 1,179 at HEAD.
 - What regrew:
   - The "Run Audit" section is about 33 KB of 75 KB. It is roughly 98 event names, each tied to an FN id; 51 of them are also in `docs/run-audit.md` or `docs/architecture.md`, and the rest only in AGENTS.md. 12 more run-audit bullets sit misplaced after the FNXC section (l.480–491).
   - Long "Standing Rule" essays with motivating incidents.
@@ -195,12 +195,12 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
 
 ### P6 Decisions do not persist
 - What they do:
-  - FNXC dated comments at the code site (24,239). "Operator decision" notes in HTML comments inside AGENTS.md (e.g. l.157: "FNXC:FleetClaims … is REMOVED … Operator decision: file-scope conflict detection must only consider Fusion's own board").
+  - FNXC dated comments at the code site (24,239). "Operator decision" notes in HTML comments inside AGENTS.md (e.g. l.157–159: "FNXC:FleetClaims … is REMOVED … Operator decision: file-scope conflict detection must only consider Fusion's own board").
   - Tombstone tests for deleted machinery (`legacy-tombstones.test.ts`).
   - One ADR (`docs/dag/adr-0001-dag-orchestration.md`, May) and one RFC; neither format was repeated.
   - `docs/solutions/` learnings; CONCEPTS.md.
 - Evidence of settled questions reopening:
-  - `scripts/check-file-line-count.mjs`@eaa4917 header. FN-6871, FN-6917 and FN-7013 each "re-confirms the `pnpm test`-blocking premise is stale". A 2,000-line cap "may shrink but never grow" was re-ratcheted upward by FN-6849, FN-6917, FN-7013, FN-7046 and FN-7050 within 5 days, and the check is `continue-on-error` in full-suite.yml.
+  - `scripts/check-file-line-count.mjs`@eaa4917 header. FN-6871 "corrects the stale premise that line-count drift blocks `pnpm test`", and FN-6917 and FN-7013 each "re-confirms the `pnpm test`-blocking premise is stale". A 2,000-line cap "may shrink but never grow" was re-ratcheted upward by FN-6849, FN-6871, FN-6917, FN-7013, FN-7035, FN-7046 and FN-7050 within 5 days (2026-06-21 to 06-25), and the check is `continue-on-error` in full-suite.yml.
   - The "Buttons Are Frozen" directive flip-flopped:
     - The owner added it (`2908b0c4d`, 05-13), and FN-5339 pinned it as a required anchor in the invariants test (`d04c7803e`, 05-21).
     - The owner deleted it (`9a58c8efa` 06-02 "Clean up agents"). Unrelated agent tasks re-added it to satisfy the test (`de7847c44` FN-5927 "categorize pnpm build scripts", 06-03; `8bc3d7b0a` FN-6042 "raise dependency security floors", 06-08). The owner deleted it again (`3a62b6820` 06-03, `733489b01` 06-09 "Agent").
@@ -230,7 +230,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
   - 62 test files reference `docs/*.md`; 51 reference AGENTS.md.
 - Checks I made against the code:
   - (a) AGENTS.md says CI blocks on "exactly Lint, Typecheck, Build, and Gate". This matches the four jobs in `pr-checks.yml`@eaa4917 (l.33, 99, 134, 193). The Lint job additionally runs 12 ratchet checks.
-  - (b) AGENTS.md §Git Conventions prescribes `feat(FN-XXX):` prefixes. Real subjects switched to `FN-XXXX: …` in June (`feat|fix(FN-)` form: Jun 187 vs `FN-:` 1,264; Oct 16 vs 104). The doc is stale.
+  - (b) AGENTS.md §Git Conventions prescribes `feat(FN-XXX):` prefixes. Real subjects switched to `FN-XXXX: …` in June (`type(FN-…):` form: Jun 204 vs `FN-…:` 1,264; Oct 16 vs 104). The doc is stale.
   - (c) AGENTS.md says `check-no-comment-assertions-in-tests.mjs` runs in `pretest`, `pretest:full` and `test:gate:static`. True (`package.json`@eaa4917).
   - (d) Plan statuses contradict AGENTS.md: the U10 handoff is `status: ready` while AGENTS.md l.398 says U10 is deleted.
   - (e) 9 top-level docs are not linked from `docs/README.md` (e.g. `fn-4172-heartbeat-investigation.md`, `roadmap-plugin-verification.md`, `testing-suite-quality-prd.md`).
@@ -251,7 +251,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
   - Task splitting was removed (FN-074).
   - Missions: agents created mission hierarchies "as a workaround", which led to the 2026-09-12 prohibition (AGENTS.md l.5–7).
   - Inferred: two boards were driving the repo concurrently from late August. `Fusion Agent` commits use FN-1…FN-3xx (e.g. `eb3eeb887` FN-074) while gsxdsm-authored board commits use FN-9xxx; changesets have both `fn-282…` and `fn-9242…`.
-  - #2566 was "closed as fully landed, not abandoned", because a stacked PR's squash carried its commits.
+  - #2566 was closed with "Closing as **fully landed**, not abandoned.", because a stacked PR's squash carried its commits.
 - The problem shows: yes.
 
 ### P10 Cannot trust the output
@@ -300,7 +300,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
 ### Other: Gates that themselves need gating
 - Every new guard spawned its own fix stream:
   - the FNXC date gate (7 fixes in 2 days);
-  - census ratchets that "WROTE to the tree it was checking" (#3289, `9abec9f23`);
+  - census ratchets that "WROTE to the tree it was checking" (#3289, `65af9fd69`; the same defect in the fnxc check, #3287, `9abec9f23`);
   - a lifecycle ratchet that "was advisory until now … three PRs lowered counts without re-recording" (pr-checks.yml comment);
   - the observed-flake register, guarded by a validator test that pins its text.
 - Inferred: this is the cost side of "enforce every rule mechanically".
@@ -395,7 +395,7 @@ Size of AGENTS.md over time. Each row is that month's maximum and end-of-month s
 - 2026-04-12: all local state removed from git (`abdcc15d0`, `a7cd1386a` 04-22).
 - 2026-04-15: first AGENTS.md cut (126 KB → 14 KB).
 - 2026-05-13: the reliability-layer freeze (11:17) and its lift (17:58); the "Buttons Are Frozen" directive.
-- 2026-05-15–21: the `Fusion (runfusion.ai)` identity commits 1,257 times in 7 days (May peak). 05-17 and 05-21 AGENTS.md compressions. 05-23 lost-work incident doc.
+- 2026-05-15–22: the `Fusion (runfusion.ai)` identity commits 1,257 times in 8 days (May peak). 05-17 and 05-21 AGENTS.md compressions. 05-23 lost-work incident doc.
 - 2026-06-02/03: compound-engineering adopted: STRATEGY.md, `docs/brainstorms`, `docs/plans`, `docs/solutions`, CONCEPTS.md, residual review findings (06-04/05). Fix-the-invariant rule (06-02).
 - 2026-06-04: thin trusted merge gate plan; full suite made non-blocking. 06-05: quarantine ledger.
 - 2026-06-11/12: Beads tried for about 27 minutes (`b9ec794f4` → `5301e16ff`), then its guidance removed (`43456664c`).
@@ -410,7 +410,7 @@ Size of AGENTS.md over time. Each row is that month's maximum and end-of-month s
 - Task specs and task state committed in git (`.kb/tasks`, `.fusion/tasks`, `kb.db`). Present Mar to Apr. Removed 2026-04-12 (`abdcc15d0` "chore: remove local state from git") and 04-22 (`a7cd1386a` "stop tracking local-only artifacts"). Replaced by a DB plus task documents (`fn_task_document_write`). AGENTS.md now says "Never force-add ignored artifacts (for example `git add -f .fusion/...`)".
 - Factory droid mission validation (`.factory/`). 2026-04-09/11 to 04-12. Deleted in the same local-state purge. Replaced by Fusion's own mission validator.
 - The reliability-layer governance freeze. Added `fa0d504d8` and lifted `2908b0c4d` on the same day (2026-05-13). Its reason stated in the doc: "composition failure". No stated reason for the lift.
-- "Buttons Are Frozen" standing directive. 2026-05-13 to 2026-06-09, after three re-additions by agents. The pinning test anchor was dropped 06-13 (`1fddc7ace`).
+- "Buttons Are Frozen" standing directive. 2026-05-13 to 2026-06-09, after two re-additions by agent tasks (`de7847c44`, `8bc3d7b0a`). The pinning test anchor was dropped 06-13 (`1fddc7ace`).
 - Beads (`bd`) issue tracking. Evaluated 2026-05-04 (`ea3fd53ae`, 501-line doc). Initialized 06-11 23:39, removed 06-12 00:06, guidance purged 06-12 (`43456664c` FN-6331). The board stayed the tracker. ROADMAP still lists "Import from Beads" as a product feature.
 - Residual-review-findings files. 2026-06-04 and 06-05 only. Inferred: not needed once findings went to issues or the board, or the CE autofix review stopped being run.
 - Compound-engineering plan and brainstorm cadence. 2026-06-02 to 07-30. No plan after that; statuses frozen. Still in use: `docs/solutions/` (16 new in October).

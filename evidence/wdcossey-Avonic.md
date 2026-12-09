@@ -17,14 +17,14 @@ A recreation of Ionic Framework's web components (md mode) as an AvaloniaUI (.NE
 | Large | 2,391 tracked files. C#: 188,642 lines (src 72,099; tests 107,597; samples 6,295; tools 2,651). AXAML 25,723 lines. 287 markdown files, 91,694 lines (241 under `docs/components`). 4,832 `[Fact]`/`[Theory]` attributes plus 1,183 `InlineData` rows. The README badge says "5,900+" tests, and PR #320 reports "5,907 passed, 9 skipped". | `git ls-files`; `( cd <clone> && git ls-files -z -- '<area>/*.cs' \| xargs -0 cat \| wc -l )`; `git grep -hcE '^\s*\[(AvaloniaFact\|Fact\|AvaloniaTheory\|Theory)' -- tests` |
 | Long-lived | v2 (`main`) runs from 2026-10-14 to 2026-12-08, about 8 weeks. Commits by month: 2026-10: 5, 2026-11: 930, 2026-12: 195. There are no commits between 2026-10-15 and 2026-11-05. v1 (branch `v1`, 7 commits, 2026-03-15 to 2026-03-30) was discarded, and `main` is an orphan branch that does not contain it. GitHub's created_at is 2026-03-15. | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c`; `git rev-list --count origin/v1`; bootstrap commit `4abf4e8a` body: "Fresh start on an orphan branch after the v1 review" |
 | Mostly model-written | All 869 non-merge commits carry a `Co-Authored-By: Claude` trailer (I checked each one: none lacks it). The trailers: Opus 5.5 882, Fable 5.1 10, Fable 5.2 3. Six commits are authored by "Claude" itself (cloud sessions, with a `Claude-Session:` trailer). All 209 PR bodies contain "Generated with [Claude Code]". Of the issues, 47 plan issues and 55 of the 113 later ones carry a Claude Code footer. | `git log --format=%B \| grep -iE '^co-authored-by:' \| sed 's/<.*//' \| sort \| uniq -c`; per-commit loop over `git log --no-merges`; `jq` over the issues dump |
-| One person or tiny team | One human, wdcossey, under three identities: `wdcossey@github.com` 771, the noreply address 197+2, "William David Cossey" 154 (mostly merge commits). Claude has 6. Every PR and issue is opened by `wdcossey` (209/209, 160/160) and every PR is merged by `wdcossey`. | `git shortlog -sne HEAD`; `jq -r '.[].user.login'`; `gh api repos/wdcossey/Avonic/pulls/N --jq .merged_by.login` (11 sampled) |
+| One person or tiny team | One human, wdcossey, under three identities: `wdcossey@github.com` 771, the noreply address 197+2, "William David Cossey" 154 (mostly merge commits). Claude has 6. Every PR and issue is opened by `wdcossey` (209/209, 160/160). 208 PRs are merged and one (#362) is open; all 11 sampled were merged by `wdcossey`. | `git shortlog -sne HEAD`; `jq -r '.[].user.login'`; `gh api repos/wdcossey/Avonic/pulls/N --jq .merged_by.login` (11 sampled) |
 
 Verdict: large, mostly model-written and run by one person, yes. Long-lived only in part: about 8 weeks of very intense work (up to 125 commits a day), not months. The scout's "about 9 months" counts from repository creation and from v1, which `main` does not contain. The intensity makes up for the short span on P4, P11 and P12: CLAUDE.md went from 5 KB to 85 KB in 7 weeks.
 
 ## What the project is
 
 - Purpose: "A faithful recreation of Ionic Framework's components for AvaloniaUI — mobile and tablet first, desktop supported" (README.md@ce85e1b2 l.13-14). "Faithful" is defined as behaviour recreated from Ionic's implementation, an API that mirrors Ionic's (every prop, event, method and slot either present or given a written reason), and visuals that recreate md mode as one skin, with every Ionic CSS variable as an `Avonic.*` resource key (README.md l.42-50; ADR 0001).
-- Status claimed: every in-scope component of Ionic 9 is done, 90 elements; the router family is out of scope; 0.0.1-alpha is on NuGet (README.md l.39-41, l.56-118).
+- Status claimed: every in-scope component of Ionic 9 is done, 90 elements; the router family is out of scope; 0.0.1-alpha is on NuGet (README.md l.39-41, l.57-129).
 - Layout (CLAUDE.md@ce85e1b2 "Repository" l.20-110):
   - `src/Avonic.Components`: behaviour, no visual opinion. Shared infrastructure lives in `Behaviors/`, `Gestures/`, `Overlays/` and `Animation/`, and controls in `Controls/<Name>/`.
   - `src/Avonic.Themes`: md templates, tokens and `Styles/` for `::slotted` rules.
@@ -39,24 +39,24 @@ Verdict: large, mostly model-written and run by one person, yes. Long-lived only
 
 | Artefact | Path | Purpose | Size at HEAD | Created | Last changed | Written by | Still maintained |
 |---|---|---|---|---|---|---|---|
-| Agent instruction file | `CLAUDE.md` | Persona, repository map, component table, Ionic reference paths, about 202 "mechanical" mapping rules, 8 rules. Says it "states only what exists". | 438 lines, 60,177 B | 2026-10-14 `4abf4e8a` | 2026-12-06 `25214831` | Claude (all 117 touching commits carry the trailer); the human steers | Yes: 117 commits, 105 of them since 2026-11-05 |
+| Agent instruction file | `CLAUDE.md` | Persona, repository map, component table, Ionic reference paths, about 202 "mechanical" mapping rules, 8 rules. Says it "states only what exists". | 438 lines, 60,177 B | 2026-10-14 `4abf4e8a` | 2026-12-06 `25214831` | Claude (all 117 touching commits carry the trailer); the human steers | Yes: 117 commits, 113 of them since 2026-11-05 |
 | Process | `docs/PROCESS.md` | "The component loop": plan, build, compare, review, document. Issue labels, review levels, roll-up rules. | 170 lines, 11.5 KB | 2026-10-14 | 2026-12-04 | Claude | Yes, 23 commits |
 | Brief for parallel agents | `docs/infra/swarm-brief.md` | Given to each of 2-3 agents in worktrees: which shared files not to edit, "how to get this right" (mistakes already made), "Avalonia facts already learned", review and PR rules, what to report back | 193 lines, 21 KB | 2026-11-06 `1a299e00` | 2026-12-04 | Claude, in roll-ups | Yes, 24 commits; last change 12-04, after swarms ended |
-| Roadmap | `docs/ROADMAP.md` | Scope (94 Ionic components, 89 targeted), Done summary, follow-ups, "After the tiers", out of scope with dated reversals | 76 lines, 6.9 KB (peaked at 148 lines, 20.8 KB) | 2026-10-14 | 2026-12-04 `6e61f362` (trimmed) | Claude | Yes |
+| Roadmap | `docs/ROADMAP.md` | Scope (94 Ionic components, 89 targeted), Done summary, follow-ups, "After the tiers", out of scope with dated reversals | 76 lines, 6.9 KB (peaked at 149 lines, 20.8 KB) | 2026-10-14 | 2026-12-04 `6e61f362` (trimmed) | Claude | Yes |
 | Post-mortem of v1 | `docs/LESSONS_LEARNED.md` | Why v1 was discarded; principles for v2 | 207 lines | 2026-10-14 (from v1 branch `3ab706e4`) | unchanged since | Claude, in a v1 review | Frozen, by design |
 | Founding conversation | `docs/history/CHAT.md` | v1's design chat (March 2026), "preserved as a reference" | 207 lines | 2026-10-14 | unchanged | carried over from v1 | Frozen. LESSONS_LEARNED says its decisions were wrong. |
 | Decision records | `docs/decisions/0001`-`0005` | One md skin; decisions from the first swarm; Material 3 as a second theme; keep components Ionic deprecates; don't copy an Ionic bug | 29-99 lines each | 0001 2026-10-14; 0002 11-06; 0003 11-16; 0004 11-17; 0005 11-19 | 2026-12-04 (`915f5e4d`) | Claude, recording the maintainer's rulings | Yes |
-| Per-component dossiers | `docs/components/<ion-tag>/{PLAN,COMPARISON,README}.md`, `ref/`, `compare/` | Plan (API checklist, behaviours), side-by-side comparison with real Ionic, docs with `Status:` line and Known gaps | 72 folders; 54 PLAN, 54 COMPARISON, 72 top-level README, 61 `ref/README.md` (generated); 85,125 md lines | 2026-10-14 onward | ongoing | Claude; `ref/` generated by `tools/ionic-ref/render.js` | Yes |
+| Per-component dossiers | `docs/components/<ion-tag>/{PLAN,COMPARISON,README}.md`, `ref/`, `compare/` | Plan (API checklist, behaviours), side-by-side comparison with real Ionic, docs with `Status:` line and Known gaps | 72 folders; 54 PLAN, 54 COMPARISON, 72 top-level README, 48 `ref/README.md` (generated); 85,125 md lines | 2026-10-14 onward | ongoing | Claude; `ref/` generated by `tools/ionic-ref/render.js` | Yes |
 | Infrastructure docs | `docs/infra/<topic>/README.md` (+PLAN) | auto-discovery, colour system, gesture, overlays, performance, accessibility, packaging, ionic-base, and others | 26 md files | 2026-11-05 onward | ongoing | Claude | Yes |
 | Upstream-issue ledgers | `docs/infra/avalonia-issues.md`, `docs/infra/ionic-issues.md` | Bugs found in Avalonia and Ionic, "for submitting later"; only the maintainer files them | 299 and 431 lines | 2026-11-06, 2026-11-17 | 2026-12-04, 2026-12-07 | Claude | Yes; grows steadily |
 | Visual status | `PREVIEW.md`, `docs/preview/*.png` | Every sample page and showcase screen in light and dark, regenerated by `PreviewCaptureTests` at each roll-up | 229 lines; 78 files | 2026-11-16 | 2026-12-02 | Generated, plus a hand-kept table | Yes, at roll-ups |
 | README status table | `README.md` "Status" | ✅/🚧/📋/❌ per component and per piece of work beyond them | 173 lines | 2026-10-14 | 2026-12-05 | Claude | Yes |
-| PR template | `.github/PULL_REQUEST_TEMPLATE.md` | Review artefacts, fidelity counts, review passes with level and tokens, checks | 38 lines | 2026-11-05 `78919751` | 2026-12-04 | Claude | Yes, 8 commits |
+| PR template | `.github/PULL_REQUEST_TEMPLATE.md` | Review artefacts, fidelity counts, review passes with level and tokens, checks | 37 lines | 2026-11-05 `78919751` | 2026-12-04 | Claude | Yes, 8 commits |
 | CI | `.github/workflows/ci.yml` | npm ci, tool sanity checks, build, test, a page-cost build, an android job | 3 jobs | 2026-10-14 | December | Claude | Yes |
-| Release | `.github/workflows/release.yml` | Pack, smoke-test, then push to nuget.org behind the `nuget` environment, which the owner approves | about 160 lines | 2026-12-04 `23204a83` | 2026-12-04 | Claude | New |
+| Release | `.github/workflows/release.yml` | Pack, smoke-test, then push to nuget.org behind the `nuget` environment, which the owner approves | 252 lines | 2026-12-04 `23204a83` | 2026-12-04 | Claude | New |
 | Gates as tools | `tools/breakage/run.js`, `tools/real-window/` (`drive.ps1`, 480 checks in 41 sections at 11-22, `e10714a5`), `StyleBudgetTests`, `tools/kitchen-sink/compare.js` | Prove tests can fail (mutation); exercise a real window; cap global style cost; compare every component beside Ionic | -- | 11-06 (breakage), 11-06 (real window, `a376f98f`), 12-03 (kitchen sink, #293) | ongoing | Claude | Yes |
 | Spec and diff tools | `tools/ionic-api.js`, `tools/ionic-diff.js`, `tools/ionic-ref/render.js` | core.json to checklist; diff two Ionic versions; render real Ionic | -- | 10-14 onward | ongoing | Claude | Yes |
-| MCP config | `.mcp.json` | One server: Avalonia's hosted docs MCP | 127 B | 2026-11-05 `789efbae` | -- | human (PR #48) | Yes |
+| MCP config | `.mcp.json` | One server: Avalonia's hosted docs MCP | 127 B | 2026-11-05 `789efbae` | -- | wdcossey's commit with a Claude trailer (PR #48) | Yes |
 | Issues and labels | GitHub issues | Priority tiers `P0`-`P4`, `component`/`infra`, area labels (`theme: md`, `theme: md3`, `behaviour`, `accessibility`, `performance`, `tools`, `sample`, `documentation`) | 160 issues, 41 open | 2026-11-05 (47 plan issues created at once) | 2026-12-07 | Claude, through the maintainer's account | Yes |
 | Local scratch decision logs | `.scratch/` (gitignored, `.gitignore` l.422) | "Decided on the user's behalf while they were away (log: `.scratch/away-2026-11-12/decisions.md`)" (issue #131 comment) | not in repo | -- | -- | Claude | Unknown: outside the repository |
 
@@ -77,7 +77,7 @@ Sizing and handing out:
 3. **Batches of parallel agents.** The first swarm ran five agents. ADR 0002 then set "Two or three components at a time, not five". Each agent gets `docs/infra/swarm-brief.md` plus its issue and works in its own worktree. A "coordinator" or "lead" session runs the batch and the real-window check (#232, and the comment on #210: "The lead ran `1f5064e` on Windows 11").
 4. **Conflict avoidance by file ownership.** A control adds only its own files; templates, tokens and sample pages are auto-discovered by globs and attributes (PROCESS.md l.44-48; infra/auto-discovery). Shared files are listed as off-limits. Changes to them go under "Proposed for shared files" in the PR body (swarm-brief l.24-28). 74 of 209 PR bodies contain that heading.
 5. **Roll-ups.** When a tier closes, one session raises one PR that adds the finished rows to CLAUDE.md's table, applies the proposed mapping rows, regenerates the README and PREVIEW pictures, and files what it does not do as a follow-up issue (PROCESS.md l.149-170). Roll-up PRs include #54, #73, #112, #132, #147, #225, #243 and #267.
-6. **Review.** Each unit runs `/code-review` twice: pass 1 `high` and pass 2 `medium`, since the trial in #232, which is still open. Each also runs deliberate breakage (`tools/breakage/run.js`), a clean-clone Release build and test, a screenshot of Ionic beside Avonic in the PR, and a real-window run per batch (PROCESS.md §4). The agent fixes findings or waives them with a reason in the PR body. The maintainer "reads `PLAN.md`, `COMPARISON.md` and the diff at the PR, and merges or requests changes" (PROCESS.md l.134). There are no GitHub reviews: 0 on all 11 sampled PRs, and the PR review-comments endpoint returns 0. Rulings appear as "## Decided" sections that the agent writes into PR bodies (27 PRs), or as issue comments ("The user decided 2026-11-16 ...", #182).
+6. **Review.** Each unit runs `/code-review` twice: pass 1 `high` and pass 2 `medium`, since the trial in #232, which is still open. Each also runs deliberate breakage (`tools/breakage/run.js`), a clean-clone Release build and test, a screenshot of Ionic beside Avonic in the PR, and a real-window run per batch (PROCESS.md §4). The agent fixes findings or waives them with a reason in the PR body. The maintainer "reads `PLAN.md`, `COMPARISON.md` and the diff at the PR, and merges or requests changes" (PROCESS.md l.134). There are no GitHub reviews: 0 on all 11 sampled PRs, and the PR review-comments endpoint returns 0. Rulings appear as "## Decided" sections that the agent writes into PR bodies (25 PRs; 15 of those headings read "Decided on the user's behalf", that is, the agent deciding while the maintainer was away), or as issue comments ("The user decided 2026-11-16 ...", #182).
 7. **Merge** is by the human only ("The maintainer merges. You never merge." swarm-brief l.8-9). There is no branch protection evidence beyond CI, and CI must be green "on your exact commit" (swarm-brief l.187).
 
 Unit 1, end to end: `ion-label`.
@@ -112,7 +112,7 @@ Unit 2, end to end: a December bug.
 - **What they do: four layered status surfaces, each with its own update rhythm.**
   1. A `Status: done · [#N]` line under each component README's heading, written only at the Document step. PROCESS.md calls it the live record: "The current record is the status lines, which `git grep -l "^Status: done" docs/components docs/infra` lists" (PROCESS.md l.168-170). At HEAD, 81 files carry it.
   2. CLAUDE.md's Components table (62 rows), updated only by roll-ups. It warns: "a recently finished control may be missing" (CLAUDE.md l.180-183).
-  3. The README Status table (✅/🚧/📋/❌), with a second table for "Work" beyond the components (README.md l.52-118).
+  3. The README Status table (✅/🚧/📋/❌), with a second table for "Work" beyond the components (README.md l.52-129).
   4. Visual status: `PREVIEW.md` shows every page in light and dark. From 12-03 a "kitchen sink" shows every component on one page beside the same page written in Ionic, "so that the whole library can be looked through in one scroll and its niggles spotted" (#293).
 - **What "done" means** is fixed by process, not by feeling. "Done means through every step of `docs/PROCESS.md`" (README l.54). "`Status: done` means that's been done, not that there are no gaps" (PROCESS.md l.106-108; ADR 0002). Remaining work per component is in the README's "Known gaps": 46 READMEs have that section, with about 211 bullets (`git grep` count, approximate).
 - **Evidence it works:** every component with `Status: done` appears in CLAUDE.md's table at HEAD (I checked all 62 component folders by script).
@@ -139,12 +139,12 @@ Unit 2, end to end: a December bug.
 - **Where it breaks: some deferred items sit open while the code they describe stays wrong.** #226 (opened 2026-11-17, open at HEAD) lists a stale comment and a stale doc line:
   - `src/Avonic.Components/Controls/Content/AvonicContent.cs:1133` at `ce85e1b2` still reads "Avonic has no <c>ion-app</c> or popover yet". Both exist.
   - `docs/components/ion-toolbar/README.md:179` still says "The footer hears the keyboard only on a phone", which #226 says has been wrong for Windows since #210.
-- **Where it breaks: a list can look done when it is not.** #266 has all six boxes ticked and is still open, because a decision item remains. #242 has six unticked items, and the README lists both #242 and #266 as "Planned". The README's Status table also announces that the Material 3 theme "starts after #266" (ROADMAP l.47-50), so a stalled follow-up issue blocks the next milestone.
+- **Where it breaks: a list can look done when it is not.** #266 has all six boxes ticked and is still open, because a decision item remains. #242 has six unticked items, and the README lists both #242 and #266 as "Planned". The ROADMAP says the Material 3 theme "starts after the shared-code clean-up (#266)" (ROADMAP l.47-50), so a stalled follow-up issue blocks the next milestone.
 - **Decisions sometimes live in gitignored logs.** Decisions taken "on the user's behalf while they were away" were logged in `.scratch/away-2026-11-12/decisions.md`, which is gitignored (comment on #131). Another ruling cites an "away-day decisions page (card 15)" (comment on #127). Neither is in the repository.
 
 ### P4 The instructions keep growing
-- **Visible in the repository, sharply.** CLAUDE.md went from 5,147 B (103 lines) on 10-14 to 84,634 B (481 lines) on 12-04: 16 times larger in 7 weeks, nearly all of it after 11-05. See the size table in "Instruction files in detail".
-- **The cause is mechanical.** The mapping-rules table grew from 14 to 202 rows, because every PR's "Proposed for shared files" included new mapping rows, and each roll-up merged them (`1a299e00` +5.6 KB; `3d0dc5c0` +6.1 KB; `42ed9dc2` +6.0 KB; `784e42e9` +8.7 KB; `d52c08c6` +6.3 KB; `b65e1dc6` +4.1 KB). The rows accreted per-control measurements, lists of the controls that use each rule, and internals (PR #320 body).
+- **Visible in the repository, sharply.** CLAUDE.md went from 5,147 B (103 lines) on 10-14 to 84,639 B (481 lines) on 12-04: 16 times larger in 7 weeks, nearly all of it after 11-05. See the size table in "Instruction files in detail".
+- **The cause is mechanical.** The mapping-rules table grew from 13 to 202 rows, because every PR's "Proposed for shared files" included new mapping rows, and each roll-up merged them (`1a299e00` +5.6 KB; `3d0dc5c0` +6.1 KB; `42ed9dc2` +6.0 KB; `784e42e9` +8.7 KB; `d52c08c6` +6.3 KB; `b65e1dc6` +4.1 KB). The rows accreted per-control measurements, lists of the controls that use each rule, and internals (PR #320 body).
 - **The response, a trim.** `16b1fb93` (2026-12-04, PR #320) cut 84,639 B to 51,297 B. The stated reason: "CLAUDE.md is loaded into every session, so its size is a cost on every turn." Method: all 202 rows kept, in order, each with its rule and one example. Per-control detail was moved out, and "Eleven facts no doc held move into the control's or the infra README first". The checks: 67 links resolve, and the set of 92 `ion-*` tags is unchanged.
 - **Partial regrowth within an hour.** `99107700` (2026-12-05 00:57, before the merge at 01:08) "give twenty mapping rows their method back": "The trim had cut some rows to what to map to, without how". The file went back to 58,153 B. By HEAD it is 60,177 B (+2 KB in three days, from fix commits that edit the Repository section).
 - **Other files grew the same way:**
@@ -204,7 +204,7 @@ Unit 2, end to end: a December bug.
   - "#136 and #138 both set 283 → 284 ... one raise is lost" when parallel PRs raised the style budget by the same amount (swarm-brief l.33-47).
 - **Questions are batched, not asked:** "Don't ask the maintainer anything. Choose the conservative option, and put it under 'For you to decide' in the PR" (swarm-brief l.50). 79 of 209 PR bodies have that heading.
 - **Handback format:** "What to report back: the PR link, the exact commit, CI's result, the test count, the deliberate-breakage numbers, each review pass's level and tokens ..." (swarm-brief l.190-193).
-- **Visible in the repository:** helpers copied across controls ("Three overlays each copied `BackdropOpacity()`", swarm-brief l.84-85). This is the cost of forbidding shared-file edits in parallel PRs. It is repaid in later refactor PRs (#149-#154, #273, #279), and part of it is still open (#242, #266).
+- **Visible in the repository:** helpers copied across controls ("Three overlays each copied `BackdropOpacity()`", swarm-brief l.84-85). This is the cost of forbidding shared-file edits in parallel PRs. It is repaid in later shared-code PRs (refactors #150-#152 and #273, and #279; #149, #153 and #154 from the same roll-up are fixes and a feature), and part of it is still open (#242, #266).
 
 ### P10 Cannot trust the output
 - **The human does not review line by line on GitHub** (0 reviews sampled). Trust rests on gates the agent must report against:
@@ -229,7 +229,7 @@ Unit 2, end to end: a December bug.
 - **Measured activity:**
   - 930 commits in November;
   - peaks of 125 commits (11-12) and 107 (11-08) in a day;
-  - up to 32 merged PRs in a day (11-12);
+  - up to 20 merged PRs in a day (11-12, by the API's `merged_at`; 32 merge commits that day);
   - commits at all hours, with 100 in the 23:00 UTC hour (`git log --format=%ad --date=format:%H`).
 - **Attention is rationed:**
   - one review moment per unit, at the PR;
@@ -298,29 +298,29 @@ CLAUDE.md size over time (bytes by `git show <c>:CLAUDE.md | wc -c`; "mapping ro
 
 | Commit | Date | Lines | Bytes | Mapping rows | Component rows | Trigger |
 |---|---|---|---|---|---|---|
-| `4abf4e8a` | 2026-10-14 | 103 | 5,147 | 14 | 0 | v2 bootstrap: "CLAUDE.md rewritten to state only what exists" |
-| `510aae31` | 2026-10-15 | 113 | 6,481 | 16 | 1 | ripple signed off |
-| `f36ae795` | 2026-11-05 | 133 | 8,686 | 19 | 2 | roll-up of P0 |
-| `1a299e00` | 2026-11-06 | 193 | 17,407 | 58 | 13 | roll-up of the first swarm (+20 mapping rows) |
-| `3d0dc5c0` | 2026-11-09 | 261 | 30,699 | 98 | 30 | roll-up of P1 |
-| `42ed9dc2` | 2026-11-10 | 312 | 39,726 | 129 | 41 | roll-up of P2's mapping rows |
-| `784e42e9` | 2026-11-12 | 345 | 48,992 | 148 | 48 | roll-up of input family |
-| `5630485c` | 2026-11-17 | 388 | 62,622 | 163 | 49 | roll-up after Ionic 9 |
-| `d52c08c6` | 2026-11-18 | 418 | 68,952 | 179 | 54 | roll-up after overlays tier |
-| `b65e1dc6` | 2026-11-22 | 458 | 81,000 | 203 | 62 | final roll-up |
-| `70363999` | 2026-12-04 | 481 | 84,634 | 203 | 62 | peak (Repository section grows with packaging) |
-| `16b1fb93` | 2026-12-04 | 432 | 51,297 | 203 | 62 | trim (PR #320) |
-| `99107700` | 2026-12-05 | 432 | 58,153 | 203 | 62 | "give twenty mapping rows their method back" |
-| `25214831` | 2026-12-06 (HEAD) | 438 | 60,177 | 204 | 62 | text-field fixes edit the Repository section |
+| `4abf4e8a` | 2026-10-14 | 103 | 5,147 | 15 | 0 | v2 bootstrap: "CLAUDE.md rewritten to state only what exists" |
+| `510aae31` | 2026-10-15 | 113 | 6,481 | 17 | 1 | ripple signed off |
+| `f36ae795` | 2026-11-05 | 133 | 8,686 | 20 | 2 | roll-up of P0 |
+| `1a299e00` | 2026-11-06 | 193 | 17,407 | 59 | 13 | roll-up of the first swarm (+23 mapping rows) |
+| `3d0dc5c0` | 2026-11-09 | 261 | 30,699 | 99 | 30 | roll-up of P1 |
+| `42ed9dc2` | 2026-11-10 | 312 | 39,726 | 130 | 41 | roll-up of P2's mapping rows |
+| `784e42e9` | 2026-11-12 | 345 | 48,992 | 149 | 48 | roll-up of input family |
+| `5630485c` | 2026-11-17 | 388 | 62,622 | 164 | 49 | roll-up after Ionic 9 |
+| `d52c08c6` | 2026-11-18 | 418 | 68,952 | 180 | 54 | roll-up after overlays tier |
+| `b65e1dc6` | 2026-11-22 | 458 | 81,000 | 204 | 62 | final roll-up |
+| `915f5e4d` | 2026-12-04 | 481 | 84,639 | 204 | 62 | peak (Repository section grows with packaging) |
+| `16b1fb93` | 2026-12-04 | 432 | 51,297 | 204 | 62 | trim (PR #320) |
+| `99107700` | 2026-12-05 | 432 | 58,153 | 204 | 62 | "give twenty mapping rows their method back" |
+| `25214831` | 2026-12-06 (HEAD) | 438 | 60,177 | 205 | 62 | text-field fixes edit the Repository section |
 
-- Commits touching CLAUDE.md: 117, of which 105 are since 2026-11-05. By date, the busiest days were 11-05 and 11-12 (15 each) and 11-24 (10). Commit types before the last roll-up: docs 27, fix 21, infra 9, feat 9, refactor 6. After it: mostly refactor, fix and packaging commits, which edit CLAUDE.md directly, because roll-ups ended with the tiers.
+- Commits touching CLAUDE.md: 117, of which 113 are since 2026-11-05 (author dates). By date, the busiest days were 11-05 and 11-12 (15 each) and 11-24 (10). Commit types before the last roll-up: docs 27, fix 21, infra 9, feat 9, refactor 6. After it: mostly refactor, fix and packaging commits, which edit CLAUDE.md directly, because roll-ups ended with the tiers.
 - Structure at HEAD:
   - an opening statement of scope ("states only what exists", with pointers to ROADMAP, PROCESS, LESSONS_LEARNED and decisions);
   - Persona (4 lines);
   - Repository (an annotated tree, about 90 lines);
   - Components (a 62-row table);
   - Ionic reference material;
-  - Mapping rules ("mechanical — never improvise", 202 rows of Ionic construct → Avonic mapping → example; about 50% of the bytes before the trim, 30 KB of 51 KB after);
+  - Mapping rules ("mechanical — never improvise", 203 rows of Ionic construct → Avonic mapping → example; about 50% of the bytes before the trim, 30 KB of 51 KB after);
   - Rules (8);
   - Attribution.
 - Layering: CLAUDE.md (what exists, how to map), PROCESS.md (how to work), swarm-brief (how to work in parallel, plus a growing list of mistakes and "Avalonia facts already learned"), ADRs (why), and per-component docs (detail). The trim enforced the layering by moving per-control facts down into the components' READMEs.
@@ -441,7 +441,7 @@ The person it suits:
 | "Proposed for shared files" in PR bodies, applied by the roll-up | P9, P4 | 2026-11-06 | in use (74 PRs) | swarm-brief l.24-28 |
 | Swarm brief with a running list of mistakes and platform facts | P2, P9, P4 | 2026-11-06 | in use, not trimmed | `docs/infra/swarm-brief.md` |
 | Batch size 2-3 agents, not 5 | P9, P11 | 2026-11-06 | in use | ADR 0002 |
-| "For you to decide" in PRs; rulings recorded as "Decided" and in ADRs | P6, P11 | 2026-11-05/06 | in use (79 and 27 PRs) | swarm-brief l.50; PR #57 |
+| "For you to decide" in PRs; rulings recorded as "Decided" and in ADRs | P6, P11 | 2026-11-05/06 | in use (79 and 25 PRs) | swarm-brief l.50; PR #57 |
 | Short ADRs for inherited decisions | P6 | 2026-10-14 | in use (5) | `docs/decisions/` |
 | Deliberate breakage (mutation testing) with reported numbers | P10, P2 | 2026-11-06 | in use | `tools/breakage/run.js`; PROCESS.md l.127 |
 | Two `/code-review` passes with levels and token counts recorded | P10, P11 | 2026-11-05; levels 2026-11-17 | in use; level trial open | PROCESS.md §4; #232 |

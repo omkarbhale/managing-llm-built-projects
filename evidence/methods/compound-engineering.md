@@ -11,7 +11,7 @@ Compound Engineering is Every's plugin of agent skills (39 in the README at HEAD
   - GitHub API on 2026-12-09: 26,381 stars, 2,062 forks, 102 open issues.
 - **Authors:** `git shortlog -sn HEAD` gives Trevin Chow 999, Kieran Klaassen 277, github-actions[bot] 142, semantic-release-bot 25, Matt Van Horn 23.
   - This differs slightly from the scouting lead (991 and 276).
-  - Since 2026-09-01, Trevin Chow wrote 252 of about 330 commits.
+  - Since 2026-09-01, Trevin Chow wrote 250 of 356 commits.
 - **Model-written share:** 411 commit messages carry a `Co-authored-by:` trailer naming Claude or Anthropic, and 106 contain "Generated with". The lead said 379 and 104. My grep counts every trailer line, so one commit with two such lines counts twice.
   - 88 of the last 100 merged PRs carry an "Agent Disclosure" or "Model:" line (`gh pr list --state merged --limit 100`).
   - Inferred: most recent changes are written by a model and steered by one maintainer.
@@ -174,7 +174,7 @@ Compound Engineering is Every's plugin of agent skills (39 in the README at HEAD
 - **2026-11-11.** `ce-retro` added.
 - **2026-11-20.** Issue #2090: stale marks are written by refresh, but "Nothing that reads learnings checks that mark, so a stale-marked doc keeps grounding new plans and reviews as if it were current." Closed. CONCEPTS.md@ae7c28d now says a stale learning reaches readers "labeled stale".
 - **2026-12-03.** `afg` added: autonomous mode per repository (#2096).
-- **Churn.** Commits per month peaked at 316 in 2026-03 and run at 100 to 200 a month since. `skills/ce-compound` and the older `ce-compound` paths were touched by 125 commits, and `ce-plan` by 179. All `skills/**/*.md` bytes grew from about 0.57 MB (2026-01-01) to about 3.6 MB at HEAD (`git ls-tree -r -l`, summed).
+- **Churn.** Commits per month peaked at 316 in 2026-03 and have run at about 80 to 210 a month since. `skills/ce-compound` and the older `ce-compound` paths were touched by 125 commits, and `ce-plan` by 179. All `skills/**/*.md` bytes grew from about 0.57 MB (2026-01-01) to about 3.6 MB at HEAD (`git ls-tree -r -l`, summed).
 
 ## Adoption in real repositories
 
@@ -231,15 +231,15 @@ Caveats: the `docs/solutions` folder name is generic. The `problem_type` plus `r
   - klicker: 8 of 30;
   - printing-press: 5 of 5 (`bug`, `knowledge`);
   - kitcn: 52 files at HEAD have no `problem_type` at all.
-  - Issue #655 (https://github.com/EveryInc/compound-engineering-plugin/issues/655) reports the same in a 230-doc shared store: "877 distinct tag values, 74% singletons... grep-on-frontmatter pre-filtering silently drops docs".
+  - Issue #655 (https://github.com/EveryInc/compound-engineering-plugin/issues/655) reports the same in a 230-doc shared store: "877 distinct tag values, 74% singletons"; the same author's comment on #494 adds that "grep-on-frontmatter pre-filtering silently drops docs".
 - **Learnings mostly written once.** Files touched in only one commit, out of all learning files ever: Fusion 83 of 135, kitcn 84 of 118, virgil 18 of 19, jamf 18 of 31, klicker 23 of 31. opnDossier (1 of 18) is the exception: learnings are amended in the fix PRs that change the behaviour they describe (e.g. `c064a89`, 2026-11-22).
 - **Refresh is rare.** Commit subjects mentioning refresh, stale, prune or cull in `docs/solutions` history:
   - opnDossier: one store refresh (`f6d6ebf`, "docs: refresh solutions store against the current codebase (#823)");
   - aos-reminders: one (`8b95a9c`);
   - klicker: one doc refresh (`dfdc27803`);
   - none in virgil, printing-press or safe. Fusion's matches refresh its own durable-write inventory doc, not the store.
-  - Only the plugin itself shows a store-wide cull (#1625). Fusion never deleted a learning: `git log --diff-filter=D -- docs/solutions` is empty.
-- **Learnings turned into status registers.** Fusion's `docs/solutions/test-failures/suite-only-flakes-observed-register.md` (879 lines, 62 commits) is an open/closed register of flake sightings. Its preamble says: "This register has 6 active observation records". AGENTS.md line 170 makes recording in it mandatory. This is a learning file repurposed as a live status list.
+  - Only the plugin itself shows a store-wide cull (#1625). Fusion deleted one learning in its whole history, together with the feature it described (`6a13ad175`, 2026-07-09; `git log --diff-filter=D -- docs/solutions`).
+- **Learnings turned into status registers.** Fusion's `docs/solutions/test-failures/suite-only-flakes-observed-register.md` (879 lines, 63 commits) is an open/closed register of flake sightings. Its preamble says: "This register has 6 active observation records". AGENTS.md line 170 makes recording in it mandatory. This is a learning file repurposed as a live status list.
 - **Plan statuses rot.** Frozen `status: active` survives in:
   - the plugin itself: 30 of 60 statused plans, dated 2026-03 to 2026-08, e.g. `2026-03-23-001-feat-ce-review-beta-pipeline-mode-beta-plan.md` for a beta that was promoted and deleted in March;
   - Fusion: 30;

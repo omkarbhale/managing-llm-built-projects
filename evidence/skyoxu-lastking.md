@@ -23,7 +23,7 @@ A Windows-only Godot 4.5.1 + C# single-player tower-defence/survival game ("last
 | Months of activity | 2025-11: 176, 2025-12: 24, 2026-01: 15, 2026-02: 39, 2026-03: 78, 2026-04: 122, 2026-05: 109, 2026-06: 1, 2026-09: 24. Nothing in Jul or Aug 2026. | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
 | Commits | 588 | `git rev-list --count HEAD` |
 | Authors | skyoxu 385 (338 + 47 under two emails); `codex-bot <codex@example.com>` 177 (a Codex agent identity, 154 of them in Nov 2025); Weiruan 22 (template initialisation, Nov 2025); github-actions[bot] 4 (knowledge-catalog publication PRs) | `git shortlog -sne HEAD` |
-| Model-written signals | 70 commits carry `Co-Authored-By: Claude`, 16 carry `Co-authored-by: codex-bot`, 177 are authored by codex-bot. The union is 246/588 (41.8%). Claude trailers cluster in 2026-04 (34) and 2026-05 (16). The other skyoxu commits have no trailer. Many use an auto-generated body ("- Changes: … - Rationale: (please amend this commit message to explain why)", e.g. the Task 19.1 commit). Missing trailers do not prove human authorship. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%an` + trailers |
+| Model-written signals | 67 commits carry `Co-Authored-By: Claude` (70 trailer lines), 16 carry `Co-authored-by: codex-bot`, 177 are authored by codex-bot. The union is 259/588 (44.0%). Claude-trailered commits cluster in 2026-04 (43) and 2026-05 (22). The other skyoxu commits have no trailer. Many use an auto-generated body ("- Changes: … - Rationale: (please amend this commit message to explain why)", e.g. the Task 19.1 commit). Missing trailers do not prove human authorship. | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%an` + trailers |
 | Repository's own statement | `CLAUDE.md` §0: "Implementation & Quality: Claude Code is primary; SuperClaude automates commits/changelogs/reviews". The workflow assumes LLM generation of tests, acceptance refs and reviews (`workflow.md` §9 "Best Default" steps 4 and 7). | `CLAUDE.md@704880b`, `workflow.md@704880b` |
 | Size at HEAD | 2,625 tracked files. Python 141,234 lines (all under `scripts/`); C# 58,977 (of which `Game.Core` 11,774); GDScript 56,925; product code `Game.Core` + `Game.Godot` (cs/gd) about 29,900; tests (`Game.Core.Tests`, `Tests.Godot/tests`) 59,404; Markdown 76,925 lines in 572 files; JSON 234,082 lines. | `git ls-files -z -- '*.ext' \| xargs -0 cat \| wc -l` |
 | Team | One owner (skyoxu) plus agent identities. No outside contributors, no PR reviews, no issues. | shortlog; PR metadata |
@@ -31,7 +31,7 @@ A Windows-only Godot 4.5.1 + C# single-player tower-defence/survival game ("last
 Verdict:
 - Large: yes. The harness is about 141k Python lines against a product of about 30k lines.
 - Long-lived: borderline. The span is 10.5 months, but product development ran Feb–May 2026 only. Sept 2026 brought only harness syncs, and there have been no commits since 2026-09-23.
-- Mostly model-written: plausible but proven only for 42%.
+- Mostly model-written: plausible but proven only for 44%.
 - Tiny team: yes (one person).
 
 It falls short mainly on "long-lived" and on provable model authorship. The scout's "about 590 commits over 7 months" matches the commit count, but the calendar span is about 10.5 months, with 9 active months. It is studied here as a direct, dense example of intent-to-acceptance tracking.
@@ -80,7 +80,7 @@ It falls short mainly on "long-lived" and on provable model authorship. The scou
 | Overlay acceptance checklist | `docs/architecture/overlays/PRD-lastking-T2/08/ACCEPTANCE_CHECKLIST.md` | Check IDs AC-001..AC-005 with pass/fail/evidence columns, plus per-task-range acceptance rules (T41–T46, T47–T53) | 80 lines | 2026-02-12 `44ba7a8` | 2026-05-01 `b0bd46b` | agent | partly |
 | Overlay index + drift baseline | `docs/architecture/overlays/PRD-lastking-T2/08/_index.md` | Holds a `TASK_BASELINE` JSON block with sha256/bytes of the three task files; a gate fails when they differ | 72 lines | 2026-02-12 | 2026-05-23 | scripts | 83 commits; the most-touched file by `fix` commits (35) |
 | Decision logs | `decision-logs/` + `README.md`/`TEMPLATE.md` | Durable decisions with Branch/Git Head/Why now/Recovery impact/Validation/Supersedes | 117 files (104 are `*residual*`) | 2026-03-26 | 2026-09-19 | mostly script scaffold (`_recovery_doc_scaffold.py`) | policy changed 2026-09-23 |
-| Execution plans | `execution-plans/` + README/TEMPLATE | Durable progress: Goal/Current step/Stop-loss/Next action/Recovery command/Exit criteria | 174 files; 161 are `Status: active`; 98 are `*residual-followup*` | 2026-03-26 | 2026-09-19 | mostly script scaffold | same |
+| Execution plans | `execution-plans/` + README/TEMPLATE | Durable progress: Goal/Current step/Stop-loss/Next action/Recovery command/Exit criteria | 174 files (incl. README and TEMPLATE); 161 are `Status: active`; 100 are `*residual-followup*` | 2026-03-26 | 2026-09-19 | mostly script scaffold | same |
 | Tech-debt register | `docs/technical-debt.md` | Auto-managed block for deferrable P2–P4 review findings | 16 lines, empty auto block | 2026-03-26 `43bad55` | 2026-03-26 (1 commit) | `run_review_pipeline.py` / `chapter6_route.py` | named as the residual sink only from 2026-09-23 |
 | Capability status | `docs/PROJECT_CAPABILITIES_STATUS.md` | Implemented / Backlog / NotImplemented per template capability | 270 lines | 2025-11-20 | 2026-03-26 | template agent | no |
 | Phase backlogs | `docs/migration/Phase-*-Backlog.md` | Deferred template capabilities (Sentry, perf, release…) | 10 backlog files | 2025-11 | various | template agent | no |
@@ -202,10 +202,10 @@ What they do. The mechanism changed twice:
 3. From 2026-09-23 (`704880b`): "允许延期的 findings 进入 `docs/technical-debt.md`。只有真实政策/权威/不可逆决定才写 Decision Log".
 
 Evidence:
-- The April–May rule created 104 residual decision logs and 98 residual follow-up plans.
+- The April–May rule created 104 residual decision logs and 100 residual follow-up plans.
 - 95 of the 104 logs and 95 of the plans contain "No low priority findings were captured." That is the default string from `scripts/python/chapter6_route.py:216` when the findings list is empty.
 - The deferred item therefore records that something was deferred without saying what. The real content sits in `logs/ci/...`, which `.gitignore` excludes; only `logs/ci/2026-05-02/mcp-push-probe.txt` is tracked.
-- 161 of 174 execution plans remain `Status: active`, and none of the 98 residual follow-ups was closed (`grep -m1 '^- Status:'`).
+- 161 of 174 execution plans remain `Status: active`, including 98 of the 100 residual follow-ups (one is `done`, one `blocked`) (`grep -m1 '^- Status:'`).
 - `docs/technical-debt.md`, the designated sink, has an empty auto block and one commit (2026-03-26).
 - The obligations freeze baseline covers tasks 1–40 only and was never re-promoted after T41–T70 were added (`.taskmaster/config/obligations-freeze-whitelist.baseline.current.json@704880b`, `promoted_at 2026-02-21`).
 - The PRD execution checklist has 41 unticked boxes and was never updated.
@@ -236,13 +236,13 @@ What they do:
 - Layer rules in `AGENTS.md`.
 - Each view task carries a `layer` field (e.g. `"layer": "ci"` for NG-0001) and `owner`.
 - `check-directory-boundaries` (Project Health) enforces "Game.Core/Contracts staying free of Godot.*" and "docs/architecture/base/ staying free of PRD-* leakage".
-- Commit subjects carry the touched areas, e.g. "chore(core,godot,repo,tests): update core,godot,repo,tests" (37 such generic subjects).
+- Commit subjects carry the touched areas, e.g. "chore(core,godot,repo,tests): update core,godot,repo,tests" (50 such generic subjects, counting 14 whose subject starts with a byte-order mark).
 
 Spot check:
 - `grep -rln 'using Godot\|Godot\.' Game.Core --include=*.cs` returns nothing, consistent with BCL-only.
 - `grep 'PRD-' docs/architecture/base/*.md` (excluding encoding fixtures) returns nothing.
 
-Cost: the 37 generic "update core,docs,…" subjects say where, not why.
+Cost: the 50 generic "update core,docs,…" subjects say where, not why.
 
 Problem visible: little; the layer rule holds at HEAD.
 
@@ -255,9 +255,9 @@ What they do:
 - Workflow decisions live in upstream PRs and arrive by sync.
 
 Evidence of weak persistence:
-- `ADR_INDEX_GODOT.md@704880b` lists 18 ADRs and omits ADR-0031/0032/0033/0038, although ADR-0032 is cited by 20 view tasks.
+- `docs/architecture/ADR_INDEX_GODOT.md@704880b` lists 18 of the 34 ADRs and omits ADR-0031/0032/0033/0038, although ADR-0032 is cited by 20 view tasks.
 - ADR-0021 and ADR-0022 are still `Status: Proposed` but are cited by 42 and 44 view tasks respectively (`jq -r '.[].adr_refs[]' | sort | uniq -c`).
-- ADR numbers 0034 and 0036 are missing. Inferred: numbering kept in step with upstream.
+- ADR numbers 0013, 0014, 0034 and 0036 are missing. Inferred: numbering kept in step with upstream.
 - The decision-log channel was 89% auto-generated stop-loss records (104/117), which buried the 11 substantive logs.
 
 Problem visible: yes (index drift; Proposed ADRs used as authority).
@@ -274,7 +274,7 @@ What they do. This repository's central practice is a chain from intent to oblig
 - ADR-0038 plans a GDD→delivery topology because "Direct GDD → Task compression makes omissions difficult to distinguish from intentionally deferred or globally owned constraints."
 
 Evidence of drift anyway:
-- The UI built by T9 and T41–T46 ("T41-T46 can be treated as complete", `t1-t46-m1-wiring-audit.md` §8, 2026-04-30) was followed five days later by 16 BattleMap GDD/spec documents and 16 new tasks T55–T70 for a "BattleMapScreen redesign and migration effort" (`docs/gdd/battlemapscreen-epics.md`, `e6d1e6a` 2026-05-05). Inferred: what passed acceptance did not match what the owner wanted to see on screen.
+- The UI built by T9 and T41–T46 ("T41-T46 can be treated as complete", `t1-t46-m1-wiring-audit.md` §8, 2026-04-30) was followed five days later by 18 battle-map, combat-feedback and outcome UI GDD/spec documents and 16 new tasks T55–T70 for a "BattleMapScreen redesign and migration effort" (`docs/gdd/battlemapscreen-epics.md`, `e6d1e6a` 2026-05-05). Inferred: what passed acceptance did not match what the owner wanted to see on screen.
 - The obligation check covers task text against acceptance. It does not cover PRD against task. That gap is acknowledged in ADR-0038 (2026-09-20) and is still unfilled (topology schemas only, no data).
 
 Problem visible: yes (rework wave).
@@ -408,12 +408,12 @@ How well it worked:
 | --- | --- | --- | --- |
 | 7cea59c | 2025-11-09 | 665 | template CI commit |
 | eb5ab06 | 2025-11-16 | 619 | |
-| e261291–cd39d89 | 2025-12-08 to 2026-02-22 | 644–645 | 6 commits, renames and profile defaults |
+| e261291–cd39d89 | 2025-12-08 to 2026-02-22 | 644–645 | 7 commits, renames and profile defaults |
 | 43bad55 | 2026-03-26 | 78 | "docs(alignment): sync workflow guides, indexes, and governance docs": −723 lines, +16 `docs/agents/*` files |
 | 19b4a7b–8ecc385 | 2026-03-26/27 | 82–84 | recovery routing |
 | c694f0e | 2026-03-30 | 89 | |
 | 3232f7e | 2026-04-08 | 96 | stop-loss signals |
-| f2f0037 | 2026-04-11 | 116 | adds "record Needs Fix in decision-logs" rule and the 14-item preload list |
+| f2f0037 | 2026-04-11 | 116 | adds "record Needs Fix in decision-logs" rule and a 12-item preload list (14 items from `bab30cf`) |
 | bab30cf | 2026-04-13 | 120 | prototype lane |
 | 704880b | 2026-09-23 | 130 | task-route table replaces the preload list; technical-debt-only residuals |
 
@@ -478,7 +478,7 @@ Why the total is not small: every harness feature comes with a doc, and upstream
    - Replaced by the task-scope routing table and the rule "不要用'目录中最新 plan/decision'猜测当前任务".
    - Reason (from PR #115, upstream newrouge #219): "workflow optimization v2: task-scoped context routing".
 3. Residual Needs Fix recorded as a decision log plus an execution plan per task.
-   - Introduced 2026-04-11; produced 104 + 98 files, about 95 of each with no findings captured.
+   - Introduced 2026-04-11; produced 104 + 100 files, 95 of each with no findings captured.
    - Dropped 2026-09-23 in favour of `docs/technical-debt.md` ("only real policy/authority/irreversible decisions get a Decision Log").
    - The old files remain, still `active`.
 4. Heavy obligations freeze toolchain as default.
@@ -569,7 +569,7 @@ Does not transfer or breaks:
 
 ## Open questions and thin evidence
 
-- Model authorship beyond 42% is inferred, not proven. Many skyoxu commits use an auto-generated body template, but no trailer.
+- Model authorship beyond 44% is inferred, not proven. Many skyoxu commits use an auto-generated body template, but no trailer.
 - I did not read the gitignored `logs/ci/**` evidence that every plan, log and PR points to. Whether CI was green at HEAD after `704880b` is unknown: PR #115 reports Quality Gate runs #474/#475 failing, then a fix and #476 "queued".
 - Whether tasks 5–40 and 55–70 are really done in the owner's eyes cannot be settled from the repository. Merged PRs say yes, the views say no, and the master is mixed. This is reported as a contradiction, not a verdict.
 - Why `6f70966` reset seven task statuses and dropped fields is not explained. Inferred: a stale copy was merged during the Task 63 loop.

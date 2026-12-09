@@ -13,7 +13,7 @@
   - Every management file listed below, read at HEAD.
   - `docs/planning/REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md` (4,144 lines). Read in full: lines 1-170, 1286-1330, 1621-1680, 3079-3200 and 3493-4144. The rest was skimmed through its headings.
   - `.beads/issues.jsonl` at HEAD (781 records), analysed with jq.
-  - The history of `AGENTS.md` across all 43 commits that touched it.
+  - The history of `AGENTS.md` across all 43 non-merge commits that touched it (44 with merges).
   - GitHub: a bulk listing of all 173 issues, all 45 pull requests, 9 labels and 50 releases. I read in full issues #194, #199, #204 and #217 and PR #193. I also fetched metadata for #155, #171, #189 and #191. These were chosen because they show recurrence, deferral and the external-contribution policy, not as a random sample.
 - Second source, as the notes asked: `Dicklesworthstone/ultimate_bug_scanner` (blobless clone at `/tmp/claude-1000/s/562493055157/scratchpad/repos/Dicklesworthstone-ultimate_bug_scanner`, HEAD `80c5efc` 2026-12-08). I read `docs/reports/REALITY_CHECK_2026-09-02.md` (92 lines), the headings of `docs/reports/REALITY_CHECK_2026-09-08.md`, and the top of `docs/planning/TODO.md`.
 - Cross-reference: the evidence files `Dicklesworthstone-asupersync.md`, `Dicklesworthstone-frankensqlite.md`, `Dicklesworthstone-mcp_agent_mail_rust.md` and `methods/beads.md` in this worktree.
@@ -25,7 +25,7 @@
 | Large | 552 first-party `.go` files: about 430k lines in total, of which about 246k are `_test.go` and about 184k are non-test. Plus 25 Rust files (the `bv-graph-wasm` crate), 22 JS files (5.5 MB, e.g. `pkg/export/viewer_assets/viewer.js` at 10,869 lines) and a 158 MB vendored `vendor/` tree. 5,243 tracked files. The largest files are `pkg/ui/model.go` (24,044 lines), `cmd/bv/main.go` (16,751) and `cmd/bv/robot_registry.go` (10,072). README.md is 4,841 lines. | `git ls-tree -r HEAD \| awk '$4 ~ /\.go$/ && $4 !~ /^(vendor\|third_party)\// {print $3}' \| git cat-file --batch \| wc -l` (about 552 header lines included); `git ls-tree -r -l HEAD` summed by extension |
 | Long-lived | 2025-11-26 (`61ff39dd`, "feat: massive upgrade to v0.1.0 ...") to 2026-12-08. Every one of the 14 calendar months has commits: 139, 833, 207, 74, 43, 16, 139, 57, 7, 167, 469, 29, 342, 5. 50 GitHub releases (v0.1.0 to v0.29.1) and 67 tags. | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c`; `gh-axi release list` |
 | Mostly model-written | 1,149 of 2,527 commits (45%) carry a `Co-Authored-By:` trailer: Claude Opus 4.5 736, "Claude" 142, Opus 4.6 47+20, Fable 5.1 34, Opus 5.5 32+18, Opus 4.8 32+12, Opus 5 31, Opus 4.7 26, Fable 5 10, Antigravity 7, Grok 2. The trailer share is 70-98% from Dec 2025 to Apr 2026, then falls (Aug 20/167, Nov 25/342, Dec 0/5). The repository itself shows other agents too: AGENTS.md has a "Note for Codex/GPT-5.2"; bead assignees include `Codex`, `Codex-independent-verifier` and Agent-Mail agent names (`LavenderBridge`, `BrownBear`, `BrightBison`, ...); planning docs name their writers ("Agent: CopperHeron (Opus 4.5)"). Inferred: untrailered commits since mid-2026 are mostly Codex or agents running without trailers, not hand-written. A missing trailer does not prove that a human wrote the code. | `git log --format=%B \| grep -iE '^co-authored-by:' ...`; per-month trailer count via `%(trailers:key=Co-Authored-By)`; `AGENTS.md`@HEAD lines 880-905; `jq .assignee .beads/issues.jsonl` |
-| One person or tiny team | One human identity under 4 name/email variants (Jeffrey Emanuel / Jeff Emanuel / Dicklesworthstone): 1,432 + 1,006 + 89 commits = 100%. Only 1 of 45 PRs was ever merged (#1, by the owner). External PRs are closed and reimplemented. | `git shortlog -sne HEAD`; `gh-axi pr list --state all` |
+| One person or tiny team | One human identity under 3 names (Jeffrey Emanuel / Dicklesworthstone / Jeff Emanuel) and 4 email addresses: 1,432 + 1,006 + 89 commits = 100%. Only 1 of 45 PRs was ever merged (#1, by the owner). External PRs are closed and reimplemented. | `git shortlog -sne HEAD`; `gh-axi pr list --state all` |
 
 Verdict: qualifies on all four criteria. It is large (about 184k non-test Go lines plus a comparable amount of test code), long-lived (12.5 months of continuous activity), mostly model-written (trailers on 45% of commits, plus repository-internal signs of Codex and other agents), and run by one person.
 
@@ -40,7 +40,7 @@ Verdict: qualifies on all four criteria. It is large (about 184k non-test Go lin
   - Packages: `pkg/{analysis,correlation,search,export,recipe,drift,agents,cass,workspace,watcher,updater,...}` and `internal/{datasource,docgen,env}`.
 - Distribution: Homebrew, Scoop, Nix flake, install.sh/ps1, GoReleaser (`README.md`@HEAD lines 33-60; `.goreleaser.yaml`).
 - It eats its own cooking. The repository's own `.beads/` tracker (781 issues) is the project's task list. `bv` itself is run on that tracker during planning: the 2026-11-25 reality check found a live priority bug by running `bv --robot-priority` on its own graph (`REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md` lines 40, 149).
-- It also writes instructions into other projects. `pkg/agents` injects a versioned "bv-agent-instructions-v8" blurb into other repositories' AGENTS.md files (`pkg/agents/blurb.go`@HEAD lines 13-30). This repo's own AGENTS.md carries that block (lines 918-1038).
+- It also writes instructions into other projects. `pkg/agents` injects a versioned "bv-agent-instructions-v8" blurb into other repositories' AGENTS.md files (`pkg/agents/blurb.go`@HEAD lines 13-30). This repo's own AGENTS.md carries that block (lines 914-1038).
 
 ## The management surface
 
@@ -51,7 +51,7 @@ Verdict: qualifies on all four criteria. It is large (about 184k non-test Go lin
 | Claude skill | `SKILL.md` | Front-matter skill describing bv for Claude Code | 315 lines | 2026-01-13 `3d393e05` | 2026-11-28 | agents | Yes, 19 commits |
 | Generated agent blurb | `pkg/agents/blurb.go` (`BlurbVersion = 8`) and the block in AGENTS.md | Versioned instructions bv injects into other repositories | ~120 lines of the blurb | 2025-12 | 2026-11 | agents | Yes; `TestDocsParity_RepoAgentsMDHasCurrentBlurb` |
 | Reality-check bridge plan | `docs/planning/REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md` | Vision checklist (42, later 43 goals), gap list, bridge plan, bead map, dated rescorings; new sections are prepended | 4,144 lines (531 → 1,067 → 2,839 → 3,265 → 3,721 → 3,980 → 4,144) | 2026-09-01 `5002eb51` | 2026-11-28 `566261f7` | agents (first commit co-authored by "Antigravity") | Yes, 77 commits (60 in Sep, 1 in Oct, 16 in Nov) |
-| Issue tracker | `.beads/issues.jsonl` (+ `beads.db`, ignored) | Task graph: 781 issues (774 closed, 5 open, 2 blocked); 57 epics, 610 tasks, 73 bugs | 9.2 MB across 10 jsonl files | 2025-11-27 | 2026-11 | agents via `bd`/`br` | Episodic: `.beads` commits per month were 591 (Dec 2025), 67, 24, 6, 0, 3, 0, 1, 19, 223 (Sep 2026), 1, 29 |
+| Issue tracker | `.beads/issues.jsonl` (+ `beads.db`, ignored) | Task graph: 781 issues (774 closed, 5 open, 2 blocked); 57 epics, 610 tasks, 73 bugs | `issues.jsonl` 3.8 MB; 4 tracked jsonl files, 5.6 MB in total (`git ls-tree -r -l HEAD .beads`) | 2025-11-27 | 2026-11 | agents via `bd`/`br` | Episodic: `.beads` commits per month were 591 (Dec 2025), 67, 24, 6, 0, 3, 0, 1, 19, 223 (Sep 2026), 1, 29 |
 | Beads sidecars | `.beads/{sprints,sync_base,correlation_feedback}.jsonl`, `feedback.json`, `tree-state.json` | Product state for bv features, plus a br sync base | small | 2025-12 to 2026-03 | 2026-09-22 | tools | Partly. The sidecars caused a bug: Gap 1 of the Sep 1 plan |
 | Optimisation loop log | `.skill-loop-progress.md` | Pass-by-pass log of `extreme-software-optimization` skill campaigns (June, Aug 23, Aug 24) with "anti-ceremony and honesty audit" sections | 2,010 lines | 2026-06-06 `1f79f30b` | 2026-08-24 | agents | Dormant since 2026-08-24 |
 | Perf ledgers | `tests/artifacts/perf/{HYPOTHESIS_LEDGER.md,HOTSPOT_TABLE.md,baseline.json,golden/*.json,pages_load.json,robot_wall.json,toon_vs_json.md}` | Falsifiable perf hypotheses, recorded baselines, golden robot outputs | 244 / 1,001 lines etc. | 2026-06-06 and 2026-09-02 | `pages_load.json` 2026-11-28 | agents | Ledgers dormant since Aug; `pages_load.json` re-recorded 3 times |
@@ -71,7 +71,7 @@ Verdict: qualifies on all four criteria. It is large (about 184k non-test Go lin
 
 Sizing and hand-out:
 - Work is a bead with a priority (P0-P4), an `estimated_minutes`, an acceptance list, and dependency edges.
-- For the 240 beads created since 2026-09-01, the mean estimate is 55 minutes (`jq .estimated_minutes`). The 2026-11-25 completeness audit states non-epic estimates of 90-180 minutes (`REALITY_CHECK_BRIDGE_PLAN...` line 152).
+- Of the 240 beads created since 2026-09-01, 85 carry an `estimated_minutes`; their mean is 156 minutes (55 if the 155 beads without an estimate are counted as zero; `jq .estimated_minutes`). The 2026-11-25 completeness audit states non-epic estimates of 90-180 minutes (`REALITY_CHECK_BRIDGE_PLAN...` line 152).
 - Reality-check work is cut into implementation and proof pairs: "4 cohesive implementation + independent companion proof pairs (`WS-24`..`WS-27` ...), 8 new beads total" (line 118). 40 beads carry the `proof` label and 48 carry `implementation`.
 - Pairs are planned for "zero file overlap" so that parallel agents do not collide ("exact disjoint `viewer.js` seams", line 151).
 - Agents pick work with `bv --robot-triage`, verify with `br show/ready`, claim with `br update <id> --claim`, close, then `br sync --flush-only` (`AGENTS.md`@HEAD lines 1018-1025).
@@ -101,10 +101,10 @@ Unit of work 1: the 2026-09 reality check (plan → beads → code → rescore �
    - a complexity size (lines 3563-3582).
 3. Tracker repair first. Gap 3: `br` refused the stale DB with "SCHEMA_MISMATCH expected 17, found 0". The DB was rebuilt from a normalised JSONL, and the old DB was renamed aside, not deleted (lines 3603-3625).
 4. Beads. 70 beads were created on 2026-09-02 (9 epics, 61 tasks, 93 edges, label `reality-check-2026-09` plus a `ws-*` label) and mapped plan-key → bead in a table (lines 3956-3957, 4028-4094). Each epic description has "Vision goals served" and "Done when", e.g. `bv-3n9s`: "All child tasks closed; `tests/e2e/robot_scoping_test.go` passes for every registered command ..." (`.beads/issues.jsonl`@HEAD).
-5. Code. `cf4b0817` (2026-09-02 00:31) "feat(core): complete robot envelope (D1), correlation strategies (Gap 8), and recipe engine (Gap 13)" cites the gap and bead ids in its body. 115 commits landed between 09-01 and 09-04.
-6. Rescore. Section 9 "Re-score 2026-09-02" (lines 4098-4144) gives every gap a status and names the test or open bead that owns it. Three items remained open as maintainer calls.
+5. Code. `cf4b0817` (2026-09-02 00:31) "feat(core): complete robot envelope (D1), correlation strategies (Gap 8), and recipe engine (Gap 13)" cites the gap and bead ids in its body. 104 commits are author-dated 09-01 to 09-04 (`git log --format=%ad --date=short`).
+6. Rescore. Section 9 "Re-score 2026-09-02" (lines 4098-4144) gives every gap a status and names the test or open bead that owns it. Three items remained open: F1 (table generation, "a maintainer call recorded on the bead"), G3 and G4, plus their two epics (line 4144).
 7. Release. v0.23.0 on 2026-09-04: "Reality Check hardening sweep, 10-stage release gate, ..." (`CHANGELOG.md`@HEAD line 37). The changelog has a section "Reality check 2026-09 (bridge plan ...)" (line 1276).
-8. Follow-up. Two days later the 2026-09-04 reassessment found that "Several closed tasks delivered narrower results than their titles or acceptance criteria; zero remaining tasks did not mean zero remaining work" (lines 3108-3110). It opened new epics `bv-apal` and `bv-oonu` and a final bead `bv-oonu.11`. That bead is still open at HEAD with 80 dependencies.
+8. Follow-up. Two days later the 2026-09-04 reassessment found that "Several closed tasks delivered narrower results than their titles or acceptance criteria; zero remaining tasks did not mean zero remaining work" (lines 3108-3110). It opened new epics `bv-apal` and `bv-oonu` and a final bead `bv-oonu.11`. That bead is still open at HEAD with 79 dependencies (78 `blocks` plus one parent-child).
 
 Unit of work 2: an external bug (#217).
 1. A user reports the "Priority Hint" line flashing on v0.28/0.29.
@@ -132,7 +132,8 @@ The answer it gives is not stable. My tally of the "Status" column across the 43
 |---|---|---|---|
 | 09-04 | 25 | 13 | 4 |
 | 09-06 | 33 | 10 | 0 |
-| 09-08 | 39 | 4 | 0 |
+| 09-08 (as written at `5003be9d`) | 34 | 9 | 0 |
+| 10-13 (the 09-08 section's table rewritten in place, "Updated 2026-10-13") | 39 | 4 | 0 |
 | 11-12 | 12 | 31 | 0 |
 | 11-13/15 (post-execution) | 41 | 2 | 0 |
 | 11-19/20 | 4 | 39 | 0 |
@@ -158,10 +159,10 @@ The problem shows in the repository:
   - #171 (2026-06-20): History follows the wrong file.
   - #194 (2026-08-23): a sidecar was picked up; the reporter withdrew it as specific to their fork.
   - Gap 1 on 2026-09-01: "The June skill-loop fix ('BUG-D1') only stopped sprints.jsonl from winning, not the warning" (line 3566). That ended in decision D2, "Discovery allowlist, never a denylist" (lines 3535-3537).
-- Deferred status needed three fixes:
+- Deferred status needed more than one fix:
   - #191 (defer_until, fixed 2026-08-22).
   - #199 (status=deferred leaking into triage, 2026-09-02). The fix: "One status predicate. `isActionableStatus` ... is now applied inside `GetActionableIssues`" (owner comment on https://github.com/Dicklesworthstone/beads_viewer/issues/199).
-- Recurring fixes concentrate in a few files: of fix commits, 134 touch `cmd/bv/main.go`, 98 `pkg/ui/model.go` and 55 README (`git log --grep='^fix' --name-only`).
+- Recurring fixes concentrate in a few files: of fix commits, 131 touch `cmd/bv/main.go`, 94 `pkg/ui/model.go` and 50 README (`git log --grep='^fix' --name-only`).
 - Regressions are named in the checklist: goal 9 was "Partial (LIVE REGRESSION/BUG)" on 11-25 (line 80). Gap 3 was "REGRESSED → WORKING" (line 3603).
 - A size budget was re-recorded three times, and the agent said so openly. Issue #204, filed by the owner's account, refuses to re-record the Pages bundle baseline. Later comments then report that the baseline "has been re-recorded twice since this issue was filed: 9,806,430 to 17,529,729 in 4db2f8dc (2026-09-29), then to 20,600,571 in 6952a1fb" and later a third time in `566261f7`: "Most of the original +75% now sits in the baseline". The issue stays open. https://github.com/Dicklesworthstone/beads_viewer/issues/204
 
@@ -172,7 +173,7 @@ Cost: the same subsystems keep coming back across waves (Waves up to 34 by 2026-
 What they do:
 - (a) "Landing the Plane" step 1: "File issues for remaining work" (`AGENTS.md`@HEAD line 880).
 - (b) Each reality check asks "What parts of the vision lacked bead coverage (`NO_BEAD`)?" and files beads for every such gap (lines 63-64, 3956).
-- (c) A final "RC final" bead, `bv-oonu.11`, is "deliberately open: writing this plan does not fix the product". It has 80 dependency edges and its checklist is still half-ticked. It was created 2026-09-04 and updated 2026-11-25 (`.beads/issues.jsonl`@HEAD).
+- (c) A final "RC final" bead, `bv-oonu.11`, is "deliberately open: writing this plan does not fix the product". It has 79 dependency edges (78 `blocks`, one parent-child) and 5 of the 12 checkboxes in its description are ticked. It was created 2026-09-04 and updated 2026-11-25 (`.beads/issues.jsonl`@HEAD).
 - (d) A "Rule 1 Maintainer-Approval Cleanup Table" lists files the agents may not delete; they await a written decision from the human (lines 155-165, 327).
 - (e) "Open decisions for the ambition round" (7 items, lines 4018-4026), each later given a recorded disposition, e.g. "Recorded decisions explicitly narrow learned semantic embeddings to hashed keyword vectors (`bv-9hti.3`), scheduling to heuristics (`bv-9hti.5`)" (lines 3133-3137).
 - (f) Old brainstorm ideas "retain their recorded scope dispositions; they are not silently counted as implemented or expanded" (lines 1323-1325).
@@ -215,7 +216,7 @@ What they do:
   - "D2. Discovery allowlist, never a denylist"
   - "D3. No write-only state: Every persisted store must have a consumer whose effect is proven by a test"
   - "D4. Documentation is tested against code"
-- Several are enforced by tests: `TestEnv_NoRawGetenvInProductionCode` and `TestModelUnexportedMethodsUsePointerReceivers` are cited as rules in `AGENTS.md`@HEAD lines 333-336.
+- Several are enforced by tests: `TestEnv_NoRawGetenvInProductionCode` and `TestModelUnexportedMethodsUsePointerReceivers` are cited as rules in `AGENTS.md`@HEAD lines 333-337.
 - Recorded scope narrowings (semantic search, scheduling, path correlation) are re-asserted in later checks so they are "not silently reinstated" (line 3136).
 - Durable policy statements live at the top of AGENTS.md: DSR only, no deletion, main not master.
 
@@ -237,7 +238,7 @@ What they do: D4 "Documentation is tested against code" (lines 3543-3553), imple
 - (a) `internal/docgen` generates `docs/generated/{flags,env,keys,...}.md`; "`go generate ./...` produces no diff" is a gate check (line 4016).
 - (b) `tests/e2e/docs_parity_test.go`: 30 tests, 2,873 lines, e.g. `TestDocsParity_EnvVarsDocumented`, `_RobotCommandsDocumented`, `_KeyBindingsDocumented`, `_ToonAdviceMatchesMeasuredSizes`, `_RobotWallProseMatchesArtifact`.
 - (c) A `bv:pending` marker for README claims ahead of code, with a test that fails if any remain: "a new marker means a doc claim landed ahead of its code and must not ship" (`docs_parity_test.go`@HEAD lines 592-600).
-- (d) "Status (2026-09-02): historical ..." banners on stale planning docs (`fa67c048`, 11 files).
+- (d) "Status (2026-09-02): historical ..." banners on stale planning docs (`fa67c048`, 8 files; the commit touches 11).
 
 The problem still shows:
 - The 11-25 check found "4D contract & cross-doc drift": `README.md:3271` and `SKILL.md:78` omit `remove:from:to`, "contradicting `README.md:3424` & `docs/generated/flags.md:97`"; `CHANGELOG.md` was missing 7 commits (line 44).
@@ -279,7 +280,7 @@ What they do:
 - The "Anti-ceremony and honesty review" in the plan (lines 1621-1675) and in `.skill-loop-progress.md` (lines 425-450) works through a numbered worksheet ("Honesty inventory (current audit; question numbers from the skill worksheet)"). It asks whether tests, validators, goldens or thresholds were weakened, whether a zero-run success was claimed, and whether checked acceptance items overstated coverage.
 - In one case it found and corrected exactly that: "9: Yes, existing checked P2 acceptance overstated coverage. Corrected in place by unchecking `.3` items 3/5 and `.4` item 3" (lines 1652-1655).
 - The suite-wide "Named Reward-Hacking Patterns" (gate self-weakening, golden regeneration reflex, close-pump abuse, spec-editing as progress, ...) are referenced from `AGENTS.md`@HEAD lines 23-31.
-- Claims are bounded: "Proof boundary: ... No deployed, browser, soak, release ... claim" (`.skill-loop-progress.md` line 447).
+- Claims are bounded: "Proof boundary: ... No deployed, browser, soak, release ... claim" (`.skill-loop-progress.md` lines 448-449).
 
 The problem shows:
 - The 09-04 finding of closed tasks that delivered less than their titles.
@@ -306,7 +307,7 @@ What they do:
 - "No File Proliferation" rule.
 - Status banners on historical docs.
 - One plan file that is prepended rather than many dated files. Compare UBS, which uses one file per check in `docs/reports/`.
-- Explicit anti-sprawl instructions inside the plan: "Add `docs/planning/BEADS_TRACKER_RECOVERY_2026-09-01.md` notes to this section rather than a new file" (line 3622); "Reuse this existing plan and Beads; no new repository report or framework" (line 1625).
+- Explicit anti-sprawl instructions inside the plan: "Add `docs/planning/BEADS_TRACKER_RECOVERY_2026-09-01.md` notes to this section rather than a new file" (line 3622); "Reuse this existing plan and Beads; no new repository report or framework" (line 1626).
 
 The problem shows:
 - `UPGRADE_LOG.md` was re-created at root (`483db1e3`, 2026-05-14) two weeks after the original was moved to `docs/planning/UPGRADE_LOG.md`. Both are maintained (root 933 lines; planning 48 lines, last touched 2026-11-25).
@@ -396,7 +397,7 @@ Structure at HEAD:
 - The project section (lines 259-451).
 - Tool manuals: Agent Mail, br, bv, UBS, RCH with a "Trust boundary" subsection, ast-grep, Morph, cass.
 - Landing the Plane; the Codex note; the TODO note.
-- The generated bv blurb v8 (lines 918-1038).
+- The generated bv blurb v8 (lines 914-1038).
 
 Layering:
 - (1) `/data/projects/AGENTS.md`, suite-wide, outside the repo.
@@ -460,7 +461,7 @@ The human's voice is visible in the instructions: "If I tell you to do something
   - From Feb to Aug 2026 no beads were created. Tracking resumed only with reality checks.
   - Inferred: not formally abandoned, but used episodically (also `methods/beads.md` line 234).
 - Per-plan markdown files for features.
-  - `docs/bead-history-feature-plan.md`, `labels-view-feature-plan.md` and others were frozen with "historical plan, superseded by the shipped History view" banners (2026-09-02 `fa67c048`).
+  - `docs/bead-history-feature-plan.md`, `labels-view-feature-plan.md` and six other docs were frozen with "Status (2026-09-02): historical ..." banners, e.g. "historical plan, superseded by the shipped History view" on the first (2026-09-02 `fa67c048`).
   - Replaced by: the single bridge plan plus beads.
 - Skill-loop progress file.
   - Active 2026-06-06 to 2026-08-24, then dormant.
@@ -519,7 +520,7 @@ The human's voice is visible in the instructions: "If I tell you to do something
 | Five fixed reality-check questions including "would existing beads finish it?" and NO_BEAD | P1, P3, P7 | 2026-09-01 | In use | same file, lines 46-64, 3090-3115 |
 | Gap → epic with "Vision goals served" and "Done when" | P1, P3, P7 | 2026-09-02 | Changed (later waves use implementation/proof pairs) | `.beads/issues.jsonl` `bv-3n9s` |
 | Implementation and independent proof bead pairs | P9, P10 | 2026-09-04 | In use | plan line 118; 40 `proof` labels |
-| Deliberately open final acceptance bead | P1, P3 | 2026-09-04 | In use (open with 80 deps) | `bv-oonu.11` |
+| Deliberately open final acceptance bead | P1, P3 | 2026-09-04 | In use (open with 79 deps) | `bv-oonu.11` |
 | Named cross-cutting decisions D1-D5 | P6, P5 | 2026-09-01 | In use | plan lines 3508-3557 |
 | Docs-parity tests, docgen and `bv:pending` markers | P8 | 2026-09-02 | In use; growing | `tests/e2e/docs_parity_test.go`; `internal/docgen` |
 | Status banners on historical docs | P8, P12 | 2026-09-02 | In use (frozen) | `fa67c048` |
@@ -539,7 +540,7 @@ The human's voice is visible in the instructions: "If I tell you to do something
 
 - The reality-check skill's worksheet ("frozen bead-generation prompt", "frozen Phase 5 checklist", numbered honesty questions 1-20) and the suite-wide `/data/projects/AGENTS.md` are not in the repository. Their exact text, and how much of the practice they impose, cannot be verified here.
 - Authorship of untrailered commits (55%, dominant since May 2026) is inferred to be agents (Codex and others) from the AGENTS.md Codex note and the bead assignees. It is not proven.
-- The status tallies across rescores came from my parse of differently formatted tables. The 09-08 table mixes "WORKING;"-style cells. The counts are approximate, but the 41 → 4 → 32 swing is clear.
+- The status tallies across rescores came from my parse of differently formatted tables. The 09-08 table mixes "WORKING;"-style cells, and at HEAD it carries the 2026-10-13 rewrite; the 09-08 counts come from `5003be9d`. The counts are approximate, but the 41 → 4 → 32 swing is clear.
 - How the human actually consumes the plan (reads the top section, asks an agent, or relies on `bv --robot-triage`) is not documented. The sections addressed to "the maintainer" or "the user" are the only signal.
 - GitHub issue replies under the owner's account appear model-written (inferred from structure). No trailer or statement confirms this.
 - I did not re-run any tests or commands (read-only rules). Claims of passing gates are the agents' records.

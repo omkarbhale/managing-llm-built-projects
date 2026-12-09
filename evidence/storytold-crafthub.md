@@ -36,7 +36,7 @@ Verdict: does not qualify (tiny, six weeks, no product); useful only as a second
 |---|---|---|---|---|---|---|---|
 | Shared agent rules plus repository section | `AGENTS.md` | Org-wide 37 rules between `craft-agents` markers (source craft-contrib `e0bf5c9`), then `## This repository` | 69 lines, 8,315 bytes (174 bytes of repository section) | 2026-11-24 (`c87b741`) | same | FredApps with Claude Opus 5.5 (trailer) | Stale against current source (see P8) |
 | Claude Code pointer | `CLAUDE.md` | `@AGENTS.md` | 1 line | 2026-11-24 | same | same | Yes |
-| Issues | GitHub | 3 open feature requests, no labels, no assignees | - | 2026-10-15 to 2026-10-24 | 2026-11-06 (last comment) | outside users; replies by hasan-sdaif and AbdurRauf-01 | No triage visible |
+| Issues | GitHub | 3 open feature requests, no labels, no assignees | - | 2026-10-15 to 2026-10-24 | 2026-11-06 (last comment) | outside users; replies by hasan-sdaif and AbdurRauf-01, follow-ups by the requester koraykoska (2026-10-19) | No triage visible |
 | Labels | GitHub | 9 defaults, none used | - | - | - | - | Unused |
 
 No plans, status files, decision records, workflows or templates exist here.
@@ -50,7 +50,7 @@ Unit 1, the rules rollout (two attempts):
 - Inferred: two different operators ran the same rollout on the same repository four days apart; the first was withdrawn without a recorded reason. The duplicate is what the shared rules 5 and 34 ("search open and closed issues and PRs for the same work"; "SHOULD NOT open a duplicate") exist to prevent; here the first was closed before the second, so no duplicate was open at once.
 
 Unit 2, feature requests:
-- https://github.com/storytold/crafthub/issues/1 (SSO, koraykoska, 2026-10-15) and https://github.com/storytold/crafthub/issues/2 (multi-account, same day). Both got same-day replies from hasan-sdaif saying the request is "now recorded as a roadmap item with this issue as its source" and describing "the initial contribution", an "identity milestone's rules crate" and "`auth.mode` (`off | local | oauth`)".
+- https://github.com/storytold/crafthub/issues/1 (SSO, koraykoska, 2026-10-15) and https://github.com/storytold/crafthub/issues/2 (multi-account, same day). Both got same-day replies from hasan-sdaif (2026-10-15 14:03 UTC), on #1 "it's now recorded as a roadmap item with this issue as its source", on #2 "recorded in the roadmap with this issue as its source", each describing "the initial contribution", an "identity milestone's rules crate" and "`auth.mode` (`off | local | oauth`)".
 - https://github.com/storytold/crafthub/issues/3 (FileCraft proposal, JayBrown, 2026-10-24); the only reply (AbdurRauf-01, 2026-11-06) points to a Discord channel.
 - None of the three has a label, assignee, linked PR or close.
 
@@ -58,12 +58,12 @@ Unit 2, feature requests:
 
 ### P3 Deferred things vanish
 
-- Evidence: issues #1 and #2 are answered with "recorded as a roadmap item with this issue as its source" (hasan-sdaif, 2026-10-15). No roadmap, code, crate or branch exists in this repository: one branch (`main`), three files, README "Placeholder for merges" (`gh-axi api repos/storytold/crafthub/branches`; `git ls-files`). Where that roadmap lives is not stated in the comments I read (they were truncated at 700 characters by my query; the visible parts give no path).
+- Evidence: issues #1 and #2 are answered with "recorded as a roadmap item with this issue as its source" (hasan-sdaif, 2026-10-15). No roadmap, code, crate or branch exists in this repository: one branch (`main`), three files, README "Placeholder for merges" (`gh-axi api repos/storytold/crafthub/branches`; `git ls-files`). The full comments say where it was to live: "the platform code is ready to land here as one PR for line-by-line review", blocked because "GitHub refuses to fork an empty repository"; "The moment that exists, the PR opens with the roadmap already carrying this request" (#1, linking https://github.com/storytold/figcraft/issues/357). The first commit (`ca18a57`) came about 14.5 hours later (2026-10-16 04:35 UTC); no such PR was ever opened (the only PRs are #4 and #5).
 - Problem visible: yes; requests are acknowledged as recorded, but the record is not in the repository they were filed in, and the issues have been open for eight weeks without labels.
 
 ### P4 The instructions keep growing
 
-- Same pattern as storytold/craft-skills: the repository section is 174 of 8,315 bytes (2%) (`sed -n '/craft-agents:end/,$p' AGENTS.md | wc -c`); the other 98% are rules for Rust GUI apps that cannot apply to a README-only repository.
+- Same pattern as storytold/craft-skills: the repository section is 174 of 8,315 bytes (2%) (`sed -n '/craft-agents:end/,$p' AGENTS.md | wc -c`); inferred: most of the other 98% are rules about code, lints, `unsafe` and crates that have nothing to act on in a README-only repository.
 - The section keeps itself small by stating facts and linking: "- More: [README.md](README.md)." (AGENTS.md line 69).
 
 ### P8 Documents drift from the code
@@ -131,6 +131,6 @@ Structure and layering as in storytold/craft-skills (same shared text, byte-iden
 
 ## Open questions and thin evidence
 
-- Where the "roadmap" that issues #1 and #2 were recorded in lives; I did not find it in this repository and did not search the rest of the organisation for it.
+- Whether the "roadmap" that issues #1 and #2 were recorded in exists anywhere: the replies say it would arrive with a platform-code PR to this repository, which was never opened; I did not search the rest of the organisation for it.
 - Why PR #4 was withdrawn.
 - Very little evidence overall: three commits, two PRs, three issues.

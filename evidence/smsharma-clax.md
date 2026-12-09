@@ -13,10 +13,10 @@ A differentiable cosmological Boltzmann solver in JAX (a port of the CLASS C cod
 |---|---|---|
 | Large | 38,507 Python lines tracked (product `clax/*.py` 13,769 in 19 files; `tests/*.py` 14,451 in 67 files; `scripts/` 6,588; `diags/` 3,699); 31 markdown files with 18,279 lines; 360 tracked files, 144 of them under `reference_data/` | `( cd <clone> && git ls-files -z -- '<glob>' \| xargs -0 cat \| wc -l )`; `git ls-files \| wc -l` |
 | Long-lived | First commit 2026-02-07 (6a6b233), last 2026-12-05; 10 months. Commits per month: Feb 107, Mar 13, Apr 31, May 88, Jun 3, Jul 0, Aug 55, Sep 46, Oct 85, Nov 17, Dec 8 | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
-| Mostly model-written | 312 of 386 non-merge commits (81%) carry a `Co-Authored-By: Claude ...` trailer. Trailers: Opus 4.6 (1M) 98, Fable 5.1 70, Fable 5 41, Sonnet 4.6 34, Opus 5 (1M) 25, Opus 5.5 21, Opus 4.6 17, Sonnet 5.5 14, Opus 4.7 1. By month: Feb 91/107, Mar 13/13, Apr 11/26, May 35/82, Aug 26/30, Sep 34/34, Oct 75/75, Nov 15/15, Dec 2/2. Latest 100 commits: 88 with trailers (matches the scout). README line 7: "This codebase was written entirely by Claude Code (Opus 4.6)". Issues #30, #46, #48, #54-#57 carry a "Generated with Claude Code" footer; 28 of 47 merged PR bodies do too. The commits without trailers include 4 "Auto-commit after agent session N" commits from an unattended Claude loop (38fbce9 to d703626, 2026-02-11), so missing trailers do not show human authorship | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-month awk over `git log --no-merges` |
+| Mostly model-written | 302 of 386 non-merge commits (78%) carry a `Co-Authored-By: Claude ...` trailer (312 of all 453 commits, counting merges). Trailer lines across all 453 commits: Opus 4.6 (1M) 98, Fable 5.1 70, Fable 5 41, Sonnet 4.6 34, Opus 5 (1M) 25, Opus 5.5 21, Opus 4.6 17, Sonnet 5.5 14, Opus 4.7 1. By month: Feb 91/107, Mar 13/13, Apr 11/26, May 35/82, Aug 26/30, Sep 34/34, Oct 75/75, Nov 15/15, Dec 2/2. Latest 100 commits: 88 with trailers (matches the scout). README line 7: "This codebase was written entirely by Claude Code (Opus 4.6)". Issues #30, #46, #48, #54-#57 carry a "Generated with Claude Code" footer; 28 of 47 merged PR bodies do too. The commits without trailers include 4 "Auto-commit after agent session N" commits from an unattended Claude loop (38fbce9 to d703626, 2026-02-11), so missing trailers do not show human authorship | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-month awk over `git log --no-merges` |
 | One person or tiny team | Two humans: Minh Nguyen (`MinhMPA`) 312 commits + 9 as "Minh", Siddharth Mishra-Sharma (`smsharma`) 132. No bot authors. One outside issue author (`jmsull`, #1) | `git shortlog -sne HEAD` |
 
-Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a test suite of the same size and 18k lines of markdown. Long-lived (10 months), mostly model-written (81% trailers and the README says so), a two-person team.
+Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a test suite of the same size and 18k lines of markdown. Long-lived (10 months), mostly model-written (78% of non-merge commits carry trailers and the README says so), a two-person team.
 
 ## What the project is
 - Purpose: a "differentiable alternative to CLASS that enables gradient-based cosmological inference (HMC, variational methods)" (README.md@59196ba lines 11-13). It computes background, recombination, the photon-baryon-neutrino Boltzmann hierarchy, CMB C_l (TT/EE/TE/BB, lensed), P(k), HaloFit, and a one-loop EFT module (`clax/ept.py`, a port of CLASS-PT).
@@ -68,7 +68,7 @@ Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a 
 
 **Phase 2 (Apr to Dec, `MinhMPA`):**
 - Work moves to the fork MinhMPA/clax-pt and branches, with PRs to `smsharma/clax`.
-- `smsharma` merged PRs #3-#13 (8 merges, up to 2026-05-03). From #14 on, all 39 merges are by `MinhMPA` (`gh-axi api repos/smsharma/clax/pulls/N --jq .merged_by.login`). PR #24 was merged 21 seconds after it was opened (created 03:19:38Z, merged 03:19:59Z).
+- `smsharma` merged 8 of PRs #3-#13 (up to 2026-05-03). `MinhMPA` merged #9 (2026-08-22) and all 38 merged PRs from #14 on, 39 merges in all (`gh-axi api repos/smsharma/clax/pulls/N --jq .merged_by.login`). PR #24 was merged 21 seconds after it was opened (created 03:19:38Z, merged 03:19:59Z).
 - No PR has a GitHub review approval except #3. Review happens before the PR (model reviewers) and in long comment threads written by `MinhMPA`'s sessions.
 - Sizing: plans split work into numbered tasks per subagent ("One task per subagent dispatch", docs/superpowers/plans/2026-05-06-clax-ad-correctness.md@59196ba line 1165-1166). Merged PRs have a median of 617 added lines and a maximum of 9,908 (scratchpad tally of the 47 merged PRs).
 - PRs are stacked: "Stacked on #64; merge #63, #64, then this" (PR #65 body).
@@ -89,7 +89,7 @@ Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a 
 2. **Root cause.** The PR body establishes it by elimination ("device-independent... solver-independent... ncdm-independent... decisive: disabling TCA entirely ... integrates correctly"): the hard `jnp.where` TCA switch.
 3. **Review rounds** inside the session reject two designs: "code review found it regresses jnp.where's NaN/Inf immunity... A second review round rejected it".
 4. **Honesty about scope.** The PR says "sufficiency proven, necessity still pending... Stating this plainly rather than overclaiming". After merge, a follow-up comment reports job 13119: "Verdict: this change was NOT strictly necessary to make the failing test pass" (https://github.com/smsharma/clax/pull/24).
-5. **Log update.** The CHANGELOG's Feb "Failed approaches (do not re-attempt)" entry "Smooth-blending TCA and full equations: Changes the physics" gains "SUPERSEDED (Aug 23, 2026...): Do not revert to a hard jnp.where on the strength of this entry alone; read the Aug 23 entry first" (CHANGELOG.md@59196ba lines 4235-4248).
+5. **Log update.** The CHANGELOG's Feb "Failed approaches (do not re-attempt)" entry "Smooth-blending TCA and full equations: Changes the physics" gains "SUPERSEDED (Aug 23, 2026...): Do not revert to a hard jnp.where on the strength of this entry alone; read the Aug 23 entry first" (CHANGELOG.md@59196ba lines 4237-4248).
 
 ## Findings by problem
 
@@ -108,7 +108,7 @@ Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a 
 
 **Where it breaks:**
 - The checklists stopped being maintained after February and now contradict the rest of the same file:
-  - "5. **Single cosmology validated**: Only Planck 2018 fiducial tested" (line 4136), while line 3473 says "Multi-cosmology validation — DONE (Feb 15)"
+  - "5. **Single cosmology validated**: Only Planck 2018 fiducial tested" (line 4136), while line 3472 says "Multi-cosmology validation — DONE (Feb 15)"
   - "[ ] Full ncdm perturbation hierarchy Ψ_l(q)" (line 4160), although c4f18db (2026-02-12) "Implement full ncdm Boltzmann hierarchy" and the README says "Full ncdm Boltzmann hierarchy"
   - "[ ] Gradient tests for C_l" (line 4164), although PR #65 (merged 2026-12-04) added them
 - Issue #54 itself noted the stale checkbox, yet the fix did not tick it.
@@ -256,13 +256,13 @@ Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a 
 **What they do:**
 - **CLASS as oracle.** "CLASS is always right, our code must match it" (CLAUDE.md line 409-410). "Never add fudge factors... Do NOT multiply by 1.002 to make the test pass" (lines 420-425).
 - **Gates.** Bars are fixed from measurement ("test: multicosmo bound from measured values (6e-3 = 2x worst, job 14155)", 576258e). Plans have STOP rules ("Bars ... are never loosened").
-- **Multi-reviewer model review.** "Four reviewers went over 2717b5c (physics against CLASS, tests, docs, silent failures)" (comment by `MinhMPA` on PR #53, 2026-10-19). PR #53 has 22 line review comments posted from `MinhMPA`'s account, in model style (Inferred: model-generated).
+- **Multi-reviewer model review.** "Four reviewers went over 2717b5c (physics against CLASS, tests, docs, silent failures)" (comment by `MinhMPA` on PR #53, 2026-10-19). PR #53 has 22 line review comments posted from `MinhMPA`'s account, each ending "Generated by [Claude Code]".
 - **Norms of honest reporting** in agent-written PRs and issues:
   - "sufficiency proven, necessity still pending — Stating this plainly rather than overclaiming" (PR #24)
   - "Correction to the original issue... That is wrong" (#42 comment)
   - "Honest limits on the DESI claim" (#44)
 - **Human spot checks.**
-  - The Feb 8 "External review" block lists "Overstatements to correct: 'Root cause confirmed' was premature... Too many speculative commits to main during active debugging" (a3e3338). The Feb 11 one says "decent and close, but not done" (CHANGELOG.md line 3392).
+  - The Feb 8 "External review" block lists "Overstatements to correct: 'Root cause confirmed' was premature... Too many speculative commits to main during active debugging" (a3e3338). The Feb 11 one says "decent and close, but not done" (CHANGELOG.md line 3394).
   - A human question exposed a loose threshold: "User asked 'who set the 10% threshold' — it was carried over from the deleted Poisson-Limber test, never measured" (1e28e12, 2026-05-03).
 
 **What the human does not read:** After May, PRs merge with no GitHub review and no CI (#24 in 21 seconds). Trust rests on the oracle numbers and job IDs in the PR body.
@@ -291,7 +291,7 @@ Verdict: qualifies. Borderline on size: about 14k lines of product code, plus a 
 - Markdown files went from 5 (Feb 23) to 6 (Apr 30), 21 (Aug 31), 28 (Oct 31) and 31 (Dec 8). Monthly additions: Feb 7, Apr 1, May 15, Aug 2, Sep 1, Oct 8 (`git log --diff-filter=A -- '*.md'`).
 - Several files are hand-offs addressed to other agents ("Audience: another Claude Code session / agent team", BENCHMARK.md; "Audience: the agent working on the paper draft", drafts/accuracy_results_for_paper.md).
 - Others are write-once dated investigation reports (`docs/precision_sweep_2026-10-10.md`, `docs/highl_residual_2026-10-12.md`, `docs/fitcl_qgrid_2026-10-20.md`) or superseded specs kept "as written".
-- Eleven of the 31 files have exactly one commit.
+- Seventeen of the 31 files have exactly one commit (`git log --oneline 59196ba -- <file> | wc -l`).
 - There is no index of docs/ or docs/adr/. CLAUDE.md's Quick reference names only DESIGN.md and CHANGELOG.md.
 
 **Counter-measure:** The Feb 22 public-release cleanup removed 78 one-off diagnostic scripts and the agent infrastructure (60a9eb7), and `.gitignore` keeps `scripts/diag_*.py`, `scripts/gpu_*.py`, `loop_logs/`, `.claude/` and `AGENT_PROMPT.md` local.
@@ -414,7 +414,7 @@ CLAUDE.md size over time (`git show <c>:CLAUDE.md | wc -l`):
 - **"Smooth-blending TCA ... do not re-attempt".** Recorded Feb; reversed Aug 23 with an explicit SUPERSEDED note.
 
 ## Claims versus evidence
-- Author says (README line 7): "written entirely by Claude Code (Opus 4.6)". Backed for authorship (81% trailers, plus loop auto-commits). Stale on the model: trailers name eight other model versions.
+- Author says (README line 7): "written entirely by Claude Code (Opus 4.6)". Backed for authorship (78% of non-merge commits carry trailers, plus loop auto-commits). Stale on the model: trailers name eight other model versions.
 - Author says (CLAUDE.md §4): CHANGELOG.md "is the shared memory". Backed: it is the most-edited management file (127 commits) and is cited by issues and PRs. But its own older checklists contradict it (P1).
 - Author says (CLAUDE.md §5): "Run `pytest tests/ -q --fast` before every commit". Not backed until 2026-08-25: the command could not finish (CHANGELOG.md lines 2159-2172). Commits before that which claimed a passing fast suite could not have run all of it. No CI enforces it.
 - Author says (docs/clax-pt.md §9.2): "57 worktree sessions created (named claude/*)". Not verifiable from the repo.
@@ -489,7 +489,7 @@ CLAUDE.md size over time (`git show <c>:CLAUDE.md | wc -l`):
 
 ## Open questions and thin evidence
 - What the private layer contained: AGENT_PROMPT.md after Feb 22, `.claude/`, the `/bridges2` command, the Fact-Forcing Gate hook, the auto-memory. Whether the loop continued privately after Feb 22 cannot be told from the repo. Inferred not: no auto-commit commits after Feb 11, and later work is clearly interactive.
-- Whether `MinhMPA`'s review comments on #53 and his issue texts are model-generated is inferred from footers and style. Several carry "Generated/Filed with Claude Code", #53's comments do not.
+- Whether `MinhMPA`'s review comments on #53 and his issue texts are model-generated is inferred from footers and style. Several carry "Generated/Filed with Claude Code"; all 22 of #53's review comments end "Generated by [Claude Code]".
 - Who ran the Feb 8 and Feb 11 "external review" is not stated (another model, a colleague, or the author).
 - Model-written share before April is high by trailers. April-May has lower trailer rates (11/26, 35/82); those commits may still be model-written (the May session log names "Agent: Claude Sonnet 4.6" in BENCHMARK_VALIDATION_log.md line 6).
 - The sibling MinhMPA/clax-pt holds work (PRs #1-#10 in the fork, issues disabled) that was only listed, not read. Fork PR numbers collide with upstream ones in merge commit subjects (for example "Merge pull request #5 from MinhMPA/add-claude-github-actions-..."), which makes "#N" references in commit subjects ambiguous.

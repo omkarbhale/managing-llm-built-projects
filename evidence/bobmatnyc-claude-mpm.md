@@ -34,7 +34,7 @@ Claude MPM ("Claude Multi-Agent Project Manager") is a Python framework and Clau
 
 | Criterion | Measure | Source or command |
 |---|---|---|
-| Large | 3,638 tracked files. Python: 353,412 lines in `src/` (1,046 files) and 318,049 lines in `tests/` (970 files). Markdown: 936 files, 384,006 lines, of which `docs/` holds 487 files and 205,878 lines | `git ls-files \| wc -l`; `git ls-files -z -- 'src/*.py' \| xargs -0 cat \| wc -l` (same for tests and md) |
+| Large | 3,638 tracked files. Python: 353,412 lines in `src/` (1,046 files) and 318,049 lines in `tests/` (970 files). Markdown: 936 files, 384,006 lines, of which 474 files and 205,878 lines are under `docs/` (487 files of all kinds in `docs/`) | `git ls-files \| wc -l`; `git ls-files -z -- 'src/*.py' \| xargs -0 cat \| wc -l` (same for tests and md) |
 | Long-lived | First commit 2025-07-24 (e1b584a9a; it already holds 295 files, so the work was imported from earlier). Last commit 2026-08-31. Commits per month: 2025-07 83, 08 374, 09 190, 10 283, 11 272, 12 627; 2026-01 424, 02 441, 03 304, 04 307, 05 694, 06 513, 07 58, 08 2. There are commits on 305 distinct days | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
 | Mostly model-written | 3,281 of 4,572 commits (71.8%) carry a `Co-Authored-By: Claude…` trailer, a "Generated with [Claude …]" footer, a "Generated with trusty-mpm" footer or an `X-AI-Model` trailer. Trailer counts: "Claude MPM" 2,078, "Claude" 1,112, "Opus 4.5" 644+11, "Opus 4.6" 164+22, "Sonnet 4.5" 144, "Sonnet 4.6" 45, "Sonnet 4" 17. Of the 1,291 commits without a marker, 478 are release-bump or lock-file commits. The latest 100 commits have 76 marked. Absence of a trailer does not prove human authorship | `git log --format=%B \| grep -iE '^co-authored-by:'`; awk over `%B` (commands in this study) |
 | One person or tiny team | Matsuoka identities (Bob Matsuoka, Robert (Masa) Matsuoka [GitHub squash merges], Masa Matsuoka, and others): 4,406 (96.4%). Maciek Klimkowski / "mac" (MacPhobos / mac-duetto): 151 (3.3%). Other people: 15 (0.3%). No bot commit authors; `dependabot[bot]` opened 8 PRs. Of 962 issues and PRs, 801 were opened by `bobmatnyc` and 39 by `bob-duetto` (the same owner's second account per `CLAUDE.md` "must be bobmatnyc, not bob-duetto") | `git shortlog -sne HEAD`; issues TSV |
@@ -113,7 +113,7 @@ Command: `git log --no-merges --shortstat` per month. Squash-merge bodies keep o
 **Reviewing and merging.**
 - Until 2026-05 almost all work went straight to `main`. First-parent commits ending "(#N)" per month: 0 for 2025-07..11; 36/617 in 2025-12; 7/307 in 2026-04; 99/587 in 2026-05; 178/512 in 2026-06.
 - "PR-based delivery workflow as framework default" landed a556c4605 2026-06-02 (#602/#603). PM_INSTRUCTIONS.md line 320 now says: "No direct-to-main… issue-first… squash-merge after CI + QA pass… If `trusty-review` MCP is available… call `review_pr`… APPROVE/APPROVE* proceeds, REQUEST_CHANGES remediates first, BLOCK escalates to user, errors fail open."
-- Review is done by a model reviewer (trusty-review) outside GitHub. GitHub search finds 255 merged PRs with no review and 17 approved PRs. The approved ones are all external or second-contributor PRs (e.g. #322, #324, #524). The owner's PRs are never reviewed on GitHub.
+- Review is done by a model reviewer (trusty-review) outside GitHub. GitHub search finds 255 merged PRs with no review (about 232 of them by `bobmatnyc` or `bob-duetto`) and 17 approved PRs. 15 of the approved ones are external or second-contributor PRs (e.g. #322, #324, #524); the other two are the owner's two accounts approving each other (#293 by `bobmatnyc`, approved by `bob-duetto`; #558 by `bob-duetto`, approved by `bobmatnyc`). Apart from those, the owner's PRs are not reviewed on GitHub.
 - Review findings surface in commit or issue text, e.g. #891 "Reference: PR #890 (trusty-review, grade B+, APPROVE*)".
 
 **Unit of work 1: a release gate that never ran (July 2026).**
@@ -127,7 +127,7 @@ Command: `git log --no-merges --shortstat` per month. Squash-merge bodies keep o
 1. PR #890 added a hook that rewrites "Generated with Claude Code" footers (merged 2026-06-22, 7 checks).
 2. The trusty-review grade "B+, APPROVE*" produced 6 "non-blocking advisory items". These were filed as #891 "gh_footer_hook: advisory hardening follow-ups from PR #890 review" (labels `hooks;tech-debt`).
 3. PR #903 "fix: gh_footer_hook advisory hardening follow-ups (#891)" closed it on 2026-06-25.
-4. A month later an outside user hit a different defect in the same hook (#937, "silent in-place mutation… present through v6.5.81"), fixed by PR #938.
+4. A month later the second contributor (`mac-duetto`) hit a different defect in the same hook (#937, "silent in-place mutation… present through v6.5.81"), fixed by PR #938.
 
 Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→#651→#669.
 
@@ -142,7 +142,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - A session report records cost and autonomy share (`docs/session-reports/692a072a…md`: `bob_pct: 7.9`, `mpm_pct: 92.1`, cost $12.93, 10h 24m).
   - Earlier, ai-trackdown epics carried progress: commit 40120d5f9 2026-02-08 "docs(tickets): Update EP-0002 progress (2/6 tasks completed)"; 32b965cc2, 3de94641d, b2770c110 and 4d57c358c mark TSK-0002..0005 completed one by one.
 - **Evidence the problem shows:**
-  - Issue open/close counts are unreliable as status. 47 issues were closed on 2025-11-21 and 49 on 2026-02-03, all "completed" with no comment (#63: `state_reason completed`, timeline "labeled 2025-08-20; closed 2025-11-21", 0 comments).
+  - Issue open/close counts are unreliable as status. 42 issues were closed on 2025-11-21 (41 with no comment; 47 issues and PRs in all) and 49 on 2026-02-03 (35 with no comment), all "completed" (GitHub search `closed:<date>`; #63: `state_reason completed`, timeline "labeled 2025-08-20; closed 2025-11-21", 0 comments).
   - The phase epics #62–#74 ("Phase 1: Split Large Files" …) were closed in that sweep. Inferred: a backlog purge rather than verified completion.
   - The SLD checker yields a status per spec ID (COVERED/UNCOVERED/ORPHANED/OUTDATED; `docs/specs/README.md` §7), but only as pytest output. No human-readable status page is generated.
 - **Cost:** the agent-generated ticket progress needed one commit per ticket state change (5 commits for EP-0002).
@@ -156,7 +156,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - Enforcement moved from prose to code: #922 "Enforce agent `deprecated: true` at the tool-dispatch layer, not just in prose".
 - **Evidence the problem shows:**
   - **The `/mcp` slash-command shadowing bug was fixed at least four times:** #438 (2026-04-06), #497 (2026-05-08), #736/#748 (2026-06-11), #932 (2026-07-09). Then a user comment on #931 showed it still present in 6.5.79 because "Migrations only rename directories, never patch content" and "`migrate_skill_cleanup.py`… is not registered". It was finally fixed in 3ed29947a 2026-07-17, which registers the migration and patches `name:`. The commenter: "#438, #497, #736 all hit this same pattern, indicating this will recur."
-  - **Instruction patches recur.** `PM_INSTRUCTIONS.md` is the third most fix-touched file in the repo (38 `fix` commits; after `cli/startup.py` 83 and `cli/commands/configure.py` 48; `git log -i --grep='^fix' --name-only`). The PM delegation rule alone was tightened or loosened repeatedly:
+  - **Instruction patches recur.** `PM_INSTRUCTIONS.md` is the joint third most fix-touched hand-written source file (38 `fix` commits, level with two generated dashboard build files; after `cli/startup.py` 83 and `cli/commands/configure.py` 48; version, lock, changelog and build-number files rank higher; `git log -i --grep='^fix' --name-only`). The PM delegation rule alone was tightened or loosened repeatedly:
     - 168962eed 2025-12-25 "reinforce PM delegation rules"
     - 5f0fc2483 2025-12-29 "PM delegation enforcement"
     - 1d5863fef 2025-12-31 "strengthen PM delegation enforcement to prevent direct source code reading"
@@ -164,7 +164,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
     - abdc3ac67 2026-02-10 "Add 4 critical PM instruction improvements to prevent thrashing"
     - 6ee276972 2026-03-28 "tighten PM delegation rules — eliminate direct execution loopholes"
   - **A gate silently dead for ~10 months** (#947, above). The fix was made in the right place only after a release-pipeline audit.
-- **Cost:** 1,325 non-merge commits start with `fix` (29% of history).
+- **Cost:** 1,277 non-merge commit subjects start with `fix` (28% of 4,544); 1,325 non-merge commits have a message line starting with `fix` (`git log --no-merges -i --grep='^fix'`).
 - **Where it breaks:** when the fix lives in an instruction file, the model can still ignore it. The repo answers by adding hooks, but hooks themselves regress (#906 "WorktreeCreate hook outputs `{"continue": true}`… breaking all worktree-isolated agent delegations"; #937).
 
 ### P3 Deferred things vanish
@@ -197,7 +197,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - Progressive disclosure: 21 `mpm-*` skills loaded by trigger ("Loaded on-demand at 70%+ context usage", PM_INSTRUCTIONS.md "Session Management"). Lazy loading of WORKFLOW.md is in PR #777 ("~1,150 tokens/session saved").
   - CLAUDE.md rewrite (4db85a52a 2026-04-15): "Keep under 200 lines per best-practice constraint". Dedup issue #759 cut CLAUDE.md 7,478 → 6,661 B.
 - **Evidence the problem shows:** the PM_INSTRUCTIONS line series is a sawtooth: 229 (2025-09-23) → 1,144 (2025-10-20) → 3,283 (2025-11-24) → 947 (2025-12-23) → 1,510 (2026-01-06) → 801 (2026-01-08) → 1,155 (2026-03-18) → 234 (2026-04-05) → 394 (2026-07-17). Each growth phase matches commits that add a "protocol" after a failure ("enforce ticket-first workflow", "scope protection protocol", "research gate protocol", all 2025-11-23/24).
-- **The CLAUDE.md surprise:** the repo's own `CLAUDE.md` was overwritten by the kuzu-memory tool's generated 51-line "# Project Memory Configuration … Framework: Flask" template (`git show <c>:CLAUDE.md | head -1`). This happened at de19fbba0 2025-10-26, f145e2800 2025-11-10, b05187fc2 2025-12-01, 055da463e 2025-12-19, 41ceeb45d 2026-01-23 and 6d168b1a0 2026-02-13. Each time it erased hand-written versions of 755 (8d6bed311), 350 (e83de3977) or 264 (0872411af) lines. Hand-added rules then accreted on top of the template: 74 lines at a3dff5efb, 85 at 1c060b360, 99 at e7f4e2e46. Removal of kuzu references was authored 2026-03-12 but committed 2026-04-09 (0c8ee0e5c, committer date). The rewrite to a project-specific 152-line file came on 2026-04-15. One overwrite (b05187fc2) was hidden inside "chore: apply code formatting and linting fixes for v5.0.1 release". Inferred: for about 5.5 months the agents working on this repo were reading a memory-tool boilerplate as the project's root instructions.
+- **The CLAUDE.md surprise:** the repo's own `CLAUDE.md` was overwritten by the kuzu-memory tool's generated 51-line "# Project Memory Configuration … Framework: Flask" template (`git show <c>:CLAUDE.md | head -1`). This happened at de19fbba0 2025-10-26, f145e2800 2025-11-10, b05187fc2 2025-12-01, 055da463e 2025-12-19, 41ceeb45d 2026-01-23 and 6d168b1a0 2026-02-13 (51, 51, 51, 51, 52 and 50 lines). Four of these erased longer versions: 377 lines (727848be6), 755 (8d6bed311), 350 (e83de3977) and 264 (0872411af); the last two rewrote a file that was already the template. Hand-added rules then accreted on top of the template: 74 lines at a3dff5efb, 85 at 1c060b360, 99 at e7f4e2e46. Removal of kuzu references was authored 2026-03-12 but committed 2026-04-09 (0c8ee0e5c, committer date). The rewrite to a project-specific 152-line file came on 2026-04-15. One overwrite (b05187fc2) was hidden inside "chore: apply code formatting and linting fixes for v5.0.1 release". Inferred: for about 5.5 months the agents working on this repo were reading a memory-tool boilerplate as the project's root instructions.
 - **Cost:** at least 10 dedicated compression or refactor commits; a new test and baseline file.
 - **Where it breaks:** the 1.2× budget allows 20% growth before failing, and the baseline can be regenerated with `UPDATE_STARTUP_BASELINE=1`.
 
@@ -271,7 +271,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - A retry ladder ("Attempt 1 re-delegate… Attempt 2 escalate to Research… Attempt 3 block + require user input", line 189).
   - One file per commit.
 - **Evidence the problem shows:**
-  - The worktree machinery itself caused regressions: #948 "subagent worktrees clobber the primary checkout's .git/hooks/pre-commit"; #906; #929 "structure linter… walked into nested git worktrees… 1000+ false-positive violations that blocked every release".
+  - The worktree machinery itself caused regressions: #948 "subagent worktrees clobber the primary checkout's .git/hooks/pre-commit"; #906; #929 (the structure linter "walked into nested git worktrees" and reported 1,080 false-positive violations; "This blocked **every release** for any contributor with an active worktree").
   - Parallel fan-out loses output: PM_INSTRUCTIONS.md line 151, "Empty Output Defect (#573)… prefer **sequential** delegation over large parallel fan-out".
   - Early mega-commits: a0f6098f7 2025-08-06 touched 458 obsolete files plus features; 9a600268c bundled 374 files under a dashboard-fix title.
   - Label sprawl from agents creating labels ad hoc: 201 labels, including 13 priority variants (`priority:high`, `priority: high`, `high-priority`, `P0`–`P3`, …) and 11 phase variants (`phase-1`, `phase:1`, …) (`gh-axi label list`).
@@ -297,7 +297,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - credential and security paths (forced PR, CODEOWNERS)
   - review verdicts that escalate (BLOCK → user)
   - session reports and costs
-  - external contributor PRs (the only ones with GitHub reviews: 17 approved)
+  - external contributor PRs (15 of the 17 approved PRs; the other 2 are the owner's two accounts approving each other)
 
   The owner trusts the model on everything else: 255 merged PRs have no review.
 
@@ -342,7 +342,7 @@ Other review-to-follow-up pairs: #878→#879→#880, #883→#884→#885, #650→
   - 2d596b625 2025-12-08: "Remove 200+ obsolete research, implementation, and QA reports"
   - e03ced779 2026-01-07: "comprehensive documentation restructure and cleanup"
 - `docs/_archive/` came back after deletion and holds 195 files at HEAD (dated sub-folders such as `research-2026-q1`, `sessions-2025`).
-- Totals: 3,431 markdown files were added in history and 2,555 deleted (`git log --name-status -- '*.md'`). Root markdown peaked at 24 files on 2025-08-31.
+- Totals: 3,431 markdown files were added in history and 2,495 deleted (`git log --no-renames --name-status -- '*.md'`; 3,431 − 2,495 = the 936 at HEAD). Root markdown peaked at 24 files on 2025-08-31.
 - Inferred cause: PM_INSTRUCTIONS "Documentation Routing" tells agents to write `{docs_path}/{topic}-{date}.md` when there is no ticket (lines 329–335). That route produces dated research files.
 - **Cost:** each purge is a large commit that is hard to review (e.g. 238 md files deleted in 2d596b625). Archive deletions rely on "/tmp" backups (33bdb1c4c: "Created backup at /tmp/docs_archive_backup_…").
 
@@ -456,8 +456,8 @@ Evidence-based (not stated as a policy):
   - "Ask user ONLY if <90% success probability" (PM_INSTRUCTIONS.md line 197).
   - The ticketing agent must "confirm with user before auto-creating a GitHub issue" (c110f5ecf).
 - **Summaries:** session reports (cost, autonomy %, delegations), session-pause summaries, release notes, and QA reports that must quote the observable "verbatim".
-- **External contributions:** the only PRs with GitHub reviews (17 approved, 7 changes-requested).
-- **Trusted without human reading:** the 255 owner PRs merged with no review, gated by CI (since 2026-06-12) and the model reviewer. #941 makes the trade-off explicit (no required reviews on a solo repo).
+- **External contributions:** nearly all PRs with GitHub reviews (15 of 17 approved; the other 2 are cross-approvals between the owner's two accounts; 7 changes-requested).
+- **Trusted without human reading:** the 255 PRs merged with no review (about 232 by the owner's two accounts), gated by CI (since 2026-06-12) and the model reviewer. #941 makes the trade-off explicit (no required reviews on a solo repo).
 - The session report shows the human did 7.9% of turns in one 10-hour session (`docs/session-reports/692a072a…md`). That is a single sample.
 
 ## How practices changed over time
@@ -474,7 +474,7 @@ Evidence-based (not stated as a policy):
 | 2025-10-19 | kuzu-memory made required; its template starts overwriting CLAUDE.md (10-26) | ba3929be4, de19fbba0 |
 | 2025-10-28 | docs purge 364 → 13 files | 61fd4f228 |
 | 2025-11-13..24 | mcp-ticketer + Linear (`1M-NNN`); "ticket-first workflow with mandatory traceability"; PM_INSTRUCTIONS peaks at 3,283 lines | 5c06f708b, 02be1234b, a86c9f09b |
-| 2025-11-21 | 47 issues bulk-closed | issues TSV |
+| 2025-11-21 | 42 issues bulk-closed | issues TSV; GitHub search `closed:2025-11-21` |
 | 2025-12-05/06 | DeepEval PM-behaviour tests + CI; "TkDD protocol (Ticket-Driven Development)" | 78f2ced0f, d60698ccc |
 | 2025-12-08 | docs purge (200+ files); `docs/research/*.md` gitignored | 2d596b625, 7c1781059 |
 | 2025-12 | GitHub issues become primary (55 commits cite `#N`; last Linear refs) | commit-message scan |
@@ -552,8 +552,8 @@ Evidence-based (not stated as a policy):
 
 - **Suits:** a single owner running many parallel model sessions on a tool whose product *is* agent governance. Investing in hooks, budget tests and behavioural evals pays off twice there, because the same machinery ships to users.
 - **Costs seen in the repo:**
-  - 29% of commits are fixes.
-  - PM_INSTRUCTIONS is the third most-fixed file.
+  - 28% of non-merge commit subjects are fixes.
+  - PM_INSTRUCTIONS is the joint third most-fixed hand-written source file.
   - Five tracker systems in 13 months.
   - Repeated documentation purges of hundreds of files.
   - 201 labels with duplicate vocabularies.
@@ -618,8 +618,8 @@ Evidence-based (not stated as a policy):
 ## Open questions and thin evidence
 
 - **Why trackers were switched:** no commit states a reason for leaving Linear, or for leaving ai-trackdown beyond "superseded". The author's blog was not read, and the repo does not show the TrackDown *adoption* moment because it predates the first commit.
-- **Bulk issue closures** (2025-11-21, 2026-02-03, 2026-03-28, 2026-06-11): the 2025-11-21 closures had no comments, and I did not verify which were actually done. Some 2026-06 bulk days are genuine one-day PR bursts (#761–#780).
-- **trusty-review:** verdicts are not stored in GitHub (0 GitHub reviews on the owner's PRs). I saw grades only in issue and commit text, so I cannot measure how often it blocked.
+- **Bulk issue closures** (2025-11-21, 2026-02-03, 2026-03-28, 2026-06-11): 41 of the 42 issues closed on 2025-11-21 had no comments, and I did not verify which were actually done. Some 2026-06 bulk days are genuine one-day PR bursts (#761–#780).
+- **trusty-review:** verdicts are not stored in GitHub (no GitHub reviews on the owner's PRs apart from two cross-approvals between his two accounts, #293 and #558). I saw grades only in issue and commit text, so I cannot measure how often it blocked.
 - **Missing workflow files:** dependabot PRs in Aug 2025 bumped actions (e.g. `actions/checkout`, `nwtgck/actions-netlify`), yet no workflow file other than the four current ones ever appears in history (`git log -- .github`). Either the PRs targeted nothing or history was rewritten; unresolved.
 - **Whether work stopped or moved:** that activity moved to trusty-tools is inferred from footers, labels (`trusty-mpm`, `ws/tm-claude-mpm-01`) and the other repo's metadata. I did not study trusty-tools.
 - **SLD effectiveness:** only about 2.5 months between its introduction and the last commit, too short to judge whether spec upkeep survives.

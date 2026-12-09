@@ -149,7 +149,7 @@ There are 119 files under `docs/cli-reference/` @ b9fabb2.
 From CHANGELOG.md @ b9fabb2 (line numbers given), the commits named, and the issues.
 
 - **2025-10-11/14, v0.9.0–0.9.1.** SQLite cache plus git-tracked JSONL, four dependency types, `bd ready`. README @ v0.9.1 tells the user to add one line to CLAUDE.md: "We track work in Beads instead of Markdown. Run `bd quickstart`".
-- **2025-10-20, v0.10/0.11.** `bd onboard` writes agent docs (CHANGELOG line 16959: "Bootstrap workflow: Add 'BEFORE ANYTHING ELSE: run bd onboard' to AGENTS.md").
+- **2025-10-20, v0.10/0.11.** `bd onboard` writes agent docs (CHANGELOG line 16961: "Bootstrap workflow: Add 'BEFORE ANYTHING ELSE: run bd onboard' to AGENTS.md").
 - **2025-10-30, v0.20.0.** Hash-based ids replace sequential ids to stop multi-clone collisions (line 16664). A per-workspace daemon registry also arrived.
 - **2025-11.**
   - MCP server context cost complaint: #295 (10.5k tokens) leads to hooks plus `bd prime`.
@@ -158,7 +158,7 @@ From CHANGELOG.md @ b9fabb2 (line numbers given), the commits named, and the iss
   - #376 (2025-11-25, "I want to love Beads but the AI generated docs make it impossible") leads to a rename of ARCHITECTURE.md.
 - **2025-12.** Molecules, formulas and wisps (templated workflows) for Gas Town, Yegge's multi-agent orchestrator built on beads. Beads' own agent instructions move between files; the combined length of AGENTS.md, CLAUDE.md and AGENT_INSTRUCTIONS.md over time is under P4 in What happens in use.
 - **2026-01-26.** Beads' own repository stops tracking `.beads/issues.jsonl` (`f4050946f`, "switch beads to dolt-native sync mode … Git becomes append-only ledger for completed work").
-- **2026-02-14, v0.50.0.** "Dolt is now the default backend for new `bd init` projects" (line 12783). A `decision` type is added.
+- **2026-02-14, v0.50.0.** "Dolt is now the default backend for new `bd init` projects" (line 12787). A `decision` type is added.
 - **2026-02-23, v0.56.0.** "JSONL sync pipeline — the entire JSONL-based sync system … has been removed … `bd sync` is now a deprecated no-op" (line 12500).
   - The same release removed embedded Dolt (line 12498). An earlier removal of embedded mode in 0.49.x was "reverted post-release" (line 12872).
   - Embedded mode was later rebuilt by the Dolt team and is the default today (line 12053: "46 commits from the Dolt team … completing embedded Dolt support"; README @ b9fabb2).
@@ -355,7 +355,7 @@ This is the strongest real-world instance found of the hypothesis on a tracker. 
 | Practice | Problems | Seen surviving in adopters | Citation |
 |---|---|---|---|
 | All work as tracker issues; ban markdown TODOs and plans | P3, P12, P1 | partly (q2 and Dicklesworthstone keep plan docs; efrit dropped them) | beads-section.md @ b9fabb2; efrit `a5f49bb`; q2 AGENTS.md @ d7626915 l.69–71 |
-| `bd ready`: compute unblocked work from a dependency graph | P9, P1 | yes (survives every fork and migration: br, braid) | README @ b9fabb2; q2 migration plan @ bfab083a ("ready/blocked parity") |
+| `bd ready`: compute unblocked work from a dependency graph | P9, P1 | yes (survives every fork and migration: br, braid) | README @ b9fabb2; q2 migration plan @ bfab083a ("`ready` / `blocked` parity") |
 | Atomic claim (`--claim`, in_progress) | P9 | partly (used; stale in_progress leaks: q2 38, UBS 63) | template @ b9fabb2; `age.sh` results |
 | `discovered-from` links for found work | P3 | partly (q2 344/1,147; UBS 21; beads_viewer 1; efrit and ralph-tui 0) | `stats.sh` @ HEADs |
 | Session-close protocol ("land the plane") | P3, P11, P9 | unknown (not visible in git; closure bursts suggest batch closing) | template; #225 |

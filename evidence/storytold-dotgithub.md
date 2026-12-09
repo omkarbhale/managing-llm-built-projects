@@ -40,7 +40,7 @@ No workflows, issue templates, CODEOWNERS, CONTRIBUTING, SECURITY or FUNDING fil
 
 ## How work flows
 
-One unit: aiongg opened https://github.com/storytold/.github/pull/1 on 2026-11-20 03:06 UTC: "Adds the org-wide default pull request template, in the description order of craft-contrib's standards/pull-requests.md (RFC-0072). Repositories without their own template use it; the RFC-0072 rollout PRs remove the per-repository templates." No review, no comments; aiongg merged it 14 minutes later (03:20 UTC). Twelve minutes earlier than the first RFC-0072 rollout PRs (https://github.com/storytold/craft-skills/pull/1 and https://github.com/storytold/crafthub/pull/4, both opened 03:18 UTC), so the template was put in place first, then the per-repository rollouts began.
+One unit: aiongg opened https://github.com/storytold/.github/pull/1 on 2026-11-20 03:06 UTC: "Adds the org-wide default pull request template, in the description order of craft-contrib's standards/pull-requests.md (RFC-0072). Repositories without their own template use it; the RFC-0072 rollout PRs remove the per-repository templates." No review, no comments; aiongg merged it 14 minutes later (03:20 UTC). It was opened about ten minutes before RFC-0072 rollout PRs such as https://github.com/storytold/filmcraft/pull/5090 (03:16 UTC), https://github.com/storytold/craft-skills/pull/1 and https://github.com/storytold/crafthub/pull/4 (both 03:18 UTC), and merged a few minutes after they were opened, so the template and the per-repository rollouts went out together.
 
 ## Findings by problem
 

@@ -59,7 +59,7 @@ Verdict: qualifies. It is large, long-lived (6 months, the minimum for the set),
 
 **Era 2 (Jul to Aug): issue-driven hardening.** No plan file is updated. Work is fixes from real use: issues #50–#209, many by teammate Ahmed-Abou-Emran from a GitLab "bridge mode" Product, for example https://github.com/abdelrahmannasr/yadflow/issues/163, which reports "~1,800 bot commits/day". There are frequent semantic-release releases (10 in July, 13 in August).
 
-**Era 3 (2026-09-03 to 2026-11-16): one roadmap file as plan, status and decision log.** `docs/roadmap-idea-1.md` "is the outcome of a product brainstorming session. Everything here is a decision we made together". Work is cut into E-rows (E1 to E186) grouped in waves, each with size S/M/L and a "Needs" dependency column. A "v4.0 cut line" lists the waves and rows that make up v4.0. A row often starts as a bare title. When the agent picks it up it asks the human, and the row is rewritten with "**The row was a bare title, so four decisions were the user's (2026-09-15).**" (34 such rows), the findings, and finally "**Shipped (#NNN).**" Commit subjects carry the row id (847 E-tagged non-merge commits; 123 distinct ids). Each branch goes through numbered review rounds ("fix(...): review round 3 — …": 676 such commits Sep–Nov). Merge is a merge commit (117 merge commits in September).
+**Era 3 (2026-09-03 to 2026-11-16): one roadmap file as plan, status and decision log.** `docs/roadmap-idea-1.md` "is the outcome of a product brainstorming session. Everything here is a decision we made together". Work is cut into E-rows (E1 to E186) grouped in waves, each with size S/M/L and a "Needs" dependency column. A "v4.0 cut line" lists the waves and rows that make up v4.0. A row often starts as a bare title. When the agent picks it up it asks the human, and the row is rewritten with "**The row was a bare title, so four decisions were the user's (2026-09-15).**" (30 rows say "was a bare title"; `grep` over `de0c9946:docs/roadmap-idea-1.md`), the findings, and finally "**Shipped (#NNN).**" Commit subjects carry the row id (847 E-tagged non-merge commits; 123 distinct ids). Each branch goes through numbered review rounds ("fix(...): review round 3 — …": 676 such commits Sep–Nov). Merge is a merge commit (117 merge commits in September).
 
 **Era 4 (2026-11-16 onward): self-hosting.** PR #572 "ci: wire the yad check gates into the engine repo" states "yadflow is now developed with yadflow. This PR wires this repo as the `engine` code repo of the private yadflow Product". The E-row task list moved to "the maintainer's private issue tracker" (PR #574). Epics live in the private Product. This repo receives `specs/EP-<epic>-S0N/` per story, commits carry `Task: EP-…-S0N-T0N` trailers, PRs are squash-merged with "(#N)" titles, and the PR template's Story/Impact/Testing sections are filled in.
 
@@ -93,10 +93,10 @@ What replaced BMAD: the home-grown roadmap and E-row system for planning, and ya
 - Where it breaks: after 2026-11-16 the status board is private. A public reader cannot tell what is planned or done, beyond the README "Available now" list and the closed issues.
 
 ### P2 A fix keeps coming back
-- What they do: a golden test (E15, "Freeze a real project as the golden compatibility test — before anything else is touched", roadmap Wave 1). CONTRIBUTING says "**If the golden test fails, stop.** … Do not refresh the snapshot to go green" (CONTRIBUTING.md lines 236–241). The snapshot was changed only 9 times, each in a deliberate breaking-change commit (`git log -- cli/fixtures/golden-v3.expected.json`). Re-runnable scripts replace remembered checks: `scripts/hub-keep-list.mjs` header says "E30 kept its list in a commit message, and 'nothing left' was remembered rather than re-run. This is the re-runnable form". Byte-identical duplicated blocks have a drift test (PR #763: "byte-identical in all 7 gates and both copies … A test fails on any drift").
+- What they do: a golden test (E15, "Freeze a real project as the golden compatibility test — before anything else is touched", roadmap Wave 1). CONTRIBUTING says "**If the golden test fails, stop.** … Do not refresh the snapshot to go green" (CONTRIBUTING.md lines 239–242). The snapshot was changed only 9 times, each in a deliberate breaking-change commit (`git log -- cli/fixtures/golden-v3.expected.json`). Re-runnable scripts replace remembered checks: `scripts/hub-keep-list.mjs` header says "E30 kept its list in a commit message, and 'nothing left' was remembered rather than re-run. This is the re-runnable form". Byte-identical duplicated blocks have a drift test (PR #763: "byte-identical in all 7 gates and both copies … A test fails on any drift").
 - The problem is visible in the repository:
   - Gate-sync commit loop, reported three times over four months. https://github.com/abdelrahmannasr/yadflow/issues/163 (v3.13.1: "~1,800 bot commits/day"). https://github.com/abdelrahmannasr/yadflow/issues/362 (v4.5.2: "about 24,400 of them are these advance commits … it looks partly fixed, but repeats still happen"). https://github.com/abdelrahmannasr/yadflow/issues/730 (v4.15.0, open: "can re-commit the same gate advance thousands of times in a loop").
-  - Agent-guard shell parsing as a treadmill: #492, #495, #498, #516, #518, #532, each "the shell forms still left after #N". #498 adds "The security reviews of #495 found a last group of forms … They are older gaps, not regressions". `cli/agent-guard.mjs` grew 407 lines (2026-10-29) to 944 (11-08), 2,037 (11-12) and 2,249 (11-20) (`git show <c>:cli/agent-guard.mjs | wc -l`). Model security reviews kept finding new holes. They contained it by documenting the guard as "a speed bump, not proof" (AGENTS.md).
+  - Agent-guard shell parsing as a treadmill: #492, #495, #498, #516, #518, #532, opened 2026-11-08 to 11-12; #498 is titled "the shell forms still left after #495", and #516, #518 and #532 are each a follow-up to an earlier one. #498 adds "The security reviews of #495 found a last group of forms … They are older gaps, not regressions". `cli/agent-guard.mjs` grew 407 lines (2026-10-29) to 944 (11-08), 2,037 (11-12) and 2,249 (11-20) (`git show <c>:cli/agent-guard.mjs | wc -l`). Model security reviews kept finding new holes. They contained it by documenting the guard as "a speed bump, not proof" (AGENTS.md).
   - 564 commits match `revert|regress|again|re-?fix|still|reintroduc`, but most are "review round" wording, not true regressions.
 - Cost: `fix` is the largest commit type (940 of 2,092 non-merge commits, against 311 `feat`). Most are in-branch review-round fixes.
 
@@ -105,16 +105,16 @@ What replaced BMAD: the home-grown roadmap and E-row system for planning, and ya
   - Roadmap rows record deferral explicitly: "**Parked (the user's decision, 2026-09-29)**" (E108), "**Closed as not needed (the user's decision, 2026-09-24)**" (E45), "**Left by E81**" (E125; 13 "Left by E…" rows). Proposals are marked "not decided" (E126–E130, E133).
   - PR bodies carry a "Not in this PR, on purpose:" section (47 PRs by search), and 70 PRs mention "follow-up". Follow-up issues are opened by number ("#518 follow-up").
   - In the product: `yad defer`, `reconcile-debt` (a hotfix thread is frozen until its debt is paid), and E172 "Every implementation is scanned, and the findings are filed" (label `yad: finding`, 6 issues; `tech-debt` 6).
-- Evidence the deferred items survive: E108, parked 2026-09-29, is still cited in `TEAM-GUIDE.md` line 563 ("planned but parked (roadmap row E108)") and `docs/CLI.md` line 562.
-- Where it breaks: since 2026-11-16 the deferred rows sit in a private tracker. TEAM-GUIDE's "roadmap row E108" now names an issue title that public readers cannot open. `docs/design-rules.md` line 10 points them to `git show 980bc42a:docs/roadmap-idea-1.md`.
+- Evidence the deferred items survive: E108, parked 2026-09-29, is still cited in `TEAM-GUIDE.md` line 563 ("planned but parked (roadmap row E108)") and `docs/CLI.md` lines 562–563.
+- Where it breaks: since 2026-11-16 the deferred rows sit in a private tracker. TEAM-GUIDE's "roadmap row E108" now names an issue title that public readers cannot open. `docs/design-rules.md` line 12 points them to `git show 980bc42a:docs/roadmap-idea-1.md`.
 
 ### P4 The instructions keep growing
 - What they do: the always-loaded instruction surface is held small and generated, while on-demand material grows.
-  - AGENTS.md is 15 lines at every version (2,940, 2,960 and 3,345 chars in `cba3da49`, `68f9115f`, `b867f9fc`). It is a generated block ("written by yad from its rules; edit outside these lines, `yad update` rewrites them"), and CLAUDE.md is just `@AGENTS.md`.
+  - AGENTS.md is 15 lines at every version (2,940, 2,960 and 3,345 bytes in `cba3da49`, `68f9115f`, `b867f9fc`). It is a generated block ("written by yad from its rules; edit outside these lines, `yad update` rewrites them"), and CLAUDE.md is just `@AGENTS.md`.
   - The full rules live in code (`cli/agent-rules.mjs`, 514 lines). They are delivered just in time by `yad guide --json` before each step and enforced by the hook ("A test holds every command `bin/yad.mjs` knows to a class here", `cli/agent-rules.mjs` lines 1–4).
   - Skill descriptions, which are always loaded, were cut in one sweep on 2026-11-22 (#646–#651). A test caps each at 300 chars and all at 10,000 (`docs/skill-trigger.md`). README: "the 42 descriptions together are about 9,200 characters (about 2,300 tokens), down from about 31,500". I measured 9,333 chars at HEAD (awk over `skills/yad-*/SKILL.md` frontmatter), and none is over 300.
   - A model-based trigger test (102 cases) checks that the shortening did not stop the agent picking the right skill (#663).
-- The problem still shows on the on-demand side: total SKILL.md bytes grew 133,496 (2026-06-10), 313,566 (07-01), 464,609 (10-01), 599,482 (11-21) and 633,744 (HEAD). `references/` grew 75,545 to 472,259 (`git ls-tree -r -l <rev> skills`). The largest SKILL.md is 386 lines (`yad-checks`).
+- The problem still shows on the on-demand side: total SKILL.md bytes grew 133,496 (2026-06-10), 313,566 (07-01), 448,030 (10-01), 599,482 (11-21) and 633,744 (HEAD). `references/` grew 75,545 to 472,259 (`git ls-tree -r -l <rev> skills`). The largest SKILL.md is 386 lines (`yad-checks`).
 - Shared boilerplate is generated into skills from one source by marker blocks (`scripts/skill-yad-cli.mjs`, `skill-fallbacks.mjs`, `brain-skills.mjs`, `agent-guide.mjs`), each with a test that fails on disagreement.
 
 ### P5 Cannot tell which part a change belongs to
@@ -127,7 +127,7 @@ What replaced BMAD: the home-grown roadmap and E-row system for planning, and ya
 
 ### P6 Decisions do not persist
 - What they do:
-  - Decisions are written into the row that needed them, with date and owner: "four decisions were the user's (2026-09-15)". There are 34 "bare title" rows and about 70 decision attributions.
+  - Decisions are written into the row that needed them, with date and owner: "four decisions were the user's (2026-09-15)". There are 30 "was a bare title" rows and about 70 decision attributions.
   - A "Closed decisions" table ("Every question that was open … and how it was closed. There are no open questions left", `docs/design-rules.md` Part 9) and "Rules that never bend" (Part 8: 10 rules, e.g. "A review gate can never be `auto`", "A release is a human decision").
   - Code cites decisions by id: 3,438 E-id mentions in `cli/`, `skills/`, `checks/` (`git grep -c` sum). Comments such as "decided by the person (2026-10-27)" sit in `cli/agent-rules.mjs` line 6.
   - Earlier, RESEARCH-NOTES.md held "Phase N decisions" sections (Jun–Jul).
@@ -179,7 +179,7 @@ What replaced BMAD: the home-grown roadmap and E-row system for planning, and ya
 ### P11 Overwhelm over time
 - What they do:
   - The estimate explicitly budgets the human at "2–3 hours a day" for review and decisions.
-  - The hand-written status paragraph at the top of the roadmap, and since November computed views (`yad status --brief` "for picking up after a break or an AI context reset", `yad standup`, `yad map`, `yad reports` "marked fresh or stale").
+  - The hand-written status paragraph at the top of the roadmap, and since late October computed views (`yad status --brief`, added `c74fee88` 2026-10-24, "for picking up after a break or an AI context reset", `yad standup`, `yad map`, `yad reports` "marked fresh or stale").
   - "Rules that never bend" and "Closed decisions" reduce reopened questions.
   - The plan level moved out of the public repo (PR #574) and became issues: "the maintainer's issue tracker, which is the source of truth for planned and shipped work".
 - The problem shows: the roadmap reached 1,140 lines with 187 rows, some paragraph-length (E3 alone is about 2,000 chars). It needed 522 commits in 2.5 months before being split.
@@ -204,7 +204,7 @@ On 2026-11-16 it was split. Design rules stayed in git (`docs/design-rules.md`).
 The current form is therefore tool-backed. Intent lives in the Foundation, and status is computed from ledgers and issues, not hand-ticked. That is not visible in this public repo. Issue triage against named values (26 "serves the value" comments, Oct 2026) is the one public trace of checking work against wishes.
 
 ## Instruction files in detail
-| File | Version | Lines | Chars | Note |
+| File | Version | Lines | Bytes | Note |
 |---|---|---|---|---|
 | `docs/claude-code-build-plan.md` (de facto first instruction file, "Audience: Claude Code") | `e5415aea` 2026-06-04 | 429 | — | One-shot build spec; frozen afterward |
 | AGENTS.md | `cba3da49` 2026-11-16 | 15 | 2,940 | First appearance, generated |
@@ -303,7 +303,7 @@ The current form is therefore tool-backed. Intent lives in the Foundation, and s
 | BMAD module as framework | P9 | 2026-06-04 | Abandoned 2026-09-15 | PR #247 |
 | Earned automation (trust threshold) | P10 | 2026-06-06 | Abandoned 2026-09-15 (E34) | roadmap E34 |
 | Single roadmap file: E-rows with size, deps, inline decisions, Shipped marks, status header | P1, P3, P6, P9, P11 | 2026-09-03 | Changed 2026-11-16 (tasks to private tracker) | `de0c9946:docs/roadmap-idea-1.md`; PR #574 |
-| "Bare title → the user's decisions (date)" recorded in the row | P6, P7 | 2026-09 | Moved to tracker | roadmap (34 rows) |
+| "Bare title → the user's decisions (date)" recorded in the row | P6, P7 | 2026-09 | Moved to tracker | roadmap (30 rows) |
 | Rules that never bend + Closed decisions table | P6, P7, P10 | 2026-09-03 | In use | `docs/design-rules.md` Parts 8–9 |
 | E-id cited in commit subjects and code comments | P5, P6 | 2026-09 | In use (ids now private) | 847 commits; 3,438 code mentions |
 | Model review rounds per branch, findings listed in PR body | P10, P2 | 2026-06 (explicit from Sep) | In use | PR #247, #763 |

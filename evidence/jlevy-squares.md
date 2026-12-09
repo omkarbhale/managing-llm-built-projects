@@ -63,7 +63,7 @@ Verdict: large yes; mostly model-written yes; one person yes; long-lived borderl
 | PR description checker | `packing/devtools/check_pr_description.py` | Refuses a body missing template headings or replacing dispositions with a chronology | — | 2026-09 | — | agents | Called from the forked tbd PR shortcut, not from CI |
 | Issue template | `.github/ISSUE_TEMPLATE/result-registration.md` | External result registration | 36 lines | 2026-10-01 | — | agents | Yes |
 | Labels | GitHub | Case labels (`n-11` …), `intake`, `tracker`, S1–S5 significance, six `blocked:*` labels (owner-decision, owner-reply, compute, author, dependency, standing-hold), `human-review` (0 issues) | 33 labels | — | — | owner and agents | Yes |
-| tbd tracker | `.tbd/config.yml`; beads on branch `tbd-sync` | Beads `think-xxxx`; spec links; dependencies; claims | 7,056 beads (5,498 closed, 1,202 open, 356 in_progress, 5 deferred); 7,964 sync commits | 2026-07-13 | 2026-12-09 | agents | Yes, but see P3 and P9 |
+| tbd tracker | `.tbd/config.yml`; beads on branch `tbd-sync` | Beads `think-xxxx`; spec links; dependencies; claims | 7,056 files, 7,054 of them beads (by front-matter `status:`: 5,498 closed, 1,201 open, 350 in_progress, 5 deferred); 7,964 sync commits | 2026-07-13 | 2026-12-09 | agents | Yes, but see P3 and P9 |
 | tbd doc forks | `.tbd/doc-forks/forks.yml`, `docs/tbd/shortcuts/*.md` | Repository overrides of tbd's PR shortcuts (add `check_pr_description`) | 2 forks | — | — | tbd plus agents | Yes |
 | Skills | `.agents/skills/*` mirrored to `.claude/skills/*` (identical blob hashes, checked) | tbd (613 lines), experiment-loop (437, ported in by the owner 2026-08-22 `4f2fbb8f1f`), pprose-* editing and de-slop, flowmark, softschema | 25 files each | 2026-08-22 | — | tool installers; experiment-loop by owner | Yes |
 | Subagent definitions | `.claude/agents/tbd-{fast,moderate,strong,strong-max}.md`, `.codex/agents/*.toml` | Model and effort tiers (for example tbd-strong = claude-opus-5-5, xhigh) | 18 and 15 lines each | — | — | `tbd setup` (generated) | Yes |
@@ -145,16 +145,16 @@ Two regimes, one after the other.
   - postmortem-2026-10-05 ("Three Catalogue Intakes Nobody Owned").
   - postmortem-2026-10-22-results-without-news.md: "News was built on 13 to 16 October, and announcing results on it was never made anyone's job … No bead, no step of the intake pass and no tool owns that next change". 26 S3+ results landed without News. The fix is a records-tier failure while a News item is owed.
 - The problem still shows on tbd-sync (awk over bead front matter).
-  - 356 beads are `in_progress`; 294 of them were last updated in October or earlier (2 Aug, 16 Sep, 276 Oct). 1,202 are `open`, 1,061 of them last updated in October or earlier.
+  - 350 beads are `in_progress`; 290 of them were last updated in October or earlier (2 Aug, 16 Sep, 272 Oct). 1,201 are `open`, 1,065 of them last updated in October or earlier (front-matter `status:` and `updated_at:` of each bead file).
   - Temporary relaxations become permanent: OR-14 makes the PR-wall budget "advisory under `think-g4n9` … until that bead holds them at or under 180 seconds". That bead is still `open`, last updated 2026-10-06. Its sibling `think-be1s` is open since 2026-10-01.
-  - The human-oversight decision RR-1 on #543 has been open since 2026-10-11.
+  - The human-oversight decision RR-1 on #543 has been open since 2026-10-12 (the issue is titled "Owner decisions from the 2026-10-11 intake pass").
 - Cost. 7,964 tbd-sync commits, about 0.6 per main-branch commit. An `outbox` mechanism was cleaned by hand at least three times on 2026-10-07 (`7f684078d6`, `c0b1a63749`, `e64676d582`, "chore: drain follow-up outbox after verified native sync").
 
 ### P4 The instructions keep growing
 
 - What they do.
   - AGENTS.md says the process lives elsewhere: "How work is conducted is not in this file … the summary above is the whole of what belongs here". It carries a one-line-per-rule summary generated from operating-rules.md by `devtools.render_operating_rules`, drift-checked in the gate.
-  - On 2026-08-29 rules OR-4 to OR-6 moved out of AGENTS.md (`379f2d7c16`, "so that file is shorter than before despite gaining three rules"). Hours later `07adca82a0` ("process: cut the operating rules to what an agent would not already do") removed 121 lines.
+  - On 2026-08-29 rules OR-4 to OR-6 moved out of AGENTS.md (`379f2d7c16`, "so that file is shorter than before despite gaining three rules"). Six minutes later `07adca82a0` ("process: cut the operating rules to what an agent would not already do") deleted 121 lines and added 75.
   - OR-15 makes process revision scheduled: "Between those blocks, follow the process where it is inconvenient and record the friction with evidence, rather than routing around it in the moment".
 - Evidence of growth (line counts in the instruction file history below).
   - AGENTS.md went from 36 lines (2026-07-13) to 113 (08-22), 198 (08-31), 238 (09-15), 325 (09-30), 382 (10-15) and 390 (11-02), about 11×.
@@ -219,13 +219,13 @@ Two regimes, one after the other.
   - OR-2 sets three to five sub-agents. Model and effort come from a task table, named in every dispatch.
   - OR-6 caps slices at 30 minutes, with parallel lanes "disjoint in deliverables and in files" and a `parallel_group` in the agenda.
   - OR-10 lets a session continue across a Claude↔Codex or Linux↔macOS handoff.
-  - OR-19 requires a confirmed bead owner: `tbd start <id> --as <unique-agent-name> --json`, then read `claimed` and `skipped`, "since a skipped claim also exits zero". For delegated work, "the coordinator claims the assigned beads under the worker's name".
+  - OR-19 requires a confirmed bead owner: `tbd start <id> --as <unique-agent-name> --json`, then read `claimed` and `skipped`, "since a skipped claim also exits zero". For delegated work, "the coordinator claims the assigned beads under the worker’s name" (both quotes from the OR-19 pointer in AGENTS.md@06756c7 lines 53–56; operating-rules.md OR-19 says the same in other words).
   - OR-4: "Take the next slice from the handoff, not from the backlog … `tbd ready` mixes in the historical backlog".
   - Generated subagent tiers live in `.claude/agents/tbd-*.md` and `.codex/agents/*.toml`.
 - The problem shows.
   - D-025: "Two bead trees claimed the same spec phase after the plan was rebuilt … An arriving agent could not tell which tree was live" (the origin of `check_bead_tree`).
   - The unmerged duplicate review lane for #1163 (How work flows).
-  - 356 `in_progress` claims, mostly stale.
+  - 350 `in_progress` claims, mostly stale.
   - OR-10's origin: a matched handoff was "provisionally stopped" and "the owner had to clarify".
   - D-358 and D-395: unattended runs stopped early.
 - Cost. One coordinator does all integration. Delegation is heavy: session records show operators such as "Codex senior review sub-agent", "/root/astra_strategy; GPT-6 Astra xhigh".
@@ -242,7 +242,7 @@ Two regimes, one after the other.
 - What the human reads.
   - On 2026-09-30 the owner raised the bar, and "Every result that held `V4` moved to `V3` … because no retained record of human oversight existed" (epistemics.md "What Changed on 2026-09-30").
   - At HEAD, `results.yaml` has 335 results at V3 and 43 at V0, none at V4 or V5, and `reviewer_kind: ai` on every review record (337), human 0 (grep over `packing/frontier/results.yaml`@06756c7).
-  - Issue #543 has been open since 2026-10-11: "RR-1 … One human oversight record would move 14 entries … to V4/C4 at once". Still unchecked.
+  - Issue #543 has been open since 2026-10-12: "RR-1 … One human oversight record would move 14 entries … to V4/C4 at once". Still unchecked.
   - The `human-review` label has 0 issues. GitHub review count is 0 on all PRs. Qodo was tried for roughly PRs #860–#900 and lapsed (P12/abandoned).
 - Inferred: the human reads owner-decision issues and spot-checks the site. The system records honestly that human oversight is the rung it cannot reach.
 
@@ -327,7 +327,7 @@ Partly found, with a clear record of how it decayed.
 - Layering. AGENTS.md is the always-loaded index. operating-rules.md holds how to work, conventions.md the shape of outputs, epistemics.md the claim standards, development.md commands and tiers. SYNOPSIS holds state and handoff. The runbooks (result-import.md 2,008 lines, campaign README, W8/W9/W10) hold procedures. tbd guidelines and shortcuts load on demand (`tbd guidelines …`, `tbd shortcut …`; the `docs_cache` in `.tbd/config.yml` lists about 100 guideline and shortcut docs).
 - Kept small by:
   - moving procedures out (2026-08-29 `379f2d7c16`);
-  - "cut the operating rules to what an agent would not already do" (`07adca82a0`, -121 lines);
+  - "cut the operating rules to what an agent would not already do" (`07adca82a0`, 121 lines deleted, 75 added);
   - generating the summary;
   - stating "How work is conducted is not in this file".
 - Not kept small because each incident adds a paragraph of evidence ("the citation is the argument", operating-rules.md preamble). The Build & Test section carries extensive failure explanations, for example the uv/interpreter chain written after the 2026-09-22 fresh-clone failure.
@@ -458,13 +458,13 @@ Partly found, with a clear record of how it decayed.
 | Current Handoff in SYNOPSIS as the agent queue (not `tbd ready`) | P1, P9 | 2026-08/09 | Stale since 2026-10-13 | OR-4; SYNOPSIS line 2255 |
 | Bead tree invariants plus every deferral names an open bead | P3, P9 | 2026-08-23 (D-025) | In use | `check_bead_tree.py` |
 | Intake sweep fails while an item has no owner or its bead is quiet | P3 | 2026-10 | In use | result-import.md lines 25–60 |
-| Owner-decision issues with checkboxes and `blocked:*` labels | P3, P6, P11 | 2026-10-11 | In use (RR-1 pending) | https://github.com/jlevy/squares/issues/543 |
+| Owner-decision issues with checkboxes and `blocked:*` labels | P3, P6, P11 | 2026-10-12 | In use (RR-1 pending) | https://github.com/jlevy/squares/issues/543 |
 | Tracker issues listing layered PRs and beads | P1, P9 | 2026-10 | In use | https://github.com/jlevy/squares/issues/544 |
 | V/C/S/N ladder derived by checker; human oversight required for rung 4 | P10, P7 | 2026-08-31; re-based 2026-09-30 | In use; 0 results at V4 | epistemics.md |
 | Two context-free validation lanes (replay plus blind review) | P10 | 2026-10 | In use | result-import.md Stage 4 |
 | Cost-first PR template plus `check_pr_description` | P10, P11 | 2026-08-31 / 2026-09-02 | In use (shortcut, not CI) | OR-9; `.github/PULL_REQUEST_TEMPLATE.md` |
 | Model and effort routing table for sub-agents | P9 | 2026-09-08 | In use | OR-2 |
-| Confirmed bead claim (`tbd start --as … --json`) | P9 | 2026-10-13 | In use; 356 stale `in_progress` | OR-19 |
+| Confirmed bead claim (`tbd start --as … --json`) | P9 | 2026-10-13 | In use; 350 stale `in_progress` | OR-19 |
 | Recurring continuity trigger; only the user ends an open-ended run | Other: unattended stopping | 2026-08-30 | Dormant with campaign | OR-8; D-395 |
 | Document map with lifecycle, and specs filed by lifecycle | P12, P8 | 2026-08-25 / 2026-10-13 | In use; many "active" specs stale | `document-map.yaml`; `2a8ce4aeab` |
 | Postmortems for process gaps | P3, P11 | 2026-08-23 | Occasional (3) | `docs/project/postmortems/` |
@@ -478,6 +478,6 @@ Partly found, with a clear record of how it decayed.
 - The reason for the pivot from campaign to intake is documented only for n = 17 (the suspension of 2026-10-13). No document retires the campaign machinery. "Too heavy to sustain" is inference.
 - CI wall times after September were not measured here (no Actions API timing pulled), so whether OR-14's target is met today is unknown.
 - How much of the owner's attention goes to the site and decision issues versus other channels (chat with agents) cannot be seen. Owner instructions appear only as quotations in rule texts and records.
-- tbd bead counts come from front-matter greps over a 15 MB dump, approximate to within a few entries (`status:` may occasionally appear in bodies).
+- tbd bead counts come from the first `status:` line of each bead file in a 15 MB dump. A grep over every `status:` line gives 356 `in_progress` and 1,202 `open`, because some bead bodies quote a parent bead's front matter.
 - Line counts by language include one cat-file header line per blob and the `packing/resources` archive, so treat them as approximate.
 - The issue and PR samples are small (4 issues and 4 PRs read in full). Review-bot dating rests on 17 sampled PR comment threads.

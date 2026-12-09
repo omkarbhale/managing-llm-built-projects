@@ -45,7 +45,7 @@ Verdict: qualifies on all four criteria. It is large, active for ten months, mos
 | Codex entry | `AGENTS.md` | Defers to CLAUDE.md; Codex-specific resources and the worktree rule | 26 lines | `a4dca1e40` 2026-08-20 | same | agent | unchanged since creation |
 | Nested handbooks | `src/CLAUDE.md`, `src/config/CLAUDE.md`, `src/content/CLAUDE.md`, `e2e/CLAUDE.md`, `packages/{zudo-doc,create-zudo-doc,doc-history-server,search-worker}/CLAUDE.md`, fixture `target-manifest/CLAUDE.md` | Directory-scoped rules that auto-load | 130 / 52 / 59 / 165 / 666 / 138 / 75 / 63 / 13 lines | 2026-03-15 to 2026-06-17 | to 2026-12-09 | agents | yes; `packages/zudo-doc/CLAUDE.md` has 126 commits |
 | Removed nested handbooks | `src-tauri/CLAUDE.md`, `packages/zudo-doc-online{,-worker}/CLAUDE.md`, `packages/ai-chat-worker/CLAUDE.md` | Deleted together with their packages | — | — | `af2fb3ce6` 2026-11-12, `f005f0c15` 2026-08-11 | agents | deleted |
-| Project skills | `.claude/skills/*/SKILL.md` (19) | Procedures (`b4push`, `l-make-release`, `l-update-generator`, `zudo-doc-version-bump`), writing and design rules, two `test-flow-*` browser journeys, and **two `l-lessons-*` retrospectives** | 39 to 905 lines; about 4,900 total | 2026-03-11 onward | 2026-11 | agents | yes; 4 retired (see Tried and abandoned) |
+| Project skills | `.claude/skills/*/SKILL.md` (18) | Procedures (`b4push`, `l-make-release`, `l-update-generator`, `zudo-doc-version-bump`), writing and design rules, two `test-flow-*` browser journeys, and **two `l-lessons-*` retrospectives** | 39 to 905 lines; about 4,300 total | 2026-03-11 onward | 2026-11 | agents | yes; 4 retired (see Tried and abandoned) |
 | Subagent | `.claude/agents/doc-reviewer.md` | Sonnet doc reviewer with a checklist | 24 lines | 2026-03-11 | `0d1628280` 2026-11-06 | agent | lightly |
 | Hooks | `.claude/settings.json` + `.claude/web-bootstrap.sh`; `.codex/hooks.json` + `deny-dangerous-shell.sh`; `.codex/rules/default.rules` | SessionStart loader for the owner's external `Takazudo/claude-resources` in Claude Code web; Codex shell deny hook and command allow rules | 15 / 17 / 51 lines | 2026-06-14; 2026-08-20 | 2026-06-14; 2026-08-22 | agent | static |
 | Codex skills | `.codex/skills/{b4push,check-docs,l-make-release}` | Symlinks to the `.claude` copies | 3 symlinks | 2026-08-20 | — | agent | static |
@@ -60,7 +60,7 @@ Verdict: qualifies on all four criteria. It is large, active for ten months, mos
 | CI | `.github/workflows/*.yml` (9 files, 4,115 lines); `pr-checks.yml` 1,418 lines and 189 commits; `exam.yml` nightly since `903c2309d` 2026-06-13 | Required gates, preview deploy (bot comment on every PR), nightly "exam" that files and closes `exam-failure` issues through `scripts/file-exam-issue.sh` | — | 2026-03-11 | 2026-11-30 | agents | yes |
 | Pre-commit and push hooks | `lefthook.yml` (MDX format on commit); `scripts/hooks/pre-push` (blocks pushes from worktrees) | Mechanical enforcement | 6 lines; script | 2026-03-16; 2026-05-13 (`409eeb581`) | 2026-09-24 | agents | yes |
 | ADRs | `packages/zudo-doc/docs/adr/route-injection-seam.md` (520 lines), `theme-packs.md` (717) | Design decisions with a Status line | 1,237 lines | `5fdaa36ad` 2026-06-25; `4f5cc90c4` 2026-07-16 | 2026-11-30; 2026-11-12 | agents | yes, amended in place |
-| Findings and evidence | `docs/findings/` (235 files, including JSON and zip diagnostics) | Per-issue investigation records; migration matrix `4430-zfb3-migration/` (about 80 md files); one `*-a2-causal-review.md` per release and per zfb bump | 235 files | `9c6586474` 2026-09-19 | 2026-12-09 | agents (241 commits; 202 in October) | yes, append-only per release |
+| Findings and evidence | `docs/findings/` (234 files, including JSON and zip diagnostics) | Per-issue investigation records; migration matrix `4430-zfb3-migration/` (about 80 md files); one `*-a2-causal-review.md` per release and per zfb bump | 234 files | `9c6586474` 2026-09-19 | 2026-12-09 | agents (241 commits; 202 in October) | yes, append-only per release |
 | Scratch handoff | `_temp-resource/<issue>-<slug>/` + README | Committed scratch passed between sessions; deleted when the work merges | README 21 lines | 2026-04 | 2026-08-10 | agents | convention still documented |
 | Changelog | `src/content/docs{,-ja}/changelog/<pkg>/{version,unreleased}.mdx` (317 EN files) | User-facing per-version pages; `unreleased.mdx` collects pending changes | — | 2026-09 (unreleased pages) | 2026-12 | agents | yes |
 | Issue tracker | 3,753 issues; labels `super-epic`, `epic`, `sub`, `agent-found`, `needs-decision`, `no-auto`, `deferred`, `tech-debt`, `sticky`, `needs-human-verify`, `deferred-verification`, `exam-failure`, `migration-regression`, `blocked-on-upstream`, `ready` | Plans, sub-tasks, agent-found follow-ups, decisions awaiting the human, dashboards | 28 labels | 2026-03 | 2026-12 | the owner's agents through `gh` (all under `Takazudo`) | yes, but far less used since October |
@@ -113,7 +113,7 @@ There are two regimes, visible in PR head-branch prefixes (jq over the PR listin
 - What they do:
   - **Turn each recurrence into a mechanical guard with a cited issue.** The `scripts/run-b4push.sh` header lists each step with the issue that motivated it, for example "Wait-debt guard (#2538)", "@flaky/@local-only tracking-issue guard (#2292)" and "Search-widget-script commit drift check (#3421, #3431)".
   - **"Recurrence-prevention half" epics.** #3443: "Only the recurrence-prevention half remains, which is the 'Scaffold Pin Staleness Gate' epic". Its result comment: "`create-zudo-doc@5.5.3` shipped a three-week-stale zfb pin and **every gate passed** … The gate now runs … immediately before `npm publish`".
-  - **Golden hashes (A2 no-stub parity).** Three hashes of normalized fixture HTML, with a per-release causal review explaining every hash move (`docs/findings/*-a2-causal-review.md`, about 40 files).
+  - **Golden hashes (A2 no-stub parity).** Three hashes of normalized fixture HTML, with a per-release causal review explaining every hash move (`docs/findings/*-a2-causal-review.md`, 52 files).
 - Evidence: commit subjects in the form "guard … against … regression": `4aa7e62bd` "guard the emitted bootstrap text against a document.write regression", `ac7d3fc08` "guard desktop TOC sticky scroll-follow against regression". `git log --no-merges --format=%s | grep -ci regress` gives 25. Files most touched by `fix` commits: `scaffold.test.ts` 79, `scaffold.ts` 63, `pr-checks.yml` 59, `src/styles/global.css` 57.
 - Cost: 35 b4push steps and 26 required contexts. Each release needs an A2 rebaseline and a causal-review document. Regime 2 shows commits like "ci: retrigger PR Checks for the 16.0.0 candidate" (`719320fee`) and "ci: retry PR Checks after a startup failure" (`f63d44bf7`).
 - Visible: the pin-staleness recurrence (#3442, #3469) and the EMITTERS list being "miscalibrated in **both** directions" (#3438).
@@ -126,8 +126,8 @@ There are two regimes, visible in PR head-branch prefixes (jq over the PR listin
   - **Mechanical deferral links.** Every `@flaky` or `@local-only` test must carry an issue URL (`scripts/check-flaky-tracking-issue.mjs`: "exactly the graveyard anti-pattern the refactor was meant to eliminate").
   - **Late "後日検討" (consider-later) issues with entry conditions.** #4837 lists "判断を始める条件" (conditions for starting the decision) and says "検索で利用例が見つからないだけで、利用者ゼロ/削除安全と断定しない" ("not finding any usage in a search does not prove there are zero users or that deletion is safe").
   - **PR bodies end with a "Raised" section** naming new follow-up issues (#3464).
-- Evidence: all 94 `needs-decision` issues are closed; the label was last applied 2026-09-19. 13 issues are open at HEAD.
-- Where it breaks: the sweep and label system lives in Regime 1. Since October the labels are rarely applied: `agent-found` was last used 2026-11-06, and several open issues have no labels (#4837, #4809, #4776). Inferred: deferral now depends on issue titles like `[後日検討]` and `[Backlog][公開版待ち]` (#4835, #4836, "awaiting the published release").
+- Evidence: all 94 `needs-decision` issues are closed; the newest issue carrying the label was opened 2026-09-19 (the listing has creation dates, not label-application dates). 13 issues are open at HEAD.
+- Where it breaks: the sweep and label system lives in Regime 1. Since October the labels are rarely seen: the newest `agent-found` issue was opened 2026-11-06, and several open issues have no labels (#4837, #4809, #4776). Inferred: deferral now depends on issue titles like `[後日検討]` and `[Backlog][公開版待ち]` (#4835, #4836, "awaiting the published release").
 - Visible: deferrals close rather than vanish. But the `deferred` label was used only April to July and then fell out of use.
 
 ### P4 The instructions keep growing
@@ -201,7 +201,7 @@ There are two regimes, visible in PR head-branch prefixes (jq over the PR listin
   - (b) `.template-drift-allowlist` header: "Five entries remain, matched 1:1 against the five template↔host pairs". The file has 6 base-pair entries plus 8 skill and favicon entries.
   - (c) CLAUDE.md:23: "Historical (superseded by the 11.0.0 state at the top of this file)". The top now describes 16.0.0.
   - (d) `scripts/run-b4push.sh:472`: "retains its current 34-step shape". There are 35 steps.
-  - (e) `AGENTS.md` says `.codex/skills/` "links to the shared project skills". Only 3 of 19 are linked.
+  - (e) `AGENTS.md` says `.codex/skills/` "links to the shared project skills". Only 3 of 18 are linked.
 - Pattern: the guarded facts (step counts, check names, fixture fields, pins) are correct. Hand-written numbers and pointers in prose drift.
 - Cost:
   - `.template-drift-allowlist` has 65 commits. It was once a 265-line list that was "rewritten from scratch" at the cutover (allowlist header).
@@ -247,9 +247,9 @@ There are two regimes, visible in PR head-branch prefixes (jq over the PR listin
 
 - What they do:
   - **One canonical home per topic, named explicitly.** TESTING.md "is the authoritative reference … `CLAUDE.md` and `e2e/CLAUDE.md` link here rather than duplicating policy". The Feature Change Checklist says "do not re-fork it". `src/content/CLAUDE.md` defers to the `zudo-doc-writing-rules` skill ("the canonical copy").
-  - **Scratch has a lifecycle.** `_temp-resource/` is "Temporary — delete the topic subdir when the delegated work merges". `__inbox/` and `audits/` were "retired" (`a40bc5fd0`: "the directory convention itself is retired").
+  - **Scratch has a lifecycle.** `_temp-resource/` is "Temporary — delete the topic subdir when the delegated work merges". `__inbox/` and `audits/` were "retired" (`a40bc5fd0`: "directory convention itself is retired").
   - **Instructions published as docs** (`docSources` bakes `.claude/` and `.codex/` into the site).
-- Evidence of sprawl anyway: 217 tracked `.md` files outside `src/content`, including about 80 under `docs/findings/4430-zfb3-migration/`. `_temp-resource/4430-zfb3-migration` was moved into `docs/findings/` before deletion (`22c9bc5a2`, 2026-10-11, "#4476 cleanup"). The current version state appears in both CLAUDE.md and DEPENDENCIES.md.
+- Evidence of sprawl anyway: 219 tracked `.md` files outside `src/content`, including about 80 under `docs/findings/4430-zfb3-migration/`. `_temp-resource/4430-zfb3-migration` was moved into `docs/findings/` before deletion (`22c9bc5a2`, 2026-10-11, "#4476 cleanup"). The current version state appears in both CLAUDE.md and DEPENDENCIES.md.
 - Visible: yes. Sprawl is actively pruned but returns with each large effort.
 
 ### Other: Upstream-dependency tracking (owner-built toolchain)
@@ -405,7 +405,7 @@ Why it still grows:
 
 - **Parity harness and auto-filed regression issues.** Introduced around 2026-04-29 (epic #510; skill `l-zfb-migration-check`). Dropped 2026-05-25 (`4f497efb9`). Replacement: the A2 no-stub parity hash gate (CI job "A2 No-Stub Parity Gate") and per-release causal reviews. Stated reason: "obsolete after the cutover".
 - **Master feature checklist and per-area audits (`audits/`).** Introduced 2026-05-04 (`3c905a9f4`). Deleted 2026-08-02 (`a40bc5fd0`). Nothing replaced it as a standing artefact. Reason: "completed epic #1360 feature-audit set".
-- **The `__inbox/` wave-report directory.** Deleted 2026-08-02 (`a40bc5fd0`), "the directory convention itself is retired". Replacement: issue comments and, from September, `docs/findings/<issue>-…`.
+- **The `__inbox/` wave-report directory.** Deleted 2026-08-02 (`a40bc5fd0`), "directory convention itself is retired". Replacement: issue comments and, from September, `docs/findings/<issue>-…`.
 - **`l-bump-deps` skill.** Deleted 2026-08-05 (`a1d8c96d1`). Replacement: RELEASE.md "bump, then run the check and fix what it names". Reason: its hand-written pin map "had drifted … a prose map beside it can only rot."
 - **`example-skill` and the `check-docs` command.** Removed 2026-04-11 (`77e1a77a3`), "outdated".
 - **Predev port-kill hook.** Removed 2026-05-27 (`1039ad16a` "Drop unsafe predev/prepreview port-kill hooks"). Reason: "matching by port alone meant `pnpm dev` would silently kill unrelated apps … do not re-add one" (CLAUDE.md:37).

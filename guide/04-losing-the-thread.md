@@ -9,7 +9,7 @@ This chapter is about the owner's side of a long project: queues, ledgers and qu
 - **Dormancy with the status frozen at the last session.** TeFuirnever/Murmur has had no human commit since 2026-10-12, and a user's bug report on the new release sat 29 days with no reply and no triage label.[^6] In rue-language/rue an outside user asked "Has the Rue experimental project been completely abandoned?" and had no maintainer answer.[^7] In bulletbiter99/air-action-sports the handoff file says "No milestone is active and nothing is blocking" next to a 776-line entry document that was stale at HEAD.[^8]
 - **The apparatus becoming the load.** An audit of peterjpitcher/the-anchor-management-tools' own agent setup found "Governance accretes and never sheds".[^9] graphty-org/graphty-monorepo counted "six landing systems in five weeks, 21.7% of all commits pipeline work"; [15](15-tried-and-dropped.md) tells that case.[^10]
 
-These signs showed in almost every repository studied that ran for more than about two months. Two kept their queues small at high output. HadrienT/quant-modeling, which runs every task through GitHub Issues, had 26 of 140 issues open, a median issue life of 1 day and 413 commits in November 2026.[^11] zudolab/zudo-doc had 13 of its 3,753 issues open, kept there by periodic triage sweeps.[^12] Neither escaped every sign: a quant-modeling work package grew from 408 to 3,309 lines in four weeks, and zudo-doc's issue volume peaked at 1,041 in April 2026, mostly filed by its own harness.
+These signs showed in almost every repository studied that ran for more than about two months. Two kept their queues small at high output. HadrienT/quant-modeling, which runs every task through GitHub Issues, had 26 of 140 issues open at the end of 2026-12-08, a median issue life of 1 day and 413 commits in November 2026.[^11] zudolab/zudo-doc had 13 of its 3,753 issues open, kept there by periodic triage sweeps.[^12] Neither escaped every sign: a quant-modeling work package grew from 408 to 3,309 lines in 23 days, and zudo-doc's issue volume peaked at 1,041 in April 2026, mostly filed by its own harness.
 
 Things owners in this position say: "There are forty questions waiting for me." "I came back after two weeks and could not tell where we were." "The machinery to manage the agents is now the main work."
 
@@ -17,13 +17,13 @@ Things owners in this position say: "There are forty questions waiting for me." 
 
 **Output multiplies while one reader stays one reader.** storytold/vectorcraft made 28,250 commits and 8,560 PRs in about ten weeks.[^13] aqm857886159/Nomi made 4,787 commits and 547 PR merges in September 2026, run by one person.[^14] In a survey of 203 developers, "69% (140/202) agreed that line-by-line review could not keep up with agent-generated code" (study 35).[^15] That no human reads at these rates is an inference; what the owner reads is almost never recorded.
 
-**Records grow by appending, and removal needs the human.** mcp_agent_mail_rust forbids deletion without written permission and tells agents to append "without deleting history"; the evidence reader concludes that "nothing is ever pruned unless the owner intervenes".[^16] One verified study of instruction files finds the same shape: files more than triple over their life, and 67.2% of deleted instructions go in wholesale rewrites (study 1).[^17] This is [I7](01-underlying-ideas.md): what only grows regrows after a one-off cut.
+**Records grow by appending, and removal needs the human.** mcp_agent_mail_rust forbids deleting a file without written permission, and its reality checks are appended "without deleting history" (a commit subject); the evidence reader concludes that "nothing is ever pruned unless the owner intervenes".[^16] One verified study of instruction files finds the same shape: files more than triple over their life, and 67.2% of deleted instructions go in wholesale rewrites (study 1).[^17] This is [I7](01-underlying-ideas.md): what only grows regrows after a one-off cut.
 
 **Automation files work faster than anyone absorbs it.** storytold/autocraft's self-evaluation opened 88 issues in two days.[^18] AntaresAndBharani/crosstrainingapp turned review nits into 260 issues in five days, almost all about its own pipeline scripts.[^19]
 
 **Delegation scales everything except decisions.** Agents triage, fix, review and merge, but the questions only the owner can answer wait ([I8](01-underlying-ideas.md)).
 
-**Status needs a writer.** When sessions stop, every status page, digest and handoff stops too. The memory-bank method's adopters report that "Updates stop when the human stops asking".[^20] In climate-federation/legoESM "each campaign's status artefacts freeze when the campaign ends".[^21] In Murmur, the evidence reader infers, nothing surfaces user bugs "when no session is active".[^6]
+**Status needs a writer.** When sessions stop, every status page, digest and handoff stops too. A memory-bank adopter found that "none of the memorybank files gets updated" unless they prompted "now update your memory bank files" after every finished task.[^20] In climate-federation/legoESM "each campaign's status artefacts freeze when the campaign ends".[^21] In Murmur, the evidence reader infers, nothing surfaces user bugs "when no session is active".[^6]
 
 ## What people do about it
 
@@ -34,25 +34,25 @@ The families run from naming the problem, through what reaches the owner and how
 **The idea.** A project file says the owner's attention, not tokens or build time, is the scarce resource, and mechanisms are judged by what they cost it.
 
 **How it looks.**
-- Uncle-J-s-Refinery's STANDARDS.md says the owner's attention "is the scarce resource" and "Anything that needs him to go and look will be missed." It counts how often agents ask the owner something: "about 9% of answered turn ends asked him something". An `ask_gate` hook added on 2026-11-06 stops a turn that ends by asking permission for reversible, agreed work.[^22]
+- Uncle-J-s-Refinery's STANDARDS.md says the owner's attention "is the scarce resource" and "Anything that needs him to go and look will be missed." It gives a rate for how often agents ask the owner something: "about 9% of answered turn ends asked him something". An `ask_gate` hook added on 2026-11-06 stops a turn that ends by asking permission for reversible, agreed work.[^22]
 - kenn-io/msgvault writes the maintainer time saved into each new contribution rule: "Maintainers spend less time reviewing and closing changes that help no one".[^23]
 
-**Over time.** All date from 2026-10 to 2026-12 and are in use. Uncle-J's minutes-per-week baseline is still a plan item.
+**Over time.** All date from 2026-10 to 2026-12 and are in use. Uncle-J measured a baseline of the owner's time once, on 2026-12-03: a proxy built from session transcripts, 14 to 44 hours a week spent steering agents, which by its own caveat cannot separate reviews and fixes from new work.[^22]
 
 **What it costs.** A sentence costs little; a measurement needs a script and someone who acts on the number. Uncle-J's 9% figure leading to its hook is the one case seen of a load measure producing a specific cut.
 
-**When it fails.** Naming the constraint does not bound the queues: storytold/wordcraft wrote "Owner review is the bottleneck" on 2026-11-28 and still had 1,461 open PRs on 2026-12-09.[^24] No repository measures the owner's minutes ([18](18-limits-of-this-guide.md)).
+**When it fails.** Naming the constraint does not bound the queues: storytold/wordcraft wrote "Owner review is the bottleneck" in a roadmap section dated 2026-11-28 and still had 1,461 open PRs on 2026-12-09.[^24] Apart from Uncle-J's one-off proxy, no repository studied measures the owner's time ([18](18-limits-of-this-guide.md)).
 
 ### Quiet by default: push only changes and decisions
 
 **The idea.** Agents and monitors tell the owner only about a change of state, a blocker or a needed decision. Passing checks, retries and progress stay silent or wait for a digest.
 
 **How it looks.**
-- jasperfordesq-ai/Project-NEXUS sends alerts to the owner's Telegram only on a change of state: "Nagging every morning about the same known issue would teach its owner to ignore it." The rule came after "Sentry has been receiving everything and telling nobody" during a Redis fault from 2026-09-06 to 09-16 with 1,237 events.[^25]
+- jasperfordesq-ai/Project-NEXUS sends alerts to the owner's Telegram only on a change of state: "Nagging every morning about the same known issue would teach its owner to ignore it." The change-only rule was already in its uptime check (2026-08-10); the nightly Sentry alert was added on 2026-09-17 because "Sentry has been receiving everything and telling nobody" during a Redis fault from 2026-09-06 to 09-16 with 1,237 events.[^25]
 - firstmate states that "progress, retries, and internal mechanics are never news" and passes on only a short list of events, among them review-ready PRs, real blockers and destructive actions.[^26]
 - zudolab/zudo-doc creates a human-check dashboard only when items need the owner: "Zero issues were triaged as skips, so no `no-auto` labels were applied and no human-check dashboard was minted."[^27]
 
-**Over time.** Mostly added from 2026-08 to 2026-12 and still in use. Several followed an incident: NEXUS's rule came after the unreported fault, and graphty's hook against questions during autonomous rounds came after "one question about a line of wording stopped the issue loop for hours".[^28]
+**Over time.** Mostly added from 2026-08 to 2026-12 and still in use. Several followed an incident: NEXUS's Sentry alert came after the unreported fault, and graphty's hook against questions during autonomous rounds came after "one question about a line of wording stopped the issue loop for hours".[^28]
 
 **What it costs.** Monitors need upkeep, and a quiet channel depends on agents classifying events correctly.
 
@@ -81,22 +81,22 @@ The families run from naming the problem, through what reaches the owner and how
 **The idea.** Questions for the owner are collected in one place, each with options and a recommended answer, so the owner can answer quickly and agents keep working meanwhile. Alongside it, people reduce how many questions arise at all. This section covers the queue's size and load; marking the owner's rulings is in [06](06-decisions-do-not-stick.md), and owner decisions as deferred items in [03](03-deferred-things-vanish.md).
 
 **How it looks.**
-- lraulin/planner's overnight report is written "to be read over coffee", and its "Needs a decision" section lists each item "with your recommendation, not just the question".[^37]
+- lraulin/planner's overnight report is meant to be one "that can be read over coffee", and its "Needs a decision" section lists each item "with your recommendation, not just the question".[^37]
 - rvdbreemen/OTGW-firmware sends every question by Discord DM through a coordinating session, one decision per message with a recommendation, and tells agents to "Keep working on what is not blocked while you wait".[^38]
 - jlevy/squares funnels owner input into batched issues labelled `blocked:owner-decision` (21 issues).[^39]
 
-**The case: kunchenguid/no-mistakes.** From 2026-08-19 the owner handed almost all project communication to an agent persona that triages every issue and PR. Owner comments not written by that agent fell from 25 in August to about 4 a month. The agent merges low-risk classes of change itself when CI is green, and holds changes that alter default behaviour for the owner, as "captain-decision hold — waiting on the captain, NOT on the author".[^40] The holds were restamped every 14 days. By 2026-12-09, 67 open items had a hold as their latest marker, there had been 364 restamp comments, one item had been restamped 12 times, and the oldest hold dated from 2026-08-29. Owner-authored PRs fell from 40–49 a month (July to September) to 5 in October, 3 in November and 0 merged in December. A release PR has sat unmerged since 2026-11-05 while 46 commits landed; nothing in the repository says why, and the evidence reader infers it waits for the owner. The evidence file's summary: delegation "scales triage and merging of `restore`/`opt-in` work, but not the captain's decisions. Those queue up, and the agent's restamps add noise rather than reduce the queue."[^41] The same pattern, smaller, appears in planner, whose later overnight reports carry 45 "Needs a decision" items with no closed marker, and in photocraft's 391 `needs decision` issues.[^42][^3]
+**The case: kunchenguid/no-mistakes.** From 2026-08-19 the owner handed almost all project communication to an agent persona that triages every issue and PR. Owner comments not written by that agent fell from 25 in August to 4 in September, 4 in October and none in November or December. The agent merges low-risk classes of change itself when CI is green, and holds changes that alter default behaviour for the owner, as "captain-decision hold — waiting on the captain, NOT on the author".[^40] The agent restamps held items on new activity and on a 14-day re-check. By 2026-12-09, 67 open items had a hold as their latest marker, there had been 364 hold-marker comments (about 274 of them restamps), one item carried 12 hold markers, and the oldest hold dated from 2026-08-29. Owner-authored PRs fell from 40–49 a month (July to September) to 5 in October, 3 in November and 0 merged in December. A release PR has sat unmerged since 2026-11-05 while 43 commits landed; nothing in the repository says why, and the evidence reader infers it waits for the owner. The evidence file's summary: delegation "scales triage and merging of `restore`/`opt-in` work, but not the captain's decisions. Those queue up, and the agent's restamps add noise rather than reduce the queue."[^41] The same pattern, smaller, appears in planner, whose later overnight reports carry 45 "Needs a decision" items with no closed marker, and in photocraft's 391 `needs decision` issues.[^42][^3]
 
 **Shrinking what counts as a decision.**
-- graphty's owner wrote "Act; never ask ... asking for my permission to act defeats the entire purpose", and a hook refuses the ask-the-user tool during autonomous rounds.[^28]
+- graphty's hard rule "Act; never ask" (an agent-written heading) rests on the owner's words "asking for my permission to act defeats the entire purpose", and a hook refuses the ask-the-user tool during autonomous rounds.[^28]
 - legoESM sends detail questions to a majority vote of two models and the author: "Just ask me big picture / important questions". Votes appear in 281 commits in November.[^43]
 - Uncle-J's `ask_gate` hook, above.[^22]
 
-**Over time.** Every example is recent (2026-10 to 2026-12). The one queue seen emptied on a rhythm is zudo-doc's: periodic sweeps closed all 94 `needs-decision` issues, but the label was last applied on 2026-09-19, and the regime it belonged to has since faded.[^44] OTGW moved from interactive questions to DMs on 2026-11-12 and kept it.
+**Over time.** Every example is recent (2026-10 to 2026-12). The one queue seen emptied on a rhythm is zudo-doc's: periodic sweeps closed all 94 `needs-decision` issues, but the newest issue carrying the label was opened on 2026-09-19, and the regime it belonged to has since faded.[^44] OTGW moved from interactive questions to DMs on 2026-11-12 and kept it.
 
 **What it costs.** The owner must still answer, and restamping held items adds noise. Turning questions into standing rules feeds instruction growth ([10](10-instructions-keep-growing.md)) and moves risk rather than removing it.
 
-**When it fails.** When decisions arrive faster than the owner answers them, the queue becomes the new unread pile (no-mistakes, planner, photocraft). No repository shows a decision queue staying short over months. "Act, never ask" holds where undo is cheap; graphty's evidence file says its approach "Does not transfer to teams without the budget for continuous agent loops".[^45] Projects with costly or regulated actions keep the owner in: FHFHockey-dev/fhfhockey.com required the owner's own pop-up approval for every production write, migration, push or deploy, and Hexalith keeps explicit owner approval on 93 sprint-change proposals.[^46][^47]
+**When it fails.** When decisions arrive faster than the owner answers them, the queue becomes the new unread pile (no-mistakes, planner, photocraft). No repository shows a decision queue staying short over months. "Act; never ask" holds where undo is cheap; graphty's evidence file says its approach "Does not transfer to teams without the budget for continuous agent loops".[^45] Projects with costly or regulated actions keep the owner in: FHFHockey-dev/fhfhockey.com required the owner's own pop-up approval for every production write, migration, push or deploy, and Hexalith sends its sprint-change proposals (93 files) to the owner for approval.[^46][^47]
 
 ### Scheduled digests, or on demand
 
@@ -111,7 +111,7 @@ The families run from naming the problem, through what reaches the owner and how
 
 **What it costs.** Compute and CI time (EnviousWispr ran "About 8,100 macOS minutes/week" before cutting its timed runners), plus upkeep.[^53] Where reports stay outside the repository, nobody can check whether they are read; q2's nightly reports are not committed.[^49]
 
-**When it fails.** When the rhythm outlives the attention it serves. The opposite choice exists: squares runs intake only "when the owner asks for one", never on a schedule, and EnviousWispr's owner later ordered "get rid of every automated timed runner; go extremely lean".[^39][^53]
+**When it fails.** When the rhythm outlives the attention it serves. The opposite choice exists: squares runs intake only "when the owner asks for one", never on a schedule, and EnviousWispr's CI epic records the founder's direction of 2026-10-13 to "get rid of every automated timed runner; go extremely lean" for its test runs, while its daily digest kept running.[^39][^53]
 
 ### A fixed starting point for every re-entry, computed from state
 
@@ -121,11 +121,11 @@ The families run from naming the problem, through what reaches the owner and how
 - firstmate's `/bearings` renders four fixed sections from one deterministic command and forbids filling gaps from prose: "Do not scrape reports ... to supplement current state".[^54]
 - jeffreyp/goread2 starts each session with "Run `bd prime` after compaction or at the start of a new session", and its tracker carried state across bursts of work months apart.[^55]
 - HadrienT/quant-modeling writes "resume" issues "so that the next session starts from this issue alone".[^56]
-- abdelrahmannasr/yadflow moved in November from a hand-written status paragraph to a computed `yad status --brief`, "for picking up after a break or an AI context reset".[^57]
+- abdelrahmannasr/yadflow added a computed `yad status --brief` on 2026-10-24, next to the hand-written status paragraph at the top of its roadmap, "for picking up after a break or an AI context reset".[^57]
 
 **Over time.** goread2 and quant-modeling are the clearest cases of state surviving gaps. The prose entry points went the other way: they went stale or grew into the ledgers at the top of this chapter. voonhous/crforge came back from a five-month pause (2026-04-06 to 2026-09-14) and since then keeps status in dated logs, a coverage-badge branch and release tags.[^58]
 
-**What it costs.** A prose entry document needs every session to rewrite it ("Each session repeats a full re-sync of three state docs" in air-action-sports).[^8] A computed view needs tooling that also decays: CCPM's status scripts were wrong from the v2 launch until 2026-11-04, and storytold/craft-repo-status-app stopped being worked on after 2026-11-03.[^59][^60]
+**What it costs.** A prose entry document needs every session to rewrite it: in air-action-sports, the evidence reader notes, "Each session repeats a full re-sync of three state docs".[^8] A computed view needs tooling that also decays: CCPM's status scripts were wrong from the v2 launch until 2026-11-04, and storytold/craft-repo-status-app's owner made no commit to it after 2026-11-03.[^59][^60]
 
 **When it fails.** When the starting point is a document each session appends to, and when nobody resumes: the entry document freezes. Bearings' reports are private, so a second person cannot use them.[^54]
 
@@ -279,7 +279,7 @@ Some owners re-enter through a dated investigation that re-checks the whole prod
 [^8]: bulletbiter99/air-action-sports, `HANDOFF.md` line 9 and line 1044 ("THE entry point"); `docs/next-session.md` (776 lines, created `98204e9`, last changed `e6d5876`, stale at HEAD); see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
 [^9]: peterjpitcher/the-anchor-management-tools, `tasks/claude-code-audit-report.md` l.122; see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
 [^10]: graphty-org/graphty-monorepo, `budgets-and-trust.md` table (author's measure); `design/decisions/2026-10-18-golden-local-adopted.md`; see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md).
-[^11]: HadrienT/quant-modeling, GitHub Issues as the only task queue (CLAUDE.md `f7e0c70`; `d4a61f3` "Tracking work"); 140 issues, 26 open, 114 closed with a median of 1 day open (API metadata); 413 commits in 2026-11 (`git log --format=%ad --date=format:%Y-%m | sort | uniq -c`); WP 26 in `blueprint/wp/` grew from 408 to 3,309 lines in four weeks (101 commits); see [evidence/HadrienT-quant-modeling.md](../evidence/HadrienT-quant-modeling.md).
+[^11]: HadrienT/quant-modeling, GitHub Issues as the only task queue (CLAUDE.md `f7e0c70`; `d4a61f3` "Tracking work"); 140 issues, 26 open, 114 closed with a median of 1 day open (API metadata); 413 commits in 2026-11 (`git log --format=%ad --date=format:%Y-%m | sort | uniq -c`); WP 26 (`blueprint/wp/26-performance.md`) grew from 408 lines at `c6b7e00` (2026-11-10) to 3,309 at `8308ff7` (2026-12-03), 23 days and 101 commits; see [evidence/HadrienT-quant-modeling.md](../evidence/HadrienT-quant-modeling.md).
 [^12]: zudolab/zudo-doc, bulk listing of all 3,753 issues (`gh issue list --state all --limit 5000`; 13 open); sweep issue https://github.com/zudolab/zudo-doc/issues/3443; issue volume peak of 1,041 in April 2026, mostly harness-filed; see [evidence/zudolab-zudo-doc.md](../evidence/zudolab-zudo-doc.md).
 [^13]: storytold/vectorcraft, `git rev-list --count HEAD` (28,250 commits), 8,560 PRs by the search API, first commit `fa1689bfd8` (2026-09-30); see [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md).
 [^14]: aqm857886159/Nomi, `git log --format=%ad --date=format:%Y-%m | sort | uniq -c` (4,787 commits in 2026-09) and `git log --first-parent --format='%ad %s'` histogram (547 PR merges in September); see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).

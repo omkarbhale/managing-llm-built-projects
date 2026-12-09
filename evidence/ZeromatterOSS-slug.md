@@ -14,7 +14,7 @@ A one-person, agent-built Rust reimplementation of Bazel 9 (a fork of Buck2 rest
 |---|---|---|
 | Large | 5,915 tracked files; 1,126,617 lines of Rust in total, 921,483 of them under `app/` (the V2 crates, created from 2026-06-26); 152 Bazel oracle fixtures; `thoughts/` holds 831 files and 15.7 MB (36 markdown, 795 JSON receipts) | `git ls-tree -r --name-only $H \| wc -l`; `git grep -I -c '' $H -- 'app/*.rs'` summed; `git ls-tree -r -l $H -- thoughts` |
 | Long-lived | First commit 2026-01-21 (`78f4e300c` "Initial Commit"), latest 2026-12-09; 12 calendar months, 184 distinct commit days; 5,735 commits. Per month: Jan 81, Feb 103, Mar 312, Apr 159, May 827, Jun 245, Jul 497, Aug 1,509, Sep 443, Oct 378, Nov 573, Dec 608 (to the 9th) | `git log --format=%ad --date=format:%Y-%m $H \| sort \| uniq -c`; `git rev-list --count $H` |
-| Mostly model-written | V1 era (Jan to Jun, 1,727 commits): 473 commits carry `Co-Authored-By: Claude` trailers (Opus 4.6 201, Opus 4.7 1M 83, Opus 4.6 1M 65, Opus 4.5 59, Sonnet 4.6 51, Opus 4.8 1M 7, Sonnet 4.5 6, bare 1). V2 era (late Jun to Dec): zero trailers, but authors are "Codex" (179 commits) and "Ubuntu" (2,938 commits, a local Linux account), and the workflow is `/goal follow the implementation plan` through a Codex skill (`AGENTS.md` lines 48-50). README: "in large part an exercise in experimenting with agentic programming" (`README.md` lines 39-41). Inferred: V2 commits are agent-written; absence of trailers does not prove this, but the commit bodies are packet receipts written in the orchestration skill's required form | `git log --format=%B $H \| grep -iE '^co-authored-by:' \| sed 's/<.*//' \| sort \| uniq -c`; `git shortlog -sne $H` |
+| Mostly model-written | V1 era (Jan to Jun, 1,727 commits): 473 commits carry `Co-Authored-By: Claude` trailers (Opus 4.6 201, Opus 4.7 1M 83, Opus 4.6 1M 65, Opus 4.5 59, Sonnet 4.6 51, Opus 4.8 1M 7, Sonnet 4.5 6, bare 1). V2 era (late Jun to Dec): zero trailers, but authors are "Codex" (179 commits) and "Ubuntu" (2,938 commits, a local Linux account), and the workflow is `/goal follow the implementation plan` through a Codex skill (`AGENTS.md` lines 48-50). README: "in large part an exercise in experimenting with agentic programming" (`README.md` lines 38-39). Inferred: V2 commits are agent-written; absence of trailers does not prove this, but the commit bodies are packet receipts written in the orchestration skill's required form | `git log --format=%B $H \| grep -iE '^co-authored-by:' \| sed 's/<.*//' \| sort \| uniq -c`; `git shortlog -sne $H` |
 | One person or tiny team | `git shortlog -sne $H`: Walter Gray 2,614 + 1 (two emails), Ubuntu 1,506 + 1,432 (two hostnames, same `wgray` account), Codex 179, Claude 3. One human (GitHub `walter-zeromatter` / `yeswalrus`, named in README "Credits") | `git shortlog -sne $H`; `README.md` lines 85-88 |
 
 Verdict: qualifies on all four criteria: large, about 11 months old, model-written (Claude Code in V1, Codex in V2), one human owner.
@@ -74,10 +74,10 @@ Verdict: qualifies on all four criteria: large, about 11 months old, model-writt
 
 ### Walk 1: an August packet in three commits (2026-08-14)
 1. Intent: Live Status row M1 "partial; root-module frontier design next" (diff of `db162cf49` to the canonical plan).
-2. Design commit `db162cf49` 16:14 "Design root module observation frontier". It touches only the canonical plan (+4/-4, which moves the M1 row to "implementation next" and the Current packet link to `WP-2A-m1-root-module-frontier-implementation`), stage owner `02-rust-skeleton...md` (+60), and `current-packet.md` (+229/-95). The new manifest says "Live source inspection and independent design review accept exactly one new retained DICE key in `host_module.rs` plus one non-retained async preflight helper in `host_include.rs`" and lists a seven-point "Frozen implementation contract" (`db162cf49:thoughts/shared/plans/slug-v2-subplans/current-packet.md` lines 1-60).
-3. Implement commit `2640d1c09` 16:53: exactly the two allowed files, `host_include.rs` (+358) and `host_module.rs` (+1,109/-244).
+2. Design commit `db162cf49` 16:14 "Design root module observation frontier". It touches only the canonical plan (+2/-2, which moves the M1 row to "implementation next" and the Current packet link to `WP-2A-m1-root-module-frontier-implementation`), stage owner `02-rust-skeleton...md` (+60), and `current-packet.md` (+136/-93). The new manifest says "Live source inspection and independent design review accept exactly one new retained DICE key in `host_module.rs` plus one non-retained async preflight helper in `host_include.rs`" and lists a seven-point "Frozen implementation contract" (`db162cf49:thoughts/shared/plans/slug-v2-subplans/current-packet.md` lines 1-60).
+3. Implement commit `2640d1c09` 16:53: exactly the two allowed files, `host_include.rs` (+323/-35) and `host_module.rs` (+900/-209).
 4. Record commit `2a8cc8d90` 16:57 "Record root module frontier completion": plan, stage 02 (+58), manifest rewritten for the next packet.
-5. Follow-up: the next three commits design, add and record the "root module anchor frontier carrier" (`f4ce158fd`, `c6e61d605`, `a1e58d60b`), all the same day. 2026-08-14 alone has 15 such commits (`git log --since=2026-08-14 --until=2026-08-15`).
+5. Follow-up: the next three commits design, add and record the "root module anchor frontier carrier" (`f4ce158fd`, `c6e61d605`, `a1e58d60b`), all the same day. 2026-08-14 alone has 30 commits by author date, nearly all plan, design, activate, implement, record or replan steps (`git log --format=%ad --date=short`).
 
 ### Walk 2: the current packet WP-7-425 (2026-11-07 to now)
 1. Intent: bootstrap command queue row 1, "Authentic Rust cquery through general APIs" (canonical plan lines 62-69).
@@ -120,7 +120,7 @@ What they do:
 
 Evidence of the problem:
 - V1 Plan 64 Finding B found the materialization lock still violated the DICE lock rule after it was written down (`64-...md` "Finding B").
-- 5 revert commits, all V1 (`92d0a0c75` 2026-05-07 'Revert "propagate native toolchain constraints"', `4cf2f9d2a` 2026-04-10).
+- 2 revert commits by subject, both V1 (`92d0a0c75` 2026-05-07 'Revert "propagate native toolchain constraints"', `4cf2f9d2a` 2026-04-10).
 - No reverts in V2 by subject. Inferred: V2 rejects candidates before they reach main (review branches) rather than reverting.
 
 Cost: rules accrete in AGENTS.md unless moved out (see P4).
@@ -177,7 +177,7 @@ What they do:
 - Packets must state "Decision and non-decisions" (guide lines 33-37).
 - The reviewer's REPLAN verdict must "Name the precise decision" (`SKILL.md` line 114).
 
-Problem visible: replanning churn. 107 commits whose subject starts with replan in Aug 2026, 58 in Jul, 10 in Sep (`git log --format='%ad %s' | grep -iE ' (docs: )?replan'`); the routing history for August has REPLAN in 227 of 397 rows. The fix, `3e2147932` 2026-09-11: "Allow bounded invocation and implementation recovery within a packet; reserve replanning for actual design or prerequisite decisions". Afterwards: "A second correction calls for reassessment, not automatic `REPLAN`" (`SKILL.md` lines 88-89).
+Problem visible: replanning churn. 107 commits whose subject contains "replan" after a space in Aug 2026, 58 in Jul, 10 in Sep (41, 41 and 9 start with it) (`git log --format='%ad %s' | grep -iE ' (docs: )?replan'`); the routing history for August has REPLAN in 227 of 397 rows. The fix, `3e2147932` 2026-09-11: "Allow bounded invocation and implementation recovery within a packet; reserve replanning for actual design or prerequisite decisions". Afterwards: "A second correction calls for reassessment, not automatic `REPLAN`" (`SKILL.md` lines 88-89).
 
 ### P7 The product drifts from the intent
 What they do: explicit direction resets and "progress" definitions written into the plan.
@@ -203,7 +203,7 @@ Checks I ran:
 - README build claims match the code: `app/slug_cli_v2/Cargo.toml` declares `[[bin]] name = "slug"`, and `tools/v2_oracle/__main__.py` exists.
 - Commits cited in Live Status and plan-history exist on main: `9897e940`, `ed38f82a`, `f00e99db`, `c5e7414d7`, `dfea17988`, `e218054d4` are all ancestors of `$H`.
 - Drift 1: `CONTRIBUTING.md` links `./HACKING.md`, which was deleted in `62d63209e` (2026-06-29). CONTRIBUTING.md was last changed 2026-05-12, outside the checked plan set. It also says "We use GitHub issues to track public bugs", and there are 0 issues.
-- Drift 2: `README.md` (lines 46-48) and `V1_ARCHIVE.md` say V1 "is preserved by the `slug-v1-archive` tag and `v1-archive` branch". GitHub has 0 tags and no `v1-archive` branch (`git ls-remote origin`; `gh-axi api repos/ZeromatterOSS/slug/tags` is empty). V1_ARCHIVE says "reverified locally". The V1 commit `e218054d4` is still an ancestor of main, so the content is reachable, but not by the documented names.
+- Drift 2: `README.md` (lines 44-45) and `V1_ARCHIVE.md` say V1 "is preserved by the `slug-v1-archive` tag and `v1-archive` branch". GitHub has 0 tags and no `v1-archive` branch (`git ls-remote origin`; `gh-axi api repos/ZeromatterOSS/slug/tags` is empty). V1_ARCHIVE says "reverified locally". The V1 commit `e218054d4` is still an ancestor of main, so the content is reachable, but not by the documented names.
 - Drift 3: `plan-history.md` cites candidate `27e9e9c0c` on branch `review/output-conflict-r2`. That object is not on GitHub, and the file itself says "Nothing is pushed" and names a host-local worktree path (`plan-history.md` lines 87-101).
 - Drift 4: `plan-history.md` says "Do not append new worker chronology to this index" (line 20) but appends per-packet acceptance sections for Oct 15 and Oct 18 (lines 106-133). Later compactions (`2ab04ca8c`, `cec8f300c`) stopped using it and instead pin history with GitHub permalinks inside `current-packet.md` (lines 272-281).
 
@@ -217,7 +217,7 @@ What they do:
 
 Evidence of the problem:
 - Over-splitting in Aug: 1,063 distinct packets that month; design/implement/record triplets several times an hour (Walk 1). The 2026-09-14 commit `09be5c36d` "docs: tighten packet scope and reduce iteration overhead" moved to "Separate design checkpoints from final acceptance ... batch exact-test preflight per unchanged executable".
-- Then the opposite: WP-7-425 has run from 2026-11-07 to 2026-12-09 as one packet, with the manifest regrowing to 622 lines (2026-12-06) before compaction (`cec8f300c`).
+- Then the opposite: WP-7-425 has run from 2026-11-07 to 2026-12-09 as one packet, with the manifest regrowing to 654 lines (2026-12-06; 631 just before compaction `cec8f300c`).
 - The busiest days: 185 commits on 2026-08-26 and 162 on 2026-11-29 (`git log --format=%ad --date=short | sort | uniq -c | sort -rn`).
 
 Cost: the August overhead was mostly docs-only commits (67%).
@@ -235,7 +235,7 @@ V1 equivalent: cross-model review files `62-opus-review-round{1,2,3,5}.md` ("Mod
 
 Where it breaks:
 - There is no CI, so all gates are run by the same agent system on one host.
-- GitHub shows both PRs with "0 passed, 6 failed" checks, and they were merged anyway (https://github.com/ZeromatterOSS/slug/pull/1, https://github.com/ZeromatterOSS/slug/pull/2).
+- GitHub shows both PRs with no passing checks (2 failed and 4 cancelled check runs each), and they were merged anyway (https://github.com/ZeromatterOSS/slug/pull/1, https://github.com/ZeromatterOSS/slug/pull/2).
 - Inferred: trust rests on oracle fixtures plus model reviewers. The human's direct review surface is the plan and commit stream, not diffs.
 
 ### P11 Overwhelm over time
@@ -259,7 +259,7 @@ Evidence: the canonical plan's size cycles.
 Commands: per-commit `git show c:$P | wc -l` over `git log -- $P`.
 
 The same cycle in other files:
-- `current-packet.md`, created as a "compact" manifest on 2026-07-27 at 41 lines: 3,758 lines (2026-08-13), then 1,053 (2026-10-05), 622 (2026-12-06), and 302 at HEAD.
+- `current-packet.md`, created as a "compact" manifest on 2026-07-27 at 41 lines: 3,758 lines (2026-08-13), then 1,053 (2026-10-05), 654 (2026-12-06), and 302 at HEAD.
 - Stage 06: 208 lines (2026-06-26), 23,981 (2026-09-10), 1,643 (2026-09-21), 2,926 at HEAD.
 - `thoughts/` total: 3.29 MB at V1's end, 117 KB after the restart (2026-06-30), 5.49 MB (2026-09-10), 1.52 MB after compaction (2026-09-12), 15.7 MB now, mostly JSON receipts (`git ls-tree -r -l <rev> -- thoughts` at month ends).
 
@@ -368,7 +368,7 @@ V1 instruction set: `.claude/CLAUDE.md` (314 lines in the initial commit, a Buck
 - 2026-01-21: Initial commit vendors HumanLayer-style `.claude/` commands and agents, `agent/tasks/` (never used), `.claude/CLAUDE.md`, and the January roadmap `thoughts/shared/plans/2026-01-21-...md` (`78f4e300c`, `8f395746c`).
 - 2026-01 to 2026-06: V1 numbered subplans grow to 64 (96 files). Roadmap with status words, "Current Blockers / Next Work", dependency map, "Plan Hygiene Rules", "Unowned Parity Gaps" (`e218054d4` roadmap lines 245-316).
 - 2026-04-17: AGENTS.md first appears (`d00cc194e`).
-- 2026-05-12: Project renamed from "kuro" to "slug" (`9c2a8550f`). Codex Cloud PRs #1 and #2 merged (de-slop plan; helper refactor).
+- 2026-05-12: Project renamed from "kuro" to "slug" (`9c2a8550f`). Codex Cloud PR #1 merged (de-slop plan); PR #2 (helper refactor) followed on 2026-05-14.
 - 2026-05-29: Claude workflow scripts for the Plan 61 burn-down, with auto-implement limits and a "2-consecutive-no-shrink halt rule" (`18425ae2f`).
 - 2026-06-08 to 06-12: Opus review rounds on Plan 62. Plan 64 created for status drift and implementation-review remediation (`a00217ced`). DICE lock rule added to AGENTS.md (`0a89a105f`), then moved to `dice.md` (`4fc8bcb98`).
 - 2026-06-26: V2 clean-restart plan (`c4e73a5f9`). V1 frozen at `e218054d4`.
@@ -453,7 +453,7 @@ V1 instruction set: `.claude/CLAUDE.md` (314 lines in the initial commit, a Buck
 - "Progress is demonstrated by a vertical Bazel-shaped build, not by independent identity, parser, DICE-shaped, action, or REAPI data models." (same file, lines 93-94)
 - "Keep exactly one explicit `Packet: WP-...` line in both canonical and manifest; run `python3 scripts/v2_plan_status.py` after changes. Move completed chronology to Git history with a pinned commit/path and a compact topic index. Do not open an endlessly growing 'active evidence' companion." (`slug-v2-plan-authoring-guide.md` lines 144-147)
 - "A temporary bridge or fallback names the violated invariant, exact deletion condition, owning future packet, and regression that prevents it from becoming permanent." (same file, lines 76-78)
-- "Original text remains in immutable Git commit `c5e7414d7`, an ancestor of main. Historical words such as current, next, stop and authorized refer only to their original packet." (`plan-history.md` lines 7-9)
+- "Original text remains in immutable Git commit `c5e7414d7`, an ancestor of main. Historical words such as current, next, stop and authorized refer only to their original packet." (`plan-history.md` lines 8-10)
 - "Review the actual change and discriminating evidence for each material invariant; line counts, hashes, and a passing test count do not establish semantics." (`SKILL.md` lines 86-87)
 - "Route each bounded packet to the least-cost model likely to complete it once." (`fc957a65a:.codex/skills/slug-agent-orchestration/SKILL.md` line 9, later dropped)
 - "Allow bounded invocation and implementation recovery within a packet; reserve replanning for actual design or prerequisite decisions." (`3e2147932` commit body)

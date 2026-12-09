@@ -22,7 +22,7 @@ A TypeScript type checker and compiler written in Rust (native and WASM) that ai
 |---|---|---|
 | Large | 2,652,768 lines of Rust in 5,387 `.rs` files; 6,470 tracked files. By crate: tsz-checker 1.13M lines, tsz-solver 468k, tsz-emitter 377k, tsz-core 180k, tsz-cli 176k, tsz-lsp 144k. Plus 330k lines of py/mjs/sh/js/ts tooling and 45,648 lines of markdown in 170 files | `( cd <clone> && git ls-files -z -- '*.rs' \| xargs -0 cat \| wc -l )`; per-crate `git ls-files crates/<c>/*.rs` |
 | Long-lived | First commit 2026-01-17 ("Initial commit: Zang - TypeScript compiler in Rust/WASM"); last 2026-10-15. Dense activity for 8 months, then a trickle. Commits per month: Jan 2,178 · Feb 9,208 · Mar 7,983 · Apr 4,031 · May 5,351 · Jun 2,328 · Jul 980 · Aug 1,377 · Sep 0 · Oct 2. The rewrite branch continues to 2026-09-02 | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
-| Mostly model-written | 3,134 commits carry an agent co-author trailer (3,415 counting commits authored as Claude/Codex), but trailers are sparse before May: 0% of commits in Mar, 1% in Feb and Apr, 18% in May, 41% in Jun, 77% in Aug (counting Co-authored-by Claude/Cursor/Codex/Copilot/Devin or "Generated with [Claude"). 267 commits are authored as "Claude", 15 as "Codex". Commit rates are not humanly possible: 359 commits on 2026-03-15, 9,208 in February. Early commits name the agents outright: "Worker worker-14", "Merge workers 14-24", "[EM-1/W-1] … *Automated by Claude Code Orchestrator*" (#58). Agents run under the owner's account: board comments and merges by agent seats show up as `mohsen1`. The README says it is "built the with help of AI-assistant coding. Many tools and AI models were used during its development"; the repo description says "An experiment in fully hand-off software engineering" | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-month awk count; README.md@0b4641ac28 line 22; https://github.com/tsz-org/tsz/pull/58 |
+| Mostly model-written | 3,134 commits carry an agent co-author trailer (3,415 counting commits authored as Claude/Codex), but trailers are sparse before May: 0% of commits in Mar, 1% in Feb and Apr, 18% in May, 41% in Jun, 77% in Aug (counting Co-authored-by Claude/Cursor/Codex/Copilot/Devin, "Generated with [Claude", or commits authored as Claude/Codex; trailers alone give 61% in Aug). 267 commits are authored as "Claude", 15 as "Codex". Commit rates are not humanly possible: 359 commits on 2026-03-15, 9,208 in February. Early commits name the agents outright: "Worker worker-14", "Merge workers 14-24", "[EM-1/W-1] … *Automated by Claude Code Orchestrator*" (#58). Agents run under the owner's account: board comments and merges by agent seats show up as `mohsen1`. The README says it is "built the with help of AI-assistant coding. Many tools and AI models were used during its development"; the repo description says "An experiment in fully hand-off software engineering" | `git log --format=%B \| grep -iE '^co-authored-by:'`; per-month awk count; README.md@0b4641ac28 line 20; https://github.com/tsz-org/tsz/pull/58 |
 | One person or tiny team | `git shortlog -sne`: the owner (mohsen1, several noreply/host identities) has 32,349 of 33,438 commits (96.7%). Bots: github-actions 680, dependabot 24, tsz-release/readme/conformance bots 14, copilot-swe-agent 7. Agent identities: Claude 267, Codex 15. Other humans: andrewtdiz 79, one other 3 | `git shortlog -sne HEAD` |
 
 Verdict: qualifies on all four criteria. It is very large (2.65M lines of Rust), ran 8 months, is overwhelmingly agent-written under one owner's account, and is run by one person. One caveat: commit trailers undercount agent authorship before May 2026, so for Feb–Apr the authorship evidence is commit volume and in-repo statements, not trailers.
@@ -70,7 +70,7 @@ Scout numbers verified:
 | Git hooks | `scripts/githooks/pre-commit` (138 lines, was 556), pre-push (153) | Local clippy + arch guard before commit | 368 lines | 2026-01-23 | 2026-07-31 | Agents | Yes |
 | Templates | `.github/pull_request_template.md` (Goal / Verification / Provenance), `ISSUE_TEMPLATE/bug-report.yml`, `project-direction.yml` | Structured PR/issue bodies | 15 / 105 / 106 lines | PR template 2026-02-14, deleted 2026-03-09, re-added 2026-05-15 | 2026-06-10 | Agents | Yes |
 | Labels | 72 labels: layer (`checker`, `solver`, `binder`…), family (`false-positive`, `type-display`…), goal (`green`/`fast`/`grow`/`hold`), `WIP`, `TypeScript bug`, `tech-debt`, `accepted-regression`, `Project Direction` | Routing and goal tagging | — | — | 13 `agent:*` lane labels deleted after 2026-06-10 | Agents | Yes |
-| Rewrite roadmap (branch only) | `docs/plan/ROADMAP.md` on `refs/pull/17847/head` | Post-mortem ("Why The Reset Exists"), milestones R0–R5, an R0 "conviction gate" (<15,000 hand-written compiler lines) | ~290 lines | 2026-08-20 | 2026-09-02 | Codex (GPT-5) per PR provenance | Live on branch |
+| Rewrite roadmap (branch only) | `docs/plan/ROADMAP.md` on `refs/pull/17847/head` | Post-mortem ("Why The Reset Exists"), milestones R0–R5 (R0 keeps new hand-written compiler code below 15,000 lines), an 8-condition "R0 Conviction Gate" | 266 lines | 2026-08-20 | 2026-09-02 | Codex (GPT-5) per PR provenance | Live on branch |
 
 Removed management artefacts are listed under "Tried and abandoned".
 
@@ -124,29 +124,29 @@ How work flowed changed roughly every month (see the timeline). At HEAD the cont
   - 07-30: 11,430.
   - 08-20: 11,667/12,043 (96.9%).
 
-  Commit subjects give the earlier part: 5,785/12,379 (46.7%) in late January; 8,479/12,555 in early February. The issue #57 body (2026-01-20) shows the very start: "Conformance (500 tests) 30.0%".
+  Commit messages give the earlier part: 5,785/12,379 (46.7%) on 2026-01-31 (`3f8f3bf687`); 8,479/12,555 on 2026-02-15 (`5a3f1976c9`). The issue #57 body (2026-01-20) shows the very start: "Conformance (500 tests) 30.0%".
 - **Where it breaks.** The meter ended up measuring the wrong thing.
   1. It overstated readiness. An agent audit found "the published compatibility dashboard covers 39 of 69 corpus rows — all 20 application rows are absent … 9 gray rows are dropped silently, and the artifact is a hand-run local snapshot" (https://github.com/tsz-org/tsz/issues/16310). Another found that the bench fixtures replace dependency types with "105 `declare module` shims, 719 `any` members" (https://github.com/tsz-org/tsz/issues/16311). I verified 105 `declare module` lines in `scripts/bench/project-fixtures.sh` plus `lib/project-fixture-stubs*.sh` at HEAD (3,729 lines).
   2. The 100% conformance in May–June did not make the compiler ready. The rewrite roadmap says the old implementation's "Required/canary dashboards also overstated real coverage" and that real projects timed out or produced false positives (`refs/pull/17847/head:docs/plan/ROADMAP.md`, "Why The Reset Exists").
   3. Hidden status: "npm-publish has failed since 2026-06-04; v0.1.17-v0.1.59 (43 versions) are tagged but unpublished" (https://github.com/tsz-org/tsz/issues/16126, filed 2026-08-01). Nothing surfaced this for two months.
 - **Cost.**
-  - 539 bot commits "chore(auto-clean): apply cargo fmt on main" (2026-02-20 to 04-21).
+  - 539 bot commits "chore(auto-clean): apply cargo fmt on main" (2026-02-20 to 04-20).
   - 914 snapshot commits.
-  - Dozens of `docs(plan): refresh open bug count` commits on 2026-05-27 alone (`aa2b15111d`, `aa6218a1f0`, `3581711533`).
+  - Eight `docs(plan): refresh open bug count` commits on 2026-05-27 alone (`aa2b15111d`, `aa6218a1f0`, `3581711533`).
 - **Does the problem show?** Yes. The status was always visible, but by the project's own later judgment it was misleading.
 
 ### P2 A fix keeps coming back
 - **What they do.**
-  - Ratchet ledgers that may only shrink. `scripts/ci/known-failures.txt` went from 108 entries (2026-07-10) to 1 (2026-08-19), with `check-known-failures-growth.py` requiring a generation bump to grow. `conformance-accepted-regressions.txt` went from 65 entries (2026-05-16) to 0 (2026-06-22), with `check-accepted-regression-growth.py` guarding growth.
+  - Ratchet ledgers that may only shrink. `scripts/ci/known-failures.txt` went from 108 entries (end of 2026-07-10; 117 at first fill that day) to 1 (2026-08-19), with `check-known-failures-growth.py` requiring a generation bump to grow. It did grow: nine generation bumps (marker `r1` to `r10`) let it climb back to 64 entries on 2026-07-29. `conformance-accepted-regressions.txt` went from 65 entries (2026-05-16) to 0 (2026-06-22), with `check-accepted-regression-growth.py` guarding growth.
   - The "subset-delta" merge model: a wave passes only if its failing set is a subset of the pinned baseline (https://github.com/tsz-org/tsz/issues/15654).
   - "Adjacent cases" rules: "Behavior fixes need adjacent cases: renamed binders, alias/wrapper/nesting, generic and concrete forms" (CLAUDE.md lines 157-158).
   - An anti-hardcoding gate against fixture-name or printed-string fixes (CLAUDE.md lines 165-182; `arch_guard_policy.toml` "Production code must not branch on conformance fixture identity").
 - **Evidence.**
-  - 182 commits start with "revert": Feb 39, Mar 41, Apr 44, May 13, Jun 4, Jul 14, Aug 21. 281 subjects mention "regress".
+  - 132 commit subjects start with "revert": Jan 4, Feb 34, Mar 32, Apr 35, May 4, Jun 2, Jul 11, Aug 10 (180 mention "revert" anywhere in the subject). 281 subjects mention "regress".
   - Issue #17813 (unique-symbol display) got three fix commits in one day: `53002fefe3`, `8488be11c0`, `e34ca90828`.
   - "main-health" issues name the culprit PR: "#17755 regressed `genericCallWithGenericSignatureArguments.ts`" (https://github.com/tsz-org/tsz/issues/17761); "#17631 adds a false-positive TS2345" (#17641); "#17618 adds 5 false-positive TS2416 on the zod required row (conformance-invisible)" (#17630).
   - Revert `25de0e2a13` (2026-04-28) shows the cost: reverting #1608 "recovers 56 of the 74 tests broken … with 22 newly-failing tests where post-#1608 commits had come to depend on" it.
-  - `crates/tsz-checker/tests/conformance_issues.rs` was touched by 502 fix commits; TS2322 appears in 422 commit subjects.
+  - `crates/tsz-checker/tests/conformance_issues.rs` was touched by 737 commits, 480 of them with subjects starting "fix"; TS2322 appears in 422 commit subjects.
 - **Where it breaks.** The deepest recurring failure was architectural, not a single bug. The rewrite roadmap gives the lesson: "TSZ forced deferred forms into concrete copies before inference and relation; TypeScript 7 often relates or infers over the symbolic forms directly". It notes that two big fix ideas, "'hash every declaration'" and "'add one SCC fixpoint'", "were tested and did not explain the canaries". Issue https://github.com/tsz-org/tsz/issues/14351 (96 comments) records framings being "measured false" one after another.
 - **Does the problem show?** Strongly: repeated symptom fixes in one diagnostic family (TS2322 display) led to a full rewrite.
 
@@ -161,7 +161,7 @@ How work flowed changed roughly every month (see the timeline). At HEAD the cont
   - Open at HEAD: 45 issues, many large WIP trackers left open when the rewrite started: #14344–#14348 [arch] series, #13250 "Fast goal master plan" (115 comments), #12271 "benchmark alert" (155 comments).
   - Deferred items in plan files vanished in bulk: 951 claim files (36,571 lines) in `6e5d1d2d8b` (2026-05-14); 10 plan files folded into the roadmap in `8491a57d99` (2026-04-25). Nothing migrated their content item by item.
   - The rewrite branch keeps "Known remaining owners" lists in PR #17847's body.
-- **Where it breaks.** Knowledge that lives in comments hits GitHub's 2,500-comment cap. #15994 locked on 2026-08-13 and its successors forked three ways (#17313, #17314, #17315; body of https://github.com/tsz-org/tsz/issues/17314).
+- **Where it breaks.** Knowledge that lives in comments hits GitHub's 2,500-comment cap. #15994 stopped accepting comments on 2026-08-13 and its successors forked three ways (#17313, #17314, #17315; body of https://github.com/tsz-org/tsz/issues/17314).
 - **Does the problem show?** Partly. Deferred work is visible in open issues, but plan-file deferrals were deleted wholesale twice.
 
 ### P4 The instructions keep growing
@@ -169,7 +169,7 @@ How work flowed changed roughly every month (see the timeline). At HEAD the cont
   - Repeated compaction, and a cap enforced by script: `MAX_INSTRUCTION_LINES = 260`, `MAX_SKILL_LINES = 120` in `scripts/agents/llm-context-audit.py`.
   - A "LLM Context Hygiene" section: "Keep always-loaded instructions small. Put repeatable workflows in skills, scripts, or focused docs. Startup hooks must not print `AGENTS.md`…" (CLAUDE.md lines 184-193).
   - Repeatable procedures moved into 13 skills.
-- **Evidence.** The instruction file's size over time (table under "Instruction files in detail") swings seven times between ~50 and 1,431 lines. Peaks: 530 (01-18), 467 (02-06), 1,431 (02-14 for two hours), 766 (05-27). Each peak was followed by a cut: to 122 (01-19), 29 (02-06), 152 (02-14) and 178 (06-02). The 06-02 cut (`c02f97cd74`, "audit LLM startup context") also trimmed six skills and added the budget script. The findings note behind it says session-start hooks "silently ran `git pull --rebase origin main` and printed the entire `AGENTS.md` / `.claude/CLAUDE.md`" and forced `CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000` (`.agents/skills/tsz-iteration-audit/references/2026-05-26-findings.md`).
+- **Evidence.** The instruction file's size over time (table under "Instruction files in detail") swings seven times between ~30 and 1,431 lines. Peaks: 530 (01-18), 461 (02-06), 1,431 (02-14 for two hours), 766 (05-27). Each peak was followed by a cut: to 122 (01-19), 29 (02-06, after an intermediate 166), 152 (02-14) and 178 (06-02). On 02-06 the file bounced back to 467 within the hour of the cut to 29 (`6086ccd641`), then settled at 183. The 06-02 cut (`c02f97cd74`, "audit LLM startup context") also trimmed six skills and added the budget script. The findings note behind it says session-start hooks "silently ran `git pull --rebase origin main` and printed the entire `AGENTS.md` / `.claude/CLAUDE.md`" and forced `CLAUDE_CODE_MAX_OUTPUT_TOKENS=64000` (`.agents/skills/tsz-iteration-audit/references/2026-05-26-findings.md`).
 - **Cost.** 139 commits to the instruction file. Since the 06-02 cut it grew only from 178 to 204 lines in 2 months.
 - **Where it breaks.**
   - The budget script is not in CI, only "run after editing".
@@ -221,7 +221,7 @@ How work flowed changed roughly every month (see the timeline). At HEAD the cont
   2. **Who runs conformance.** `.agents/skills/tsz-conformance/SKILL.md` says "Do not run full conformance locally" and "CI owns broad runs". CLAUDE.md:59-64 says "Local runs are the source of truth … run `./scripts/conformance/conformance.sh snapshot --workers 12 --force`". Commit `5a1aa359de` called the old instruction "now exactly backwards" but did not update the skill.
   3. **Parity floors, three versions.** ROADMAP.md:87-89 says "Diagnostic conformance: exact `12,585 / 12,585`", "JavaScript emit: exact `13,530 / 13,530`", "Declaration emit: exact `1,669 / 1,669`". These are pre-TS7 numbers. README says 11,667/12,043 conformance, 11,562/11,563 JS and 1,377/1,390 DTS. CLAUDE.md:66 says "must hold 11562 JS / 1375 DTS".
   4. **2,000-line rule.** CLAUDE.md:55-56 says "No hand-authored source, test, script, or generated-code shard may exceed 2000 physical lines. Split instead of adding local allowlists or ceilings." At HEAD 31 `.rs` files exceed 2,000 lines (largest 2,392, `crates/tsz-parser/src/parser/state_statements_class_members.rs`), held by a per-file allowlist in `scripts/arch/arch_guard_file_limits.py` (comments at lines 4, 69, 410, 939, 1031-1040).
-  5. **Generated inventory.** "The inventory proves that every repository file path is mentioned" (`docs/how-tsz-works/12-maintaining-this-guide.md`). Comparing back-ticked paths in `docs/how-tsz-works/file-inventory/*.md` with `git ls-files`: 808 of 6,470 tracked files are missing, mostly `crates/tsz-checker/src` (340) and `tests` (234). One example, `assignment_declared_types.rs`, was added 2026-07-12. The coverage checker is not referenced in any workflow.
+  5. **Generated inventory.** "The inventory proves that every repository file path is mentioned" (`docs/how-tsz-works/12-maintaining-this-guide.md`). Comparing back-ticked paths in `docs/how-tsz-works/file-inventory/*.md` with `git ls-files`: 808 of 6,470 tracked files are missing, mostly `crates/tsz-checker/src` (340) and `crates/tsz-checker/tests` (234). One example, `assignment_declared_types.rs`, was added 2026-07-12. The coverage checker is not referenced in any workflow.
   6. **Arch guard messages.** They tell agents to "update ROADMAP.md … workstream 3/4" (`scripts/arch/arch_guard_counts.py` lines 55-56, 230-231, 673-674), but the current roadmap has no workstreams.
   7. **Roadmap date.** The ROADMAP header says "Date: 2026-06-10" but quotes a fourslash run "at exact head `50b76b8`, 2026-08-16".
 - **Cost.** The same doc fact had to be fixed repeatedly. Agents lose hours to stale numbers (board NOTE of 2026-07-30 quoted under P6).
@@ -254,7 +254,7 @@ How work flowed changed roughly every month (see the timeline). At HEAD the cont
   - Human review is explicitly absent: "no reviewer role" (CLAUDE.md:96).
   - Agents review each other's PRs when draining, and run "independent P0/P1 review" subagents (PR #17847 comments).
 - **Evidence of gates being relaxed.**
-  - CI shrank from 1,751 lines (2026-06-17) to 491 (2026-07-31). `e7f30b4ba0` "ci: run only core PR checks" includes "ci: accept current conformance aggregate drift".
+  - `ci.yml` shrank from 1,886 lines (2026-07-02, its peak) to 263 in `e7f30b4ba0` the same day, and stood at 491 by 2026-07-31. `e7f30b4ba0` "ci: run only core PR checks" includes "ci: accept current conformance aggregate drift".
   - `5a1aa359de` made conformance/emit/fourslash/unit nightly-only: "Per landed PR: ~1720 -> ~100 timeout-minutes (95% less)".
   - The retro says CI was "quota-frozen … (org Actions spending-limit exhaustion)" and "main carries ~174 pre-existing unit failures that CI's unit job masks (it returns 0)" (https://github.com/tsz-org/tsz/issues/15654).
   - Earlier, a script audited "missed important review comments" from bots across 500 merged PRs and found 49 candidates (`docs/plan/review-comment-audit-latest.md`, deleted `6e5d1d2d8b`).
@@ -307,7 +307,7 @@ Partly yes, in three generations.
 1. **Generation 1 (Jan–May): intent as a test-suite percentage.**
    - Intent was "match tsc exactly" (first line of every AGENTS.md version, e.g. `ac7af7f193`).
    - Status was a single number from TypeScript's own suite, shown in README bars, snapshot JSON and commit messages.
-   - It worked as a meter: the history shows a monotonic climb to 100% by 2026-05-16.
+   - It worked as a meter: the history shows a near-steady climb (with small dips) to 100% by 2026-05-16.
    - It did not check the product against the broader wish (a drop-in replacement for real projects).
 2. **Generation 2 (Apr 25 – Aug): intent written as goals with checklists.**
    - The 2026-04-25 roadmap had "Current Public Metrics" tables and "Active Implementation Claims", and its rule was to update it when "A measured metric changes" (`8491a57d99`). It grew to 802 lines of status and was cut.
@@ -393,7 +393,7 @@ Size of the root agent instruction file over time. AGENTS.md until 2026-03-09, t
 - **2026-01-26**: `PROJECT_DIRECTION.md` (744-line, 12-agent plan, 101 commits) deleted.
 - **2026-02-03**: `docs/sessions/` scaffolding for 4 parallel Claude Code sessions (`c1aa471777`).
 - **2026-02-04/05**: "Two-Question Rule" (ask Gemini before and after). 451 commits mention Gemini on Feb 4–6.
-- **2026-02-06**: "simpler agents.md" (461 → 29 lines). Gemini rule dropped from AGENTS.md.
+- **2026-02-06**: "simpler agents.md" (166 → 29 lines; the file had been 461 lines earlier that day). Gemini rule dropped from AGENTS.md.
 - **2026-02-14**: Session/status docs dropped (`50cf0b0825`, 90 files). AGENTS.md compacted "for LLM-first consumption". BOUNDARIES.md and PR template added (`506e4fe498`, `86f24bc048`).
 - **2026-02-20 to 04-21**: Bot `auto-clean` pushes `cargo fmt` to main every 30 min (539 commits).
 - **2026-02-25**: Committed conformance snapshot begins (`9f429ee048`).

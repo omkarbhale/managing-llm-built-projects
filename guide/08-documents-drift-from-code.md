@@ -9,25 +9,25 @@ Every one of the 76 repositories studied had documents that said something the c
 - **Counts and sizes typed into prose.** One CLAUDE.md says "11 test files, 45+ tests" where there are 112 files and 836 tests.[^1]
 - **Versions.** A contributor guide says Python 3.9 to 3.12 while the package requires 3.10 or later.[^2]
 - **Paths and section pointers** after a rename, a split or an instruction-file trim. A trim that promised "No rule removed" left a sentence ending "In the same change:" with nothing after it.[^3]
-- **Claims that something is enforced.** "THE BUILD WILL FAIL if you introduce ANY hardcoded color", with 21 `rgba(` lines in the code;[^4] an AGENTS.md that for weeks described a `cargo xtask cleanroom` check that did not exist.[^5]
-- **Roadmap and status lines.** A README audit on 2026-09-07 judged the roadmap accurate; three weeks later its "planned" items had shipped and the README still listed them.[^6]
+- **Claims that something is enforced.** "THE BUILD WILL FAIL if you introduce ANY hardcoded color", with 21 `rgb(` or `rgba(` lines in the `.tsx` files;[^4] an AGENTS.md that for weeks described a `cargo xtask cleanroom` check that did not exist.[^5]
+- **Roadmap and status lines.** A README audit on 2026-09-07 judged the roadmap accurate; within a month three of its five "planned" items had shipped, and the README still listed them.[^6]
 - **Overviews written early** and never reopened (Inferred by the evidence reader).[^1]
 
-Some claims were never true. A documentation audit removed "11 fictional test function names" that a model had written;[^7] a README number was wrong at the commit that added it and survived a content audit and a navigation pass;[^8] a hallucinated reference reached a public README and was fixed there but not in the instruction files that also cite it.[^9]
+Some claims were never true. A documentation audit removed "11 fictional test function names" that a model had written;[^7] a README number was wrong at the commit that added it and survived a content audit and a navigation pass;[^8] a hallucinated reference reached a public README and was fixed there but not in the CLAUDE.md and design document that also cite it.[^9]
 
 People hear themselves say "Which of these two files is right?" or "The docs say CI checks this." The harm is concrete. One AGENTS.md advertised a helper that "does NOT exist" until "six live endpoints called it".[^10] An audit of state documents found that most of what was wrong "was not wrong numbers but instructions that would make a fresh session act wrongly", including five places saying payments were still in sandbox mode.[^11]
 
 ## Why it happens
 
-**A change updates the document about its own subject, and not the other places that mention the same thing.** It is the most widely seen mechanism. A change to two CI files left four rows of a README table wrong.[^12] A pull request changed a default from 15 to 60 minutes and left the README sentence from the first commit.[^13] A Node upgrade updated AGENTS.md and not the README.[^14] A verified study of 3,602 context files agrees: "a stale claim is usually fixed with the change or not at all". Its median time from writing a path claim to that path being removed was 20 days, and Copilot instruction files got their stale claims fixed far less often (43%) than AGENTS.md (73%) or CLAUDE.md (59%).[^15]
+**A change updates the document about its own subject, and not the other places that mention the same thing.** It is the most widely seen mechanism. A change to two CI files left two rows of a README table wrong.[^12] A pull request changed a default from 15 to 60 minutes and left the README sentence from the first commit.[^13] A Node upgrade updated AGENTS.md and not the README.[^14] A verified study of 3,602 context files agrees: "a stale claim is usually fixed with the change or not at all". Its median time from writing a path claim to that path being removed was 20 days, and Copilot instruction files got their stale claims fixed far less often (43%) than AGENTS.md (73%) or CLAUDE.md (59%).[^15]
 
 **A number in prose is wrong the next time anything is added.** One repository's commit says exactly that when removing counts.[^16] Another's author: "Counts rot silently."[^17]
 
-**Cuts and renames break pointers.** In one compiler, three files still send readers to sections of a CLAUDE.md that has been a 7-line pointer since 2026-07-13.[^18] In another project, stale pointers from a CLAUDE.md shrink survived about two weeks until a review sweep caught them.[^19]
+**Cuts and renames break pointers.** In one compiler, three files still send readers to CLAUDE.md for a section or procedure it no longer holds; it has been a 7-line pointer since 2026-07-13.[^18] In another project, stale pointers from a CLAUDE.md shrink survived about two weeks until a review sweep caught them.[^19]
 
 **Models write false facts at writing time.** In the same study about 56% of real path errors were wrong from the start.[^15] Watching for drift later cannot catch those.
 
-**Checks cover some files, and drift moves to the rest.** A hygiene script excludes AGENTS.md and CLAUDE.md from its scan;[^20] a doc linter does not cover CLAUDE.md;[^21] a link gate covers only `docs/`, and the stale pointers sit in skills and workflow files.[^18] Checks also test form, not truth: one claim gate "was fooled" because its pattern matched a comment.[^22]
+**Checks cover some files, and drift moves to the rest.** A hygiene script excludes AGENTS.md and CLAUDE.md from its scan;[^20] a doc linter does not cover CLAUDE.md;[^21] a link gate checks file paths under `docs/` only, so the stale pointers to vanished sections, in a crate README, a design index and a skill, pass it.[^18] Checks also test form, not truth: one claim gate let a stale version through because its pattern matched a comment.[^22]
 
 Copies of one fact are a further source (idea [I5](01-underlying-ideas.md)). Inferred: partial checks explain why heavily checked projects still drift.
 
@@ -41,11 +41,11 @@ The families run from making a claim impossible to get wrong, through catching i
 
 **How it looks.** Three repositories show checked and hand-written text side by side.
 
-- Aider-AI/aider has generated parts of 17 tracked documents from code since 2024-06-05; the generated model-alias page matches the code entry for entry. The hand-written CONTRIBUTING beside it says Python 3.9 to 3.12 against `requires-python = ">=3.10,<3.15"`, and says tests live in `aider/tests`, which was true only from 2024-06-10 to 2024-07-15.[^2] The generator's `--check` mode is not in CI. It stays right because regeneration is a step of every release, an event that happens anyway ([I4](01-underlying-ideas.md)). When a pull request skipped that step, the website copy of the changelog lost a bullet.[^2]
+- Aider-AI/aider has generated parts of 17 tracked documents from code since 2024-06-05; the generated model-alias page matches the code entry for entry. The hand-written CONTRIBUTING beside it says Python 3.9 to 3.12 against `requires-python = ">=3.10,<3.15"`, and says tests live in `aider/tests`, which was true only from 2024-06-10 to 2024-07-15.[^2] The generator's `--check` mode is not in CI. It stays right because regeneration is a step of every release, an event that happens anyway ([I4](01-underlying-ideas.md)). When a pull request skipped that step, the website copy of the changelog missed a bullet.[^2]
 - peterjpitcher/the-anchor-management-tools has seven standards files, all created on 2025-11-21. One, `UI_UX.md`, is bound to the code by a test that "holds the two together in both directions"; it changed on 2026-12-05. The other six have not changed since 2025-11-21. One still recommends component folders deleted on 2026-05-19, and `docs/TESTING.md` says "The project does not currently ship automated tests" beside 2,013 test files. The evidence reader: "Docs with a test stay current; docs without one rot."[^23]
 - storytold/craft-anything checks its generated `docs/tools.md` in CI; it says 313 engine tools. The README beside it says "320 tools (300 in the engine …)", and three translations say 314.[^24]
 
-**Over time.** Kept wherever it was wired into a blocking check or a fixed release step. Where nothing runs the check, the output drifts: lraulin/planner's `--check` is not wired into hooks or CI, and tsz-org/tsz's generated file inventory misses 808 of 6,470 tracked files; its coverage checker "is not referenced in any workflow".[^25][^26]
+**Over time.** Kept wherever it was wired into a blocking check or a fixed release step. Where nothing runs the check, the output drifts: lraulin/planner's `--check` is not wired into hooks or CI, and tsz-org/tsz's generated file inventory misses 808 of 6,470 tracked files, and no workflow runs its coverage checker.[^25][^26]
 
 **Cost.** Generators to maintain, and a red main branch when someone forgets to regenerate: in storytold/craft-libs one stale generated index failed the gate "for every pull request".[^27]
 
@@ -61,7 +61,7 @@ The families run from making a claim impossible to get wrong, through catching i
 
 **Cost.** Test code and fix commits: "dozens of 'docs: fix stale counts' commits" in mcp_agent_mail_rust.[^30]
 
-**When it fails.** The check protects exactly what it names. Smana pins the README sentence that says which cloud is primary; the commands right below it are still the ones for the other cloud.[^35] mcp_agent_mail_rust's guard covers two files, so its parity ledger still says "34 of 37 tools".[^30] A pin on wording can also hold a reversed decision in place: Runfusion/Fusion's agents re-added a directive the owner had deleted, to satisfy a test ([06](06-decisions-do-not-stick.md) tells this).[^36]
+**When it fails.** The check protects exactly what it names. Smana pins the README sentence that says which cloud is primary; the commands right below it are still the ones for the other cloud.[^35] mcp_agent_mail_rust's guard checks counts in README and AGENTS.md and phrases in six other documents, not the parity ledger, which still says "34 of 37 tools".[^30] A pin on wording can also hold a reversed decision in place: Runfusion/Fusion's agents re-added a directive the owner had deleted, to satisfy a test ([06](06-decisions-do-not-stick.md) tells this).[^36]
 
 ### Check references mechanically
 
@@ -71,15 +71,15 @@ The families run from making a claim impossible to get wrong, through catching i
 
 **Over time.** Mostly kept. **Cost.** Low compared with claim tests.
 
-**When it fails.** References written as bare text are invisible to it: storytold/craft-contrib's RFCs cite deleted RFCs by name, and "a relative-link check found no broken file links: the references are bare text, not links".[^38] References outside the checked tree drift, as in rue.
+**When it fails.** References written as bare text are invisible to it: storytold/craft-contrib's RFCs cite deleted RFCs by name; a relative-link check finds no broken file links because the references are bare text, not links.[^38] References outside the checked tree, or to sections rather than files, drift, as in rue.
 
 ### Update the documents in the same change
 
 **The idea.** The change that alters behaviour also updates what it makes wrong, by a written rule, a checklist item, or a documentation step in the pipeline.
 
-**How it looks.** PIsberg/llm-fw: "Update the docs the change makes wrong, in the same change."[^39] uzh-bf/klicker-uzh: "A PR updates the affected pages in `docs/` and relevant skills ... **in the same PR** ... When documentation or skills disagree with reality, reality wins."[^40] kunchenguid/firstmate runs an automated documentation step on every pull request: 1,572 `no-mistakes(document)` commit lines.[^41]
+**How it looks.** PIsberg/llm-fw: "Update the docs the change makes wrong, in the same change."[^39] uzh-bf/klicker-uzh: "A PR updates the affected pages in `docs/` and relevant skills ... **in the same PR** ... When documentation or skills disagree with reality, reality wins and the guidance gets fixed."[^40] kunchenguid/firstmate runs an automated documentation step on every pull request: 1,572 `no-mistakes(document)` commit lines.[^41]
 
-**Over time.** Narrowed where it cost most. kunchenguid/no-mistakes cut its wording after it "caused doc commits in 90 of 121 audited PRs" (2026-07-10).[^42] storytold/wordcraft dropped "Every PR updates the progress docs and bumps their status lines" on 2026-11-20, after that rule had caused conflicts and duplicated lines in shared status files.[^43] Packaged methods prescribe the same step; adopters mostly skip it and repair drift with later sweeps ([16](16-packaged-methods-and-practice.md)).[^44]
+**Over time.** Narrowed where it cost most. kunchenguid/no-mistakes cut its wording after it "caused doc commits in 90 of 121 audited PRs" (2026-07-10).[^42] storytold/wordcraft dropped its rule "When work lands, update the gap, the parity doc and the progress log, and bump each touched doc's status line and revision history" on 2026-11-20, after that rule had caused conflicts and duplicated lines in shared status files.[^43] Packaged methods prescribe the same step; adopters mostly skip it and repair drift with later sweeps ([16](16-packaged-methods-and-practice.md)).[^44]
 
 **Cost.** Documents become the most-edited files: 37% of firstmate's commits touch `docs/configuration.md`.[^41]
 
@@ -97,7 +97,7 @@ The families run from making a claim impossible to get wrong, through catching i
 
 **When it fails.** When the writer forgets the rule, and for measured results, which need a date. Unchecked comments drift like prose.
 
-Line numbers split repositories. climate-federation/legoESM re-checks every `file:line` citation, at the cost of 356 re-anchor commits;[^47] Escherbridge/fractalengine's anchors drifted within six days of a pass marked "re-verified".[^48] goread2 and sirixdb/sirix forbid line numbers and cite files and symbols, and seLe4n removed "511 stale source line-citations".[^21][^49][^50] No repository compares the two.
+Line numbers split repositories. climate-federation/legoESM re-checks every `file:line` citation in its fidelity receipts, at the cost of 356 re-anchor commits;[^47] Escherbridge/fractalengine's anchors drifted within six days of a pass marked "re-verified".[^48] goread2 and sirixdb/sirix forbid line numbers and cite files and symbols, and seLe4n removed "511 stale source line-citations".[^21][^49][^50] No repository compares the two.
 
 ### Reduce copies to one source
 
@@ -105,7 +105,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 
 **How it looks.** mcp_agent_mail_rust has 14 pairs of root and `docs/` files; 8 differ.[^51] seLe4n tried a byte mirror, a mirror gate, a symlink (it broke under `core.symlinks=false`) and a generated copy before making AGENTS.md a static pointer on 2026-10-04.[^52] rvdbreemen/OTGW-firmware keeps one shared block in three instruction files and fails a test if they differ.[^53] In the-anchor, a threshold copied into CLAUDE.md went stale and "two separate audits took the stale figure from here as authoritative" ([06](06-decisions-do-not-stick.md)).[^54]
 
-**Over time.** Repositories with two instruction files tended to end with one: seLe4n's pointer, and TeFuirnever/Murmur's merge of two files that "had drifted in both directions".[^55] **Cost.** Low for pointers. Copies checked by hash need an update in every repository, and storytold's promised update runs "show no sign of having run".[^56]
+**Over time.** Repositories with two instruction files tended to end with one: seLe4n's pointer, and TeFuirnever/Murmur's merge of two files that "had drifted in both directions".[^55] **Cost.** Low for pointers. Copies checked by hash need an update in every repository, and storytold's promised update runs show no sign of having run.[^56]
 
 **When it fails.** A check that detects edits does not detect staleness: storytold's hash check accepts any past version, and 0 of 36 copies match the current standard ([17](17-alone-or-in-a-team.md)).[^57] Translations cannot be collapsed (craft-anything's three translations above).
 
@@ -113,29 +113,29 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 
 **The idea.** Give every document a kind ([I5](01-underlying-ideas.md)). A **current document** describes the present and needs an owner or a check. A **record** (plan, spec, audit, handoff, decision record) was true on its date; it carries that date or commit so nobody reads it as current. Some projects also stamp current pages "last reviewed".
 
-**How it looks.** graphty-org/graphty-monorepo put "Status: historical record" banners on 57 design files instead of moving them, "so no link breaks"; its design index says "read it for history, never as a description of current code".[^58] firstmate's verification records must "Include the date, version, exact commands run, and exact output".[^59] Smana's plans are "**not** updated when the repository moves around it".[^60]
+**How it looks.** graphty-org/graphty-monorepo put historical-record banners on 56 design files instead of moving them, "so no link breaks"; its design index says "read it for history, never as a description of current code".[^58] firstmate's verification records must "Include the date, version, exact commands run, and exact output".[^59] Smana's plans are "**not** updated when the repository moves around it".[^60]
 
 **Over time.** Banners were kept where used. Date stamps without a reader decayed: 66 of Smana's 108 stamped pages are still dated 2026-08, and "No script reads the field except the footer template".[^61] Self-written headers lie: Nomi's architecture page says it was last checked on 2026-09-26, and it anchors to a file deleted on 2026-09-08.[^62]
 
 **Cost.** Banners and stamps accrete: wordcraft's ROADMAP carries six "Last reviewed" lines, each "Change:" field a "previously … previously …" chain.[^63]
 
-**When it fails.** Unmarked records sitting among current documents still read as current. A memory bank still says a pull request is pending months after it merged;[^64] 15 per-app migration plans in storytold say work "remains open" on finished migrations;[^65] decision records stay "Accepted" for removed features.[^66] Declaring records historical also strands the follow-ups written in them (planner: 405 follow-ups, 15 marked; [03](03-deferred-things-vanish.md)).[^67] A stamp holds only when it is tied to the source it describes and something reads it.
+**When it fails.** Unmarked records sitting among current documents still read as current. A memory bank still says a pull request is pending months after it merged;[^64] 15 per-app migration plans in storytold say work "remains open" on finished migrations;[^65] decision records stay "Accepted" for removed features.[^66] Declaring records historical also strands the follow-ups written in them (planner: 447 follow-ups in 151 frozen plans, at most 10 marked; [03](03-deferred-things-vanish.md)).[^67] A stamp holds only when it is tied to the source it describes and something reads it.
 
 ### Declare which source wins, and verify live
 
 **The idea.** Accept that some text will be stale, say which source wins (usually the code), and tell agents to check the live system before acting.
 
-**How it looks.** bulletbiter99/air-action-sports: "Re-read `/api/sites` and `/api/events` live rather than trusting any doc, including this one."[^68] erpvarsha-star/forge-os-trial: "Verify live, never recite."[^69] OTGW's shared block says CLAUDE.md wins, and the older AGENTS.md and Copilot files were left stale behind that clause.[^70]
+**How it looks.** bulletbiter99/air-action-sports: "Always re-read `/api/sites` and `/api/events` live rather than trusting any doc, including this one."[^68] erpvarsha-star/forge-os-trial: "Verify live, never recite."[^69] OTGW's shared block says CLAUDE.md wins, and the older AGENTS.md and Copilot files were left stale behind that clause.[^70]
 
 **Over time.** Kept everywhere it was seen; it needs no upkeep. **Cost.** Stale text stays loaded into every session.
 
-**When it fails.** When the precedence points at the stale side. In spec-kitty, since 2026-11-01 "the charter is the stale one, and its precedence rule ('the charter wins') points agents at the stale text".[^71] And when the stale file is the one read first: graphty's agents "followed whichever they read".[^19]
+**When it fails.** When the precedence points at the stale side. In spec-kitty, since 2026-11-01 the charter is the stale side on branch protection, and AGENTS.md's precedence rule ("If the charter and this file ever disagree, the charter wins") points agents at it.[^71] And when the stale file is the one read first: graphty's agents "followed whichever they read".[^19]
 
 ### Label aspirations apart from facts
 
 **The idea.** Let instruction files and READMEs state only what exists and works, and mark plans, goals and unenforced rules as such. Inferred: false claims that something is enforced do the most damage, because a reader who believes "CI checks this" stops checking; no repository measures that damage.
 
-**How it looks.** wdcossey/Avonic, rule 7: "This file is ground truth. If it says something exists, it exists and works. Aspirations go in `docs/ROADMAP.md`."[^72] jlevy/squares tags every rule `[checked]` or `[convention]` and lists "What the Gate Actually Enforces".[^73] Dicklesworthstone/beads_viewer marks README claims ahead of their code and has a test that fails if any marker remains.[^74]
+**How it looks.** wdcossey/Avonic, rule 7: "This file is ground truth. If it says something exists, it exists and works. Aspirations go in `docs/ROADMAP.md`."[^72] jlevy/squares tags every rule `[checked]` or `[convention]` and lists "What the Gate Actually Enforces".[^73] Dicklesworthstone/beads_viewer tagged README sentences that described unshipped behaviour with a `bv:pending` marker in a 2026-09-01 reality check; all were resolved, and a test now fails if any marker remains.[^74]
 
 **Cost.** Low. **Over time.** Kept where seen.
 
@@ -151,11 +151,11 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 
 **Cost.** Large single changes and many issues to triage.
 
-**When it fails.** The code moves on: Murmur's roadmap was right on the audit date and stale three weeks later.[^6] Passes can also write new errors. forge-os-trial ran passes on six dates between 2026-11-10 and 2026-12-09. The 2026-12-06 pass "cross-checked every 'NOT done' / '🔴' / '⏳' flag" and listed a bug as "correctly still open" whose fix had landed on 2026-11-21. The evidence reader's conclusion: "the passes themselves introduce new stale claims".[^79] A verified single-author study found one model audit caught 49.6% of known drift, and planted semantic and temporal errors only 33% of the time.[^80]
+**When it fails.** The code moves on: Murmur's roadmap was right on the audit date and stale within weeks.[^6] Passes can also write new errors. forge-os-trial ran passes on six dates between 2026-11-10 and 2026-12-09. The 2026-12-06 pass "cross-checked every 'NOT done' / '🔴' / '⏳' flag" and listed a bug as "correctly still open" whose fix had landed on 2026-11-21. The evidence reader's conclusion: "the passes themselves introduce new stale claims".[^79] A verified single-author study found one model audit caught 49.6% of known drift, and planted semantic and temporal errors only 33% of the time.[^80]
 
 ## Where the evidence disagrees or is thin
 
-**Should documentation be tested at all?** seLe4n concluded "Tests are for code, not documentation", although two remaining checks still read README files and a docs register.[^32] Nomi's demoted gates "结构上拦不住任何生产 bug" ("structurally cannot stop any production bug").[^33] firstmate deleted tests pinning instruction text after two weeks.[^81] MrLesk/Backlog.md: "do not freeze incidental wording".[^82] On the other side, spec-kitty, beads_viewer, Smana, zudo-doc, mcp_agent_mail_rust and the-anchor kept adding doc tests,[^83] and rakazo shows drift arriving within minutes once a check became a report. This is the "more gates or fewer" tension from [01](01-underlying-ideas.md): across the guide, the cuts that held kept checks that execute the product and dropped checks of paperwork, and documentation checks are mostly the second kind. Murmur states the counter-position: "门禁只增不减,除非有记录在案的替代方案" (gates only increase, unless a recorded replacement exists).[^84] Inferred: both sides report real costs, and the disagreement is about which claims are worth a check, not about whether unchecked claims drift.
+**Should documentation be tested at all?** seLe4n concluded "Tests are for code, not documentation", although two remaining checks still read README files and a docs register.[^32] Nomi's demoted gates "结构上拦不住任何生产 bug" ("structurally cannot stop any production bug").[^33] firstmate deleted tests pinning instruction text after two weeks.[^81] MrLesk/Backlog.md: "do not freeze incidental wording".[^82] On the other side, spec-kitty, Smana, zudo-doc, the-anchor and the Dicklesworthstone repositories beads_viewer and mcp_agent_mail_rust (one owner) kept adding doc tests,[^83] and rakazo shows drift arriving within minutes once a check became a report. This is the "more gates or fewer" tension from [01](01-underlying-ideas.md): across the guide, the cuts that held kept checks that execute the product and dropped checks of paperwork, and documentation checks are mostly the second kind. Murmur states the counter-position: "门禁只增不减,除非有记录在案的替代方案" (gates only increase, unless a recorded replacement exists).[^84] Inferred: both sides report real costs, and the disagreement is about which claims are worth a check, not about whether unchecked claims drift.
 
 **Do model audits help, and are their verdicts stable?** zudo-doc, graphty and goread2 report that audits found real drift; forge-os-trial's passes introduced new stale claims; one study measured 49.6% recall. [14](14-from-wishes-to-checklists.md) owns this disagreement.
 
@@ -163,7 +163,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 
 **Line anchors or symbols**, and **how much same-change documentation**: both open, with no comparison.
 
-**Rates.** The verified study found 2.2% of path claims in context files were real errors. A second study, abstract only and not checked, reports stale code references in 23.0% of 356 repositories; the two count different units.[^15][^89] Readers here checked claims chosen for being checkable, so this sample gives no rate.
+**Rates.** The verified study found 2.2% of path claims in context files were real errors. A second study reports stale code-element references in 23.0% of 356 repositories, and in 1.27% of the references it could trace; the two count different units.[^15][^89] Readers here checked claims chosen for being checkable, so this sample gives no rate.
 
 **Thin.** About ten repositories tie a stale document to agent behaviour or a near miss; none measures how often drift causes a defect. Costs of checks were measured in only a few places (Nomi's 28% of red CI, no-mistakes' 90 of 121 pull requests). Most checks date from 2026, so whether they survive is unknown. Only rue compiles and runs its tutorial examples, too little to judge executable documentation.[^90]
 
@@ -239,10 +239,10 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^3]: peterjpitcher/the-anchor-management-tools, `CLAUDE.md` l.67 at `65bafddf7`, after PR #460 (`80af75c56`); see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
 [^4]: exponential-im/exponential, `CLAUDE.md` lines 10-11 at `6f1dbbb9`; see [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md).
 [^5]: storytold/vectorcraft, `AGENTS.md`@`8ae1f7dae6`; removed in `f363f0a3e0`; see [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md).
-[^6]: TeFuirnever/Murmur, `README.md@f742a1d:281-287`; `docs/research/readme-end-to-end-audit-2026-09-07.md` line 24; see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
+[^6]: TeFuirnever/Murmur, `README.md@f742a1d:281-287`; `docs/research/readme-end-to-end-audit-2026-09-07.md` line 24; `CHANGELOG.md@f742a1d:19` and `:39`, PR #321; see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
 [^7]: jeffreyp/goread2, gr-has0, gr-has0.6, gr-has0.19; `637400c6`; see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
 [^8]: youngbryan97/aura, `README.md` line 709 at `90ccd8a7e`, introduced in `af3f70f74` (2026-09-17); see [evidence/youngbryan97-aura.md](../evidence/youngbryan97-aura.md).
-[^9]: smsharma/clax, Issue #1 and PR #4; `CLAUDE.md` lines 496 and 516 at `59196ba9cc01b09d6d3dd20c9a88004724e0c565`; see [evidence/smsharma-clax.md](../evidence/smsharma-clax.md).
+[^9]: smsharma/clax, Issue #1 and PR #4; `CLAUDE.md` lines 496 and 516 and `DESIGN.md` lines 159, 762 and 1761 at `59196ba9cc01b09d6d3dd20c9a88004724e0c565`; see [evidence/smsharma-clax.md](../evidence/smsharma-clax.md).
 [^10]: jasperfordesq-ai/Project-NEXUS, `AGENTS.md` lines 682–686 at `7c62a34dc`; see [evidence/jasperfordesq-ai-Project-NEXUS.md](../evidence/jasperfordesq-ai-Project-NEXUS.md).
 [^11]: bulletbiter99/air-action-sports, `cb19c27` (#402); see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
 [^12]: storytold/craft-common-actions, `1f36214` (#417); `README.md` lines 1500-1513 at `18fba6c22626f6eab1745e9059375e57a446eb45`; see [evidence/storytold-craft-common-actions.md](../evidence/storytold-craft-common-actions.md).
@@ -254,7 +254,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^18]: rue-language/rue, `crates/rue-spec/README.md:5`, `docs/designs/README.md:97` and `.claude/skills/integrate-worker/SKILL.md:63` at `c07cbdf7480ab230f7a8c57fbb70bcf9e41e527e`; `validate-doc-links.py` (`91a1d392b`); see [evidence/rue-language-rue.md](../evidence/rue-language-rue.md).
 [^19]: graphty-org/graphty-monorepo, https://github.com/graphty-org/graphty-monorepo/issues/3304; https://github.com/graphty-org/graphty-monorepo/pull/5394; `82a78cdb6e`; see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md).
 [^20]: jasperfordesq-ai/Project-NEXUS, `scripts/check-docs-hygiene.mjs` lines 482–487 at `7c62a34dc`; see [evidence/jasperfordesq-ai-Project-NEXUS.md](../evidence/jasperfordesq-ai-Project-NEXUS.md).
-[^21]: jeffreyp/goread2, link check `3bd5eaf7`; `scripts/check-docs-style.js` (`6b839475`) lines 30-37 and `CONTRIBUTING.md` line 145 at `ed05c73c5d31f778ee4d6a744a610eeb80ed66f6`; see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
+[^21]: jeffreyp/goread2, link check `3bd5eaf7`; `scripts/check-docs-style.js` (`6b839475`) lines 30-37 and `CONTRIBUTING.md` line 100 at `ed05c73c5d31f778ee4d6a744a610eeb80ed66f6`; see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
 [^22]: Smana/cloud-native-ref, `ede4d879c` (#2790); see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
 [^23]: peterjpitcher/the-anchor-management-tools, `docs/standards/` (`088592123`) and `tests/guards/status-map-docs.test.ts` l.5-9 at `65bafddf7`; see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
 [^24]: storytold/craft-anything, `README.md` line 191 and `docs/tools.md` line 5 at `e07ce7d0`; `87174476`; see [evidence/storytold-craft-anything.md](../evidence/storytold-craft-anything.md).
@@ -265,7 +265,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^29]: Smana/cloud-native-ref, `.doc-claims.yaml` lines 3-7 at `47d1eaa29`; `a56712cf0`; see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
 [^30]: Dicklesworthstone/mcp_agent_mail_rust, `crates/mcp-agent-mail-conformance/tests/doc_consistency.rs` (`89eee42d`, lines 8-16) and `FEATURE_PARITY.md` at `5ba7865e268c9cde29a5659b0c85c564a34d476e`; fixes such as `9f264c3e`; see [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md).
 [^31]: spec-kitty/spec-kitty, `tests/architectural/test_status_path_ordering_claims.py` at `e596bfd7f7`; see [evidence/spec-kitty-spec-kitty.md](../evidence/spec-kitty-spec-kitty.md).
-[^32]: hatter6822/seLe4n, `c53e1356c`, `6630c7d44`, `852f56cb1`; `scripts/version_locations.sh` lines 90–140 at `8afa66a53`; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
+[^32]: hatter6822/seLe4n, `c53e1356c`, `6630c7d44`, `852f56cb1`; `scripts/version_locations.sh` lines 90–140 and `check_identifier_naming.py` (`REGISTRY_REL`, line 211) at `8afa66a53`; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
 [^33]: aqm857886159/Nomi, `3bf56a2bd`; `docs-autosync.yml`@af44312 header; https://github.com/aqm857886159/Nomi/pull/1421; see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).
 [^34]: elie222/rakazo, `130397e50` (#7246), `4ea1ebf1e` (#8314), `c866e5fdd`, `863eb7466`; see [evidence/elie222-rakazo.md](../evidence/elie222-rakazo.md).
 [^35]: Smana/cloud-native-ref, `760c282c1`; README@47d1eaa29:50-53; see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
@@ -275,7 +275,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^39]: PIsberg/llm-fw, `CLAUDE.md` at `c50382bd`; see [evidence/PIsberg-llm-fw.md](../evidence/PIsberg-llm-fw.md).
 [^40]: uzh-bf/klicker-uzh, `klicker-wiki-maintenance/SKILL.md` at `46e389708ae22b8ae1a0792eba17f100b80a28a4`; see [evidence/uzh-bf-klicker-uzh.md](../evidence/uzh-bf-klicker-uzh.md).
 [^41]: kunchenguid/firstmate, history at `b9f97fa549a25a293ad1339a3ca7db7fad57734b`; see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
-[^42]: kunchenguid/no-mistakes, `.agents/skills/documentation-guidance/SKILL.md` line 23; `48bd29f6` (#444); see [evidence/kunchenguid-no-mistakes.md](../evidence/kunchenguid-no-mistakes.md).
+[^42]: kunchenguid/no-mistakes, `.agents/skills/documentation-guidance/SKILL.md` line 26; `48bd29f6` (#444); see [evidence/kunchenguid-no-mistakes.md](../evidence/kunchenguid-no-mistakes.md).
 [^43]: storytold/wordcraft, `49171f117` (2026-11-20); see [evidence/storytold-wordcraft.md](../evidence/storytold-wordcraft.md).
 [^44]: Conductor adopters cocoon `2fa2fb18`, FreeXmlToolkit `703253e1`, malgo `7c79dd5b`; see [evidence/methods/conductor.md](../evidence/methods/conductor.md).
 [^45]: peterjpitcher/the-anchor-management-tools, `eef968ec0` (2026-11-06); `docs/agent-reference.md` at `65bafddf7`; see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
@@ -285,7 +285,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^49]: sirixdb/sirix, the CONV conventions file at `9ec118beb`; see [evidence/sirixdb-sirix.md](../evidence/sirixdb-sirix.md).
 [^50]: hatter6822/seLe4n, `d8cfe100f`; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
 [^51]: Dicklesworthstone/mcp_agent_mail_rust, `b14cd11a`, pairs compared at `5ba7865e268c9cde29a5659b0c85c564a34d476e`; see [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md).
-[^52]: hatter6822/seLe4n, `c8fddfe7e`, `155162a6b`, `5ab2d4153` (PR #906); see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
+[^52]: hatter6822/seLe4n, `c8fddfe7e`, `f921d69d9`, `68eff0348`, `155162a6b`, `5ab2d4153` (PR #906); see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
 [^53]: rvdbreemen/OTGW-firmware, `tests/test_agent_core_block.py`, `e333e6f8`; see [evidence/rvdbreemen-OTGW-firmware.md](../evidence/rvdbreemen-OTGW-firmware.md).
 [^54]: peterjpitcher/the-anchor-management-tools, `fd4a8be6a`; see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
 [^55]: TeFuirnever/Murmur, `73f13b0` (#428, 2026-09-26); see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
@@ -300,7 +300,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^64]: Memory bank method, adopter msitarzewski/brew-browser, `activeContext.md` and `140a8ce`; see [evidence/methods/memory-bank.md](../evidence/methods/memory-bank.md).
 [^65]: storytold organisation, `docs/egui-037-migration-plan.md` (filmcraft lines 3-12); see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md).
 [^66]: TeFuirnever/Murmur, `docs/adr/007-fts5-search.md@f742a1d` against `src/helpers/database.ts@f742a1d:267`; see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
-[^67]: lraulin/planner, 143 frozen plans at `9f29b44c`; `agent-os/specs/README.md`:76-89; see [evidence/lraulin-planner.md](../evidence/lraulin-planner.md).
+[^67]: lraulin/planner, Follow-ups headings in 151 frozen `agent-os/specs/*/plan.md` at `9f29b44c`; `agent-os/specs/README.md`:76-89; see [evidence/lraulin-planner.md](../evidence/lraulin-planner.md).
 [^68]: bulletbiter99/air-action-sports, `docs/next-session.md` line 82 and `CLAUDE.md` line 40 at `f674074`; see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
 [^69]: erpvarsha-star/forge-os-trial, `CLAUDE.md` L21 at `4561716`; see [evidence/erpvarsha-star-forge-os-trial.md](../evidence/erpvarsha-star-forge-os-trial.md).
 [^70]: rvdbreemen/OTGW-firmware, core block line 15 and `copilot-instructions.md` line 27 at `56548a58`; see [evidence/rvdbreemen-OTGW-firmware.md](../evidence/rvdbreemen-OTGW-firmware.md).
@@ -322,5 +322,5 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 [^86]: tsz-org/tsz, `8491a57d99`; see [evidence/tsz-org-tsz.md](../evidence/tsz-org-tsz.md).
 [^87]: hatter6822/seLe4n, `80b2c2bb5`; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
 [^88]: EmpiricaAI/empirica, `cd7829302`; see [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md).
-[^89]: Study 22, "Context Rot in AI-Assisted Software Development: Repurposing Documentation Consistency for AI Configuration Artifacts", arXiv 2606.09090, abstract only, not checked; see [evidence/literature.md](../evidence/literature.md).
+[^89]: Study 22, "Context Rot in AI-Assisted Software Development: Repurposing Documentation Consistency for AI Configuration Artifacts", arXiv 2606.09090; see [evidence/literature.md](../evidence/literature.md).
 [^90]: rue-language/rue, `96d959127`; see [evidence/rue-language-rue.md](../evidence/rue-language-rue.md).

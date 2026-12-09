@@ -42,9 +42,9 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 | AGENTS.md | `AGENTS.md` | jCodeMunch exploration policy for Codex and other agents | 75 lines; 2 commits | 2026-04-20 | 2026-11-30 | Claude | Rarely |
 | GEMINI.md | `GEMINI.md` | "Passive Observer" rules for Gemini/agy | 22 lines; 6 commits | 2026-06-10 | 2026-10-27 | Claude | Rarely |
 | Handoff log | `HANDOFF.md` | Append-only dated entries: state, incidents, "START HERE", "Decisions for William" | **7,482 lines / 651 KB; 867 commits** | 2026-04-21 `130d5f5` | 2026-12-06 | Claude, required by a pre-commit hook | Appended constantly, never pruned since May |
-| HANDOFF fragments | `handoff.d/` (+README) | One file per PR since 2026-12-06, compiled by `just changelog` | 22 fragments + README | 2026-12-06 (#587) | 2026-12-08 | Claude | New; not yet compiled (see P12) |
+| HANDOFF fragments | `handoff.d/` (+README) | One file per PR since 2026-12-06, compiled by `just changelog` | 21 fragments + README | 2026-12-06 (#587) | 2026-12-08 | Claude | New; not yet compiled (see P12) |
 | Changelog | `CHANGELOG.md` | Dated entries per change | 8,512 lines / 701 KB; 806 commits | 2026-04-23 | 2026-12-08 | Claude, required by a pre-commit hook | Yes |
-| Changelog fragments | `changelog.d/` | As handoff.d | 23 + README | 2026-12-06 | 2026-12-08 | Claude | New |
+| Changelog fragments | `changelog.d/` | As handoff.d | 22 + README | 2026-12-06 | 2026-12-08 | Claude | New |
 | Roadmap | `ROADMAP.md` | In Progress / Planned / "Recently completed" / Completed table | 938 lines / 87 KB; 185 commits | 2026-05-23 `10fe7d0` | 2026-12-03 | Claude | Yes, but its age-out rule is not followed |
 | Research-later list | `docs/research-later.md` | Topics the owner "flagged to look into when there's room" | 66 lines | 2026-10-31 | 2026-11-30 | Claude | Yes |
 | Product brief | `PRODUCT.md` | Core job, users, success measures, non-goals, UI principles, machine-run `verify:` block | 97 lines; 4 commits | 2026-09-18 `1b4d901` | 2026-11-27 | Claude (product-brief skill) | Yes; checked by a gate |
@@ -71,14 +71,14 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 - **Phases.**
   - Apr 20 – May 23: direct commits to main, including 222 auto "chk:" checkpoint commits from a PostToolUse hook (`scripts/win/checkpoint.sh`; last numeric one `d2d8a1a` 2026-05-15).
   - 2026-05-23 to 10-05: GitHub PRs #1–#156, all authored by williamblair333, with "review: none" on every one (`gh-axi pr list`). Bodies are model-written, with summaries, verification tables and test plans (e.g. #108, #130).
-  - 2026-10-04 onward: a private Gitea; merge commits #98–#615. 465 merge commits say "Merge pull request '…'", and 303 are branch-into-branch merges ("Merge main into qf/… (keep both CHANGELOG/HANDOFF entries)").
+  - 2026-10-04 onward: a private Gitea; merge commits #98–#615. 498 merge commits say "Merge pull request '…'" (one per Gitea PR #98–#615). Of the 346 other merge commits, about 300 merge main into a work branch ("Merge main into qf/… (keep both CHANGELOG/HANDOFF entries)"; `git log --merges --format=%s`).
 - **Sizing.** One topic per branch and PR. In December the work is cut into queue items named `qNN` / `AN` / `fN`, with suffixes such as "(q63 item 3)", "(A8 review 2)", "(f10 r2)" in commit subjects (e.g. `81827c6`, `98c17e4`). These ids come from a manager's queue in the gitignored `state/agent-chat/BACKLOG.md` (config/context-pct.json; changelog.d/2026-12-06-handoff-overnight-2.md: "rebuilt decision list from BACKLOG owner:william").
 - **Hand-out.**
   - A "manager" session hands items to "worker sessions". HANDOFF.md@40d52e4 l.134–136: "Quality-framework work run by the manager and worker sessions. 57 of PRs #491–#550 merged" overnight 12-05/06.
   - Delegation to other models is policy. CLAUDE.md l.66–76 says "Default to delegating … research sweeps, first drafts, bulk summaries, file reviews, test writing" to `ask_agy` (Gemini), and "Always use the verifiable-task skill: write the check before handing off".
   - Other projects' sessions use the `requests/inbox/` protocol.
 - **Review.** It is cross-model and in rounds. 51 commits mention Codex: 3 in Oct, 28 in Nov, 20 in Dec (`git log -i --grep=codex`). Examples: `750f419` "agy guard: fix Codex review findings", `bf4b338` "harden install_hooks.py per Codex review", the A8 chain "review" → "review 2" → "final review" → "last fixes". The owner's role is approvals listed in "Decisions for William" (HANDOFF l.240–258) and break-glass merges of protected paths.
-- **Merge.** `scripts/gitea_pr.py` opens and merges. Its gates: the clean-machine gate for install/hook/settings changes, and a runbook gate for new tools (HANDOFF l.28–30, l.296–297). 10 merges carry "Merged-by: gitea_pr.py".
+- **Merge.** `scripts/gitea_pr.py` opens and merges. Its gates: the clean-machine gate for install/hook/settings changes, and a runbook gate for new tools (HANDOFF l.28–30, l.289). 10 merges carry "Merged-by: gitea_pr.py".
 
 **Unit of work 1: the CHANGELOG/HANDOFF conflict problem (2026-12-05 → 12-06).**
 1. Symptom: every PR adds a dated top section to two files, so concurrent worker PRs conflicted "8+ times on 2026-12-05" (.gitattributes@40d52e4 comment).
@@ -86,7 +86,7 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 3. The decision list then records the failure: "7. CHANGELOG/HANDOFF churn: every merge conflicts the next PR's doc tops (Gitea ignores merge=union), costing a refresh and a CI run per PR. Option: per-PR changelog fragments" (HANDOFF l.254).
 4. Queue item A8: `6027988` → `81827c6` (review) → `b1ee3ff` (review 2) → `b1b80b8` → `9d3b6a4` (final review) → `a8980ff` (last fixes), all within 70 minutes on 2026-12-06. Merged as #587 `9e35a8d` (838 lines added: `scripts/doc_fragments.py`, `compile_fragments.py`, 244 test lines).
 5. Follow-up: five open PRs got "docs: move this PR's CHANGELOG/HANDOFF entries into fragments" (`20e80c4`, `03b0acf`, `37892e9`, `cc2d39e`, `8684cd2`). The top HANDOFF entry documents the new rule (HANDOFF l.4–5).
-6. Residue: the union-merge attribute was never reverted (.gitattributes@40d52e4). As of HEAD no `just changelog` compile has run: 22 handoff and 23 changelog fragments sit uncompiled, and each compiled doc has exactly one `fragment:` marker (`grep -c 'fragment:'`).
+6. Residue: the union-merge attribute was never reverted (.gitattributes@40d52e4). As of HEAD no `just changelog` compile has run: 21 handoff and 22 changelog fragments sit uncompiled, and each compiled doc has exactly one `fragment:` marker (`grep -c 'fragment:'`).
 
 **Unit of work 2: the force-reset that "kept eating" commits (GitHub PR #108, 2026-08-14).**
 - Intent: commits from PRs #100–#105 kept disappearing from origin/main.
@@ -111,17 +111,17 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
   - 2026-11-29: 6 done, 7 partial, 7 open.
   - 2026-12-06: 9 done / 11 partial / 0 open / 6 untested.
   - The status was nearly frozen for a month and then moved in a 2-day burst when the quality framework queued work against it. One commit exists only to "sync statuses with today's merges" (`ee53fc3`, PR #516).
-- **Cost.** Statuses change by hand in PRs. The PLAN.md status line is prose and goes stale (it still says "item 5 next" while ROADMAP l.10 says "Items 1-5 done; item 6 … planned" and HANDOFF l.628 says "item 6 step 1 done").
+- **Cost.** Statuses change by hand in PRs. The PLAN.md status line is prose and goes stale (it still says "item 5 next" while ROADMAP l.11 says "Items 1-5 done; item 6 … planned" and HANDOFF l.628 says "item 6 step 1 done").
 - **Where it breaks.** The real queue (BACKLOG.md) is gitignored, so the repository alone can't show the current work list. HANDOFF's "Decisions for William" is rebuilt by hand from it.
 
 ### P2 A fix keeps coming back
 - **What they do.** The "incident-to-control" standard: "Every incident in HANDOFF ends in a regression test or a gate … medicine's M&M rule — an incident is closed by a control, not a lesson" (STANDARDS.md id `incident-to-control`). `bench/incident-controls.md` audited 188 incidents. Its table at HEAD has 101 "none found" (my count: `grep '^| 20' | awk -F'|' '{print $5}' | grep -c 'none found'`). Five rounds of "past-incident regression tests, each red at its pre-fix revision" followed (`6a1e3e3`, `6a47c20`, `9edac1e`, `250de9c`, `1305d91`, 2026-12-06).
 - **Evidence the problem is real.**
   - Force-reset losses recurred five times before a control (PR #108).
-  - `healthcheck.sh` is the file most touched by fix commits (28), then `install.sh` 21 and `grep-guard.sh` 14 (`git log --grep='^fix' --name-only | sort | uniq -c`).
+  - Apart from CHANGELOG.md and HANDOFF.md (about 250 each, touched by nearly every commit), `healthcheck.sh` is the file most touched by fix commits (28); `install.sh` has 21 and `grep-guard.sh` 14 (`git log -i --grep='^fix' --name-only | sort | uniq -c`).
   - 296 of 1,388 non-merge subjects start with "fix".
   - STANDARDS.md cites a DORA-style measure: "30 of 154 merges in October (19%) were fix PRs".
-  - HANDOFF l.22: "the 2026-11-30 incident, still live" (gpu-mode `docker stop ollama`), fixed the same day as q61.
+  - HANDOFF l.24: "the 2026-11-30 incident, still live" (gpu-mode `docker stop ollama`), fixed the same day as q61.
 - **Cost.** A whole audit document plus five test rounds in one day.
 - **Where it breaks.** Counts disagree across documents (see P8). Many incidents (DNS, host restore) can't get a unit test.
 
@@ -170,7 +170,7 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 - **What they do.**
   - Mission with a standing test (README l.12–25).
   - A June "pay-for-itself audit" (PR #38; `scripts/audit/collect_token_cost.py`, `collect_maintenance.py`, `collect_benefits.py`, `build_scorecard.py`). It produced a keep/fix/delete list: "KEEP: jmunch-retrieval (5,300:1 payoff) … FIX: routing-policy (9k tok/session) … D1–D3 deletions signed off" (ROADMAP l.875).
-  - PRODUCT.md with a machine-run `verify:` block and a 900 s clone-to-working target, checked by the first-run gate. HANDOFF l.236 records "the real install.sh in 172 s against a 900 s target".
+  - PRODUCT.md with a machine-run `verify:` block and a 900 s clone-to-working target, checked by the first-run gate. HANDOFF l.238 records "the real install.sh in 172 s against a 900 s target".
   - STANDARDS.md ties every standard to the PRODUCT.md goal.
   - The meta-question rate: the owner's "why didn't you…" questions counted weekly from transcripts (`scripts/meta_questions.py`, "precision 23/27").
 - **Evidence it worked.** mempalace was measured (recall@5 = 0.18, PR #44) and replaced by memweave (PRs #45–#63). ralph got a counter instead of being kept on faith.
@@ -185,7 +185,7 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
   - The briefing skill says "Trust symptoms over HANDOFF when they conflict".
 - **Drift I found myself (at 40d52e4):**
   1. CLAUDE.md l.22–24 says "Every tool, every version-specific caveat … live in docs/ROUTING-REFERENCE.md". But ROUTING-REFERENCE.md has had 3 commits since the 10-04 split, while 22+ post-upgrade syncs edited only CLAUDE.md. Terms in CLAUDE.md that are absent from the reference: `file_import_only`, `identity_conflict`, `repo_visibility`, `semantic_store_mismatch`, "1.108.498" (`grep -c` each: CLAUDE ≥1, REF 0).
-  2. ROADMAP.md l.3 says "Completed items age out after ~4 weeks". It still holds "Recently completed" sections back to 2026-06-13 and a Completed table back to 2026-05-22. Only one large prune happened (`5659635`, 2026-10-22, −122 lines).
+  2. ROADMAP.md l.4 says "Completed items age out after ~4 weeks". It still holds "Recently completed" sections back to 2026-06-13 and a Completed table back to 2026-05-22. Only one large prune happened (`5659635`, 2026-10-22, −122 lines).
   3. PRD.md (last changed 2026-06-13) wants "All seven MCP servers connected"; install.sh registers 10.
   4. CONTRIBUTING.md and docs/SESSION-END.md still say every code commit "must update CHANGELOG.md and HANDOFF.md". Since #587 (12-06) fragments satisfy the gate (`scripts/session-end-check.sh` l.11, l.135); SESSION-END.md doesn't mention fragments (`grep -i fragment` → none).
   5. Incident counts disagree. `bench/incident-controls.md` header and table: 87 controlled / 101 none. STANDARDS.md: "81 with a regression test or gate linked, 107 with a proposed control". HANDOFF l.43: "106 still without one".
@@ -195,14 +195,14 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 
 ### P9 Work is badly sized or handed out
 - **What they do.**
-  - Manager + worker sessions with numbered queue items; one PR per item; PRs stacked and merged in order ("merge this PR after #563", HANDOFF l.43).
+  - Manager + worker sessions with numbered queue items; one PR per item; PRs stacked and merged in order ("merge this PR after #563", HANDOFF l.45).
   - The `requests/inbox` protocol between projects.
   - The `context-pct` hook (12-08) injects "context N%" into every reply, and at 70% asks for session-end + handoff + restart line (handoff.d/2026-12-08-context-pct.md). This bounds work per session.
   - Delegation of bounded subtasks to agy/Gemini or the local model with a `verifiable-task` check.
 - **Evidence of the problem.**
   - Doc-top conflicts between concurrent workers (unit of work 1).
   - The stuck main checkout. HANDOFF l.56–58: "the main checkout sat at #555 from about 04:34 … Hooks and crons ran pre-#557 code for about 2.7 h", fixed by `just sync-main`.
-  - 303 branch-into-branch merge commits, many just "keep both CHANGELOG/HANDOFF entries".
+  - About 300 merge commits that merge main into a work branch; 10 of them say "keep both CHANGELOG/HANDOFF entries".
   - The worktree pile-up needed a dry-run cleanup tool (A3, `c8740eb`).
 - **Cost.** 57 PRs overnight produce a 25-item "Decisions for William" list (HANDOFF l.240–258).
 
@@ -216,11 +216,11 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
   - Planned: a "trusted runner" that posts statuses and runs reviews itself ("Reviews are produced by the runner, never handed in by the agent", PLAN.md Enforcement 6), with agents running as a separate Unix user and bot account that can't merge.
 - **Evidence the distrust is earned.**
   - PLAN.md: "On 2026-12-03 a Claude session did exactly that: it merged PRs #471 and #472 with break-glass as William".
-  - PR #130: the nightly agent "exit 0 was the entire success criterion … printing `evaluation complete` for runs that did nothing".
+  - PR #130: the nightly agent: "Exit 0 was the entire success criterion" … "printing `evaluation complete` for runs that did nothing".
   - PR #144: the gate "caught a false green in my own brief … The test proved its own echo had run".
   - The room-approval injection on 12-08 (P6).
   - STANDARDS: "Red on main from at least 11-04 until #315 with no alert, because merges happen on Gitea, which shows no CI result".
-  - Guards themselves are benched: "surface-write-guard is 72% false on real fires" (HANDOFF l.251).
+  - Guards themselves are benched: "surface-write-guard is 72% false on real fires" (HANDOFF l.250).
 - **Cost.** Very high machinery cost: about 37 hook files, about 190 scripts, a 1,789-line healthcheck, and benches. The plan's own budget is "framework maintenance under 1 hour per week" (PLAN.md thresholds).
 
 ### P11 Overwhelm over time
@@ -244,7 +244,7 @@ Sizes are at HEAD. "Commits" counts `git log --follow` touches.
 - **Evidence.**
   - HANDOFF.md grew 337 → 7,482 lines and CHANGELOG 80 → 8,512 lines, with no archive. The archive proposal (2026-10-03 analysis finding 5.1, at "327 KB") was not adopted; the file is now 651 KB.
   - 27 superpowers spec/plan files are write-once, and none has been updated after creation (each has a single date in `git log`).
-  - Since 12-06 HANDOFF state is split across `HANDOFF.md` and 22 uncompiled `handoff.d/` fragments.
+  - Since 12-06 HANDOFF state is split across `HANDOFF.md` and 21 uncompiled `handoff.d/` fragments.
 - **Cost.** Agents must sweep by regex (`waiting_sweep.py`).
 
 ### Other: credential and approval separation between agent and owner
@@ -258,8 +258,8 @@ Found, in several layers, and the newest is the strongest match.
 1. **README Mission + standing test** (2026-06, PR #37) → **pay-for-itself audit** (PR #38, 2026-06-11). Deterministic collectors score each component and produce a keep/fix/delete scorecard, written into ROADMAP. It worked: mempalace was decommissioned (PRs #50–#63) and deletions D1/D2 executed. It was run once. I found no second scorecard run in the history.
 2. **PRODUCT.md** (2026-09-18) holds the core job, success measures, non-goals and a machine-run `verify:` block. The first-run gate checks the brief against the README ("The first-run gate fails if the two differ") and against a clean container. It worked to the point of catching a false green in its own author's brief (PR #144).
 3. **STANDARDS.md** (2026-10-31) is the closest match to the hypothesis. High-level wishes, framed as "what a platform/SRE, LLM-eval, release and security engineer would already have", become 20 ranked standards. Each has `bar`, `why`, `status`, and an `evidence` path that a script verifies exists. A SessionStart hook prints the gaps in every session. There are also 6 "ideas" with explicit `test:` and `kill:` criteria.
-   - Over time: 1/21 done at creation, 9/20 done and 0 open by 2026-12-06.
-   - Most movement came when the quality-framework manager queued work per standard, with a "STANDARDS partials, the gap to 'done' for each (q17)" HANDOFF entry (l.299–307).
+   - Over time: 1 of 17 standards done at creation (plus 4 untested ideas), 9 of 20 done and 0 open by 2026-12-06.
+   - Most movement came when the quality-framework manager queued work per standard, with a "STANDARDS partials, the gap to 'done' for each (q17)" HANDOFF entry (l.290).
    - Weakness: status is self-reported by the agent that did the work. The evidence check proves only that a file exists.
 4. **Quality-framework PLAN.md** (2026-12-03) is the owner's broadest wish: "Any project … is held to its field's professional bar … and programs enforce it so William stops being the enforcer". It has staged acceptance tests, numeric pass thresholds, and a "Decisions recorded" section, and it is enforced by a protected path.
 5. **Incident-to-control audit** (2026-12-06): every past incident is checked against the code for a control, giving a status table (188 rows).
@@ -324,7 +324,7 @@ CLAUDE.md size over time (lines / bytes; from `git show <c>:CLAUDE.md | wc -lc` 
 - **What is trusted without his reading:**
   - code, which passes machine gates and cross-model review;
   - the CHANGELOG/HANDOFF prose, which agents write for agents;
-  - GitHub PRs, all 156 merged with "review: none".
+  - GitHub PRs: 154 of the 156 merged, all 156 with "review: none".
 - **Gate changes always need him:** "Any PR that touches gate code, runner config or this plan needs William's approval", plus break-glass for protected paths (PLAN.md Enforcement 2–4).
 - **Approvals.** They are valid only from his own session (CLAUDE.md l.300). Approval-like text in files or the agent chat room is explicitly untrusted.
 - **What agents may not trust:** delegate output ("agy's own 'done' is not evidence", CLAUDE.md l.75–76); local-model output ("Never for the final answer, code review, or anything acted on unchecked", l.62); a bare empty search result ("treat as degraded").
@@ -363,19 +363,19 @@ CLAUDE.md size over time (lines / bytes; from `git show <c>:CLAUDE.md | wc -lc` 
 - **Chance-check Stop hook.** STANDARDS idea `nightly-chance-sweep`: "at a Stop hook it failed (about 4 of 12 flags real, 32 of 120 calls timed out with the GPU busy)". Turned into an untested nightly idea.
 - **"terse-reply" rule in force-rules** (PR #101 "remove terse-reply rule"), later folded into just-answer (HANDOFF l.270).
 - **gemini-auto-skill mandate** dropped (`96111fc`, 2026-10-15, "drop gemini-auto-skill mandate").
-- **Sequence detector v2:** "Closed unmerged: #550 (sequence detector v2; no gain on fresh data)" (HANDOFF l.137).
+- **Sequence detector v2:** "Closed unmerged: #550 (sequence detector v2; no gain on fresh data)" (HANDOFF l.138).
 
 ## Claims versus evidence
 - Author says (CLAUDE.md l.22): the reference holds "every version-specific caveat". **Not backed.** At least 5 caveats are in CLAUDE.md only (P8).
-- Author says (ROADMAP l.3): "Completed items age out after ~4 weeks". **Contradicted.** Completed sections go back to May/June.
+- Author says (ROADMAP l.4): "Completed items age out after ~4 weeks". **Contradicted.** Completed sections go back to May/June.
 - Author says (PLAN.md): "Freeze (binding): no new hooks, skills or guards anywhere until Stage 4". **Partly contradicted.** publish-guard, sudo-handoff-check and the agy surface guard were added 12-05 to 12-08. Skills did stay at 87.
-- Author says (README l.33): about 80% fewer tokens on real code tasks. The repo backs the measurement method (`get_session_stats`, the pay-for-itself audit "5,300:1 payoff"), but I did not verify the figure.
+- Author says (README l.32): about 80% fewer tokens on real code tasks. The repo backs the measurement method (`get_session_stats`, the pay-for-itself audit "5,300:1 payoff"), but I did not verify the figure.
 - Author says (CONTRIBUTING.md): "open a pull request so others can review your changes". The 156 GitHub PRs show no reviews. Review happens through other models, as recorded in commit messages.
 - Author says (STANDARDS `secrets-out-of-tree`: done): CI runs `just leak-scan` in jscrub-audit. Backed by `d450a54` "ci: run the tracked-files credential scan in the jscrub-audit job", merged by break-glass.
 - Scout notes said "PR #400 (merge 9cfdc00a, 2026-11-25)". Verified: `9cfdc00` 2026-11-25. The notes said "84 commits on CLAUDE.md"; I count 83 with `git log --follow`. The notes said "49 of latest 100 commits carry trailers". Latest-100 includes merges; across all non-merges the share is 80%.
 
 ## Costs, limits, and what does not transfer
-- **Who it suits.** A single power user running many agent sessions unattended across several hosts and projects, who is willing to have agents build and maintain an enforcement apparatus about as large as the product: about 37 hook files, about 190 scripts, a 1,789-line healthcheck, benches and gates. The owner pays in attention through approvals lists and break-glass, and in churn: 971 merge commits, 303 of them branch syncs, and four commits just to fit CLAUDE.md under a cap.
+- **Who it suits.** A single power user running many agent sessions unattended across several hosts and projects, who is willing to have agents build and maintain an enforcement apparatus about as large as the product: about 37 hook files, about 190 scripts, a 1,789-line healthcheck, benches and gates. The owner pays in attention through approvals lists and break-glass, and in churn: 971 merge commits, about 300 of them branch syncs, and four commits just to fit CLAUDE.md under a cap.
 - **What transfers:**
   - the STANDARDS YAML with evidence paths checked by script and surfaced at session start;
   - the instruction-size cap as a test;

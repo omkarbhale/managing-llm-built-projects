@@ -312,7 +312,7 @@ Evidence of strain:
   - 2026-11: 14 of 97 (14%)
   - 2026-12: 2 of 45 (4%)
 - Design links: 12%, 22%, 10%, 4%, 0%. Average body length fell from 3,748 to 439 characters.
-- Inferred: much of this is a change in work mix (95 of 142 owner PRs since November mention a pin, `ai-native-ref` or `maku`), not only fatigue.
+- Inferred: much of this is a change in work mix (95 of 142 owner PRs opened since November have a title that mentions a pin, `ai-native-ref` or `maku`), not only fatigue.
 
 ### P12 Document sprawl
 

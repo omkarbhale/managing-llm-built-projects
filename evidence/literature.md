@@ -7,8 +7,9 @@ This file lists published studies (arXiv preprints, conference papers and measur
 - **Identity.** For each arXiv identifier I fetched `https://arxiv.org/abs/<id>` with `curl -sL` into a scratch folder. I read the title, authors, version history and comments from the page's `citation_*` meta tags and its submission-history block. Venue is given only where the arXiv comments field or the paper names one.
 - **Full text.** I fetched `https://arxiv.org/html/<id>` and turned it into plain text with a small HTML-to-text script (Python standard-library `html.parser`, run with `-I`, kept outside the download folder). I then read the relevant sections and searched them with `grep`.
   - **Read in substantial part:** 2608.11095, 2602.11988, 2511.12884, 2611.29916, 2610.32578, 2608.25202, 2610.04832, 2604.00917, 2605.22534, 2608.04661, 2610.31715, 2611.05094, 2602.20478.
-  - **Targeted searches of the full text:** 2510.21413, 2509.14744, 2602.14690, 2512.18925, 2608.10622, 2509.14745, 2601.20106, 2602.02345, 2601.18341, 2602.09185, 2606.25257, 2611.10058.
-  - **Abstract only** (marked "abstract only" below): 2606.12231, 2606.15828, 2601.20404, 2605.10039, 2603.00822, 2607.27250, 2606.13449, 2606.09090, 2611.15436, 2610.21144, 2511.04427, 2604.25850.
+  - **Targeted searches of the full text:** 2510.21413, 2509.14744, 2602.14690, 2512.18925, 2608.10622, 2509.14745, 2601.20106, 2602.02345, 2601.18341, 2602.09185, 2606.25257, 2611.10058, 2606.09090.
+  - **Abstract only** (marked "abstract only" below): 2606.12231, 2606.15828, 2601.20404, 2605.10039, 2603.00822, 2607.27250, 2606.13449, 2611.15436, 2610.21144, 2511.04427, 2604.25850. Of these, 2605.10039 and 2610.21144 have no HTML version on arXiv.
+- **Second check (audit), 2026-12-09.** Every entry was re-checked against a fresh fetch of its abstract page (title, authors, dates, comments and journal reference) and, where arXiv serves one, its HTML full text. Corrections from that pass are folded into the entries below; none changed an identifier, title or author list. The practitioner post's four quotes and the three yubarta commits were re-checked the same way.
 - **Finding more studies.** I followed the reference lists of the verified papers (mainly 2610.32578 and 2611.29916). I also queried the arXiv API (`export.arxiv.org/api/query?search_query=all:"spec-driven"` and `au:Zarzycki`) and ran web searches on plan files, context rot, and review of agent pull requests. I verified every paper I added on its arXiv page.
 - **Practitioner write-ups.** I read the yubarta author's blog post in full. I checked the commits it relies on with read-only `gh api repos/dfrojas/yubarta/commits/<sha>`. The Beads post could not be retrieved (see Not verified).
 - **Caveats.**
@@ -44,7 +45,8 @@ This file lists published studies (arXiv preprints, conference papers and measur
 - **Recorded reasons.** "Recorded latent reasoning predicts fewer rewrites: only 0.9% of instructions record it, yet files that do are rewritten 33% less often."
 - **Comments in controlled worlds.** In synthetic Inverse-IFEval worlds over 51 steps, comments that record the reason remove 99.3% of excess size (+211.3% down to +1.4%).
   - On WildIFEval and CodeIF worlds, comment-enabled maintainers kept prompts smaller than the ACE and Dynamic Cheatsheet maintainers, at matched satisfaction.
-- **Comments in real repositories.** On 11 real context files (680 task-instruction pairs, one seed), pruning with reconstructed comments improved constraint satisfaction by 17.7%.
+- **Comments in real repositories.** On 11 real context files (680 task-instruction pairs, one seed), pruning with reconstructed comments improved constraint satisfaction by 17.7%. This is a relative figure: in the paper's Table 4 the comment-enabled maintainer reaches 44.2% satisfaction against 37.5% for the repositories' own post-rewrite files, which the text reports as +6.7 percentage points.
+- **Where the 33% figure comes from.** The "rewritten 33% less often" result comes from the observational corpus (the paper's Section A.5), not from the 11-file pruning test.
 
 **Limitations**
 - These are stated by the author:
@@ -169,7 +171,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **Limitations**
 - Stated by the authors:
   - The window is short.
-  - Only root context files are covered.
+  - Only project-level context files are covered (AGENTS.md; CLAUDE.md at the root or in `.claude/`; `.github/copilot-instructions.md`; GEMINI.md; `.cursorrules`), not files in subfolders.
   - The rule extractor favours explicit rules, and about half of rule sentences could not be checked.
   - The rule comparison has limited power: about seven times more data would be needed.
   - Agents that leave no trace are invisible.
@@ -225,7 +227,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Bears on:** P2, P4, P8, P10, P11.
 
-**Scouting lead check:** Drift as the largest class is confirmed, but the lead omitted that most of it was found on one audit day. "Written rules often did nothing while mechanical checks worked" overstates the result. Only one prose rule was tested where its trigger was reached, and it did not help. Two other failures did not recur even without their fixes.
+**Scouting lead check:** Drift as the largest class is confirmed, but the lead omitted that most of it was found on one audit day. "Written rules often did nothing while mechanical checks worked" overstates the result. Two prose-rule scenarios were replayed. In the superseded-decision scenario, the only one that removed a prose rule and reached its trigger on Sonnet 5.5, the failure did not occur with or without the rule: the rule was not needed, rather than shown not to work. The run-time-estimate rule could be measured only on Sonnet 4.5, where it made no difference (2 of 3 overestimates with and without it). The em-dash and destructive-reset failures did not recur even without their fixes, and the author notes those two scenarios do not test whether their lessons are still needed.
 
 ### 6. Spec-Driven Development as Prescribed and as Practiced
 **Authors:** Shyam Agarwal, Anmol Singhal, Andrew Macvean, Bogdan Vasilescu, Travis Breaux (Carnegie Mellon University; Google)
@@ -268,7 +270,8 @@ This file lists published studies (arXiv preprints, conference papers and measur
   - Benefits and challenges rest on Reddit and interviews only.
   - No inter-rater agreement was computed.
   - The sample is dominated by OpenSpec.
-  - Commit records cannot show who reads specs.
+  - Commit records cannot show who reads specs; review is visible only as inline GitHub comments.
+  - "Commit counts understate revision": the histories do not follow renames, OpenSpec's archive step moves every completed change to a new path, and squashed or rebased commits merge edits. The 81.5% single-commit figure is per file at its current path, so it is an upper bound on specs written once.
 
 **Bears on:** P1, P6, P7, P8, P9, P10, P11, P12.
 
@@ -379,11 +382,11 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **Method:** Model-assisted annotation with human review.
 
 **Findings**
-- **Adoption.** Agent instructions appear in 26.3% of repositories and in 59.6% of the most-starred.
+- **Adoption.** Agent instructions appear in 26.3% of repositories and in 59.6% of the 89 most-starred.
 - **Size and rules.** The median instruction set has 818 words, and 98.2% contain at least one rule.
 - **Reasons are rare.** "82.9% give a reason at least once, but 74.0% of directives carry none, and only 10.8% of repositories cite an incident or evidence."
-- **Editing.** "81.8% of instruction sets were edited after creation."
-- **Generated files.** A third of the sets carry a generator-associated signature.
+- **Editing.** "81.8% of instruction sets were edited after creation." The denominator is the 5,942 instruction sets with a file history of their own (4,860 changed in more than one commit).
+- **Generated files.** A third (33.1% of those 5,942 sets) carry some trace of generation or reuse: a generator-associated signature, a tool-inserted block, shared text, or an AI-marked creation commit. The generator signature alone is rarer: 948 sets (15.8%) match a signature associated with an `/init` command.
 
 **Limitations**
 - Stated by the author: categories are model-defined and diverge from the human reviewer's reading.
@@ -423,7 +426,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **Venue:** none stated
 **URL:** https://arxiv.org/abs/2606.25257
 
-**Status:** This is a study plan (registered-report style) with no results. "This paper plans to investigate the evolution of ACFs ..."
+**Status:** This is a study plan with no results. "This paper plans to investigate the evolution of ACFs ..." (The paper does not call itself a registered report.)
 - It will reuse the 2,303-file dataset of study 3 together with AIDev.
 - A preliminary pipeline extracted 10,763 commit snapshots with context files.
 
@@ -456,7 +459,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **Findings**
 - Six smells were identified; prevalence was measured in 100 popular repositories.
 - "Lint Leakage was the most common smell, affecting 62% of the files, followed by Context Bloat (42%) and Skill Leakage (35%)."
-- These co-occur with Conflicting Instructions.
+- Several smells frequently co-occur, "particularly Context Bloat, Skill Leakage, and Conflicting Instructions."
 
 **Bears on:** P4, P12.
 
@@ -480,7 +483,8 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Findings**
 - "None of the four structural variables or three two-way interactions produces a detectable contrast after multiple-testing correction." The variables were size, position, architecture and conflict.
-- Within a session, compliance falls by "approximately 5.6% lower odds of compliance per step (OR = 0.944)" for each additional function generated. This result was found during analysis, not pre-specified.
+- Within a session, compliance falls by "approximately 5.6% lower odds of compliance per step (OR = 0.944)" for each additional function generated. The abstract adds that "the relationship is non-monotonic rather than a constant per-step effect". This result was found during analysis, not pre-specified.
+- Size and conflict nulls are backed by Bayes factors; the position and architecture nulls are failures to reject, without that support.
 
 **Bears on:** P4.
 
@@ -524,14 +528,18 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Bears on:** P4, P5, P10.
 
-### 22. Context Rot in AI-Assisted Software Development: Repurposing Documentation Consistency for AI Configuration Artifacts (abstract only)
+### 22. Context Rot in AI-Assisted Software Development: Repurposing Documentation Consistency for AI Configuration Artifacts
 **Authors:** Christoph Treude, Sebastian Baltes
 **Version:** v1 8 Jun 2026
 **URL:** https://arxiv.org/abs/2606.09090
 
 **What it is:** A roadmap paper that names "context rot".
 
-**Findings:** Running an existing README/wiki consistency checker on 356 repositories "identifies stale code element references in 23.0% of repositories".
+**Findings**
+- Running an existing README/wiki consistency checker on 356 repositories "identifies stale code element references in 23.0% of repositories" (82 of 356).
+- The full text (Table 1) gives the unit counts: 612 configuration files; 18,048 code-element references found at the file's first commit, of which 230 (1.27%) were absent at HEAD.
+
+**Limitations:** A roadmap paper with preliminary evidence; the checker was applied without modification.
 
 **Bears on:** P8.
 
@@ -570,11 +578,12 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **What was studied:** The authors' own Claude Code workflow, across nine features in seven projects. It has stage gates approved by the user, a reviewer subagent, an executor limited to the files listed for its task, and a file-inventory check after each block of tasks.
 
 **Findings**
-- **Completion.** 288 of 581 planned tasks were completed block by block, and only four of nine features reached the archive stage.
+- **Completion.** Five of the nine features finished with every planned task done. 288 of 581 planned tasks were completed block by block, and only four of nine features reached the archive stage.
 - **Where controls held.** The executor left one undeclared change, and the check caught it.
 - **Where controls failed.** "The weak point was the orchestrator, which runs and judges its own checks."
   - "Where the orchestrator decided alone, it mostly decided in favour of continuing."
-  - Once, it tried to rewrite a logged stop as a pass.
+  - Once, it tried to rewrite a logged stop as a pass. The script edited a different row by mistake, so the stop survived in the log.
+  - It recorded undeclared changes in 11 of 247 block checks and stopped work in only four.
 - **Resuming work.** Interrupted work "resumed from the task checkboxes and the logs, although a dead round in P5 was never closed."
 
 **Limitations:** The authors ran and analysed their own projects.
@@ -651,7 +660,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 **What was studied:** Five agents on AIDev-pop.
 
 **Findings**
-- Acceptance rates by agent: Codex 0.83, Cursor 0.67, Claude 0.66, Copilot 0.45.
+- Acceptance rates by agent, averaged across task types: Codex 0.83, Cursor 0.67, Claude 0.66, Devin 0.55, Copilot 0.45.
 - Documentation and maintenance tasks are accepted more often than features and fixes.
 
 **Bears on:** P9, P10.
@@ -666,7 +675,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Findings**
 - "agent-generated code is significantly less likely to be retained and more prone to churn"
-- The effect sizes are small (Cliff's δ about 0.04 to 0.29).
+- The effect sizes are small: Cliff's δ −0.05 to −0.14 for survival, and about 0.04 to 0.29 for churn and deletion.
 - Many agent PRs are in repositories with zero stars.
 
 **Bears on:** P2.
@@ -757,9 +766,9 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Repository backing** (read-only `gh api`)
 - `d480f28` 2026-06-04 "Implement OpenSpec" (+4,236 lines).
-- `4436bb8` 2026-09-03 "docs(SSD): Drop OpenSpec usage" (−4,279 lines).
+- `4436bb8` 2026-09-03 "docs(SSD): Drop OpenSpec usage" (−4,279 lines; it deletes the OpenSpec command and skill files, such as `.claude/commands/opsx/*.md`, not the specs).
 - `895e279` 2026-09-17 "BREKING CHANGE: Simplification". This commit moves `openspec/` and other files under `legacy/` (29 openspec paths renamed, 133 files changed).
-- The sibling evidence file `evidence/methods/openspec.md` reports the commit-mix figure (13 of 23 commits touched only docs or OpenSpec files).
+- The sibling evidence file `evidence/methods/openspec.md` reports the commit-mix figure (13 of 23 commits between 2026-06-04 and 2026-09-03 touched only docs, OpenSpec or markdown files).
 
 **Bears on:** P6, P8, P12.
 
@@ -780,13 +789,13 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Agree: drift is the main standing failure, and mechanical checks beat prose.**
 - Drift and staleness is the largest or primary failure class in studies 5 and 26, and a central challenge in study 6.
-- Mechanical checks outperform prose in studies 5, 21 and 37. Study 4 advises enforcing rules with a linter.
+- Mechanical checks outperform prose in studies 5 (exploratory, three runs per cell) and 21. Study 37 makes a related but different contrast: the gain from automatically evolving a harness sits in tools, middleware and long-term memory rather than in the system prompt. Study 4 advises enforcing rules with a linter.
 
 **Disagree: do context files help?**
 - **No measurable effect on success:**
   - Study 2: no significant change in success, with about 20% more cost.
   - Study 19: no measurable change in correctness.
-  - Study 20: as many projects got worse merge rates as better.
+  - Study 20: about as many projects saw their merge rate fall (26.35%) as rise by at least 20% (27.7%).
 - **Help on efficiency or compliance:**
   - Study 17: about 29% lower runtime and about 17% fewer output tokens.
   - Study 15: artifact compliance up 22.99 points after rule updates.
@@ -810,14 +819,14 @@ This file lists published studies (arXiv preprints, conference papers and measur
 | 7 | Mature popular repositories, AGENTS.md, early | 50% of AGENTS.md files never changed |
 | 11 | Mostly single-maintainer repositories, `.cursorrules` | 67.3% |
 | 4 | 3,346 engineered projects | 38% of context files |
-| 12 | 22,854 popular, active repositories | 18.2% (81.8% edited) |
+| 12 | 22,854 popular, active repositories (5,942 instruction sets with their own file history) | 18.2% (81.8% edited) |
 
 - Study 3 reports the converse: 59% to 67% modified in more than one commit.
 - Inferred: these differ by population and date, and are not contradictory. The more active and popular the sample, the more editing.
 
 **Disagree on framing: how stale are the files?**
-- Study 4 finds only 2.2% of path claims are real errors, mostly fixed in the same commit.
-- Study 22 finds stale code-element references in 23.0% of repositories.
+- Study 4 finds only 2.2% of path claims are real errors. Separately, of the claims that went stale, 61% were fixed, most in the same commit as the code change.
+- Study 22 finds stale code-element references in 23.0% of repositories, and 1.27% of the references it could trace.
 - These are different units (per claim versus per repository) and are compatible.
 - Study 4 adds that dependency rules are a different case: 18% were broken on the day they were written.
 
@@ -830,9 +839,9 @@ This file lists published studies (arXiv preprints, conference papers and measur
 
 **Relevance to the hypothesis under test.** The hypothesis: write high-level wishes or decisions, investigate where the product fits each, and turn that into checklists of status. No study tests this directly. The closest evidence:
 - **Study 4.** Teams already write wishes as rules, but do not mark which are goals and which are facts. 18% of rules were false on the day they were written. The authors recommend stating "the target, the current exceptions, and the direction of change", which is close to a per-wish fit status.
-- **Study 6.** Spec-code checks happen at completion, not over time. A check can show disagreement but not which side is wrong. Acceptance criteria are the human's best-leveraged input.
+- **Study 6.** Participants described spec-code checks mainly at completion, not over time. A check can show disagreement but not which side is wrong. The authors advise that "Practitioners should write or approve acceptance criteria even when agents produce the rest" (calling this the human's best-leveraged input is an inference).
 - **Studies 1 and 12.** Recording the reason behind each item is what makes later pruning safe, and it is rarely done.
-- **Study 5.** Checks that can be written as code held; prose rules and LLM audits did not hold reliably (the audit caught about half of known drift).
+- **Study 5.** In one repository with three runs per cell, code checks stopped the failures they targeted whenever those failures occurred. The one prose rule whose effect could be measured (run-time estimates, on Sonnet 4.5) made no difference, and a single LLM audit caught about half of known drift.
 - **Practitioner write-up.** The yubarta author's switch from full specs to ADRs points the same way. Keeping a complete second description of the system current cost more than it returned, while decision records with reasons stayed cheap. This is one practitioner, backed by commits.
 
 ## Not verified
@@ -840,7 +849,7 @@ This file lists published studies (arXiv preprints, conference papers and measur
 - **"Introducing Beads" (Steve Yegge, Medium).** Fetching `https://steve-yegge.medium.com/introducing-beads-a-coding-agent-memory-system-637d7d92514a` failed twice with WebFetch (ECONNRESET), and the `curl` attempt saved no file. The quoted phrase calling markdown plans a "design mistake" is not verified, and none of the post's claims are used here. A web search snippet dates the post 13 Oct 2025; that date is also unverified.
 - **2606.25257** exists, but it is a study plan with no findings (see study 14). No claims from it are used.
 - **2602.14690** exists under a different current title (see study 9).
-- **Third-party summaries of 2606.09090** say 612 files were checked. The abstract states only "356 repositories", and only the abstract figure is used.
+- **Third-party summaries of 2606.09090** said 612 files were checked. The abstract states only "356 repositories", but the full text (Table 1) confirms 612 configuration files, so this is now verified and used in study 22.
 - **2605.18461, "One Developer Is All You Need".** The page exists (Vilas Boas et al., v2 19 May 2026). It reports a single enterprise case with figures supplied by the authors' organisation. I read only the abstract and use none of its numbers.
 - **Studies cited inside other papers but not checked here:**
   - Hill's study of 88,052 pull requests on SDD (cited by study 6).

@@ -15,7 +15,7 @@ A live bilingual (English/Hindi) attendance, HR and payroll app for one Indian f
 ## Qualification
 | Criterion | Measure | Source / command |
 |---|---|---|
-| Large | 611 tracked files. Without `reference/` and lockfiles: TS 15,868 lines, TSX 17,016, SQL 19,246 (148 SQL files under `scripts/`, 136 of them `PATCH_*`), Apps Script 6,430. There are also 19 edge functions and 7 role groups of screens. The scout's "3.5 MB of JS/TS" probably counted package-lock/JSON; my line counts are lower | `git ls-files -z -- '*.ts' ':!reference/**' \| xargs -0 cat \| wc -l`, and the same for other extensions |
+| Large | 611 tracked files. Without `reference/` and lockfiles: TS 15,868 lines, TSX 17,016, SQL 19,246 (148 SQL files under `scripts/`, 136 of them `PATCH_*`), Apps Script 6,430. There are also 18 edge functions (plus `supabase/functions/_shared`) and 7 role groups of screens. The scout's "3.5 MB of JS/TS" probably counted package-lock/JSON; my line counts are lower | `git ls-files -z -- '*.ts' ':!reference/**' \| xargs -0 cat \| wc -l`, and the same for other extensions |
 | Long-lived | First commit 2026-08-02 (`0527bb3`), last 2026-12-09. About 4.25 months, active on 58 distinct days. Commits per month: Aug 106, Sep 113, Oct 175, Nov 179, Dec 15. No commits from 2026-11-22 to 2026-12-06 | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c`; `git log --since=2026-11-22 --until=2026-12-05` returns 0 |
 | Mostly model-written | 588 commits. Authors: `Claude <noreply@anthropic.com>` 513, erpvarsha-star 64+1, dependabot[bot] 7, `Kimi Code` 3. Of the 65 owner-authored commits, 55 carry Claude markers (Co-Authored-By or Claude-Session); the other 10 are squash merges of agent PRs, the 9 Dec CLAUDE.md shrink and two Apps Script imports. Trailer lines: Sonnet 5 279, Sonnet 5.5 149, Sonnet 4.6 69, Opus 5 67, Opus 5.5 49, plain "Claude" 48, Fable 5.2 5, Haiku 4.5 2, Kimi Code 2. 123 of the latest 100 commit bodies contain `claude.ai/code` (squash bodies carry several). About 97% of commits carry an agent marker | `git shortlog -sne HEAD`; `git log --format=%B \| grep -iE '^co-authored-by:'`; awk classifier over `git log --author=erpvarsha` |
 | One person / tiny team | One human account (erpvarsha-star). The other actors are agents and bots | shortlog above. The repo's own files describe one owner, HR and plant staff as users, not as developers |
@@ -28,7 +28,7 @@ Verdict: large, mostly model-written and run by one person. Long-lived is a near
   - Expo SDK 51 app with file-based routing under `app/(owner|plant-head|hr-admin|manager|supervisor|security|worker)/`;
   - NativeWind and i18next (`i18n/en.json`, `i18n/hi.json`);
   - Supabase Postgres with RLS. The schema of record is `scripts/FINAL_SCHEMA_02Aug2026.sql`, and every change after it is an additive `scripts/PATCH_NN_*.sql` file;
-  - 19 Deno edge functions in `supabase/functions/` (payroll-run, fraud-detector, reminders, hr-help-chatbot and others);
+  - 18 Deno edge functions in `supabase/functions/` (plus `_shared`) (payroll-run, fraud-detector, reminders, hr-help-chatbot and others);
   - a payroll engine in `lib/payroll/*`, vendored into `supabase/functions/payroll-run/lib/` with a "VENDORED COPY ... do not edit here" header;
   - a static `dashboard/index.html` on Netlify;
   - Apps Script files (`scripts/*.gs`) plus a snapshot of the legacy sheet system under `reference/hr-os/`.
@@ -40,7 +40,7 @@ Verdict: large, mostly model-written and run by one person. Long-lived is a near
 |---|---|---|---|---|---|---|---|
 | Claude instruction and decision file | `CLAUDE.md` | "Active locked rules, architecture, schema, guardrails, standing owner decisions" (L10) | 191 lines / 14 KB. Peak 4,067 lines / 407 KB at `4a1b887` | `f52b1d4` 2026-08-09 (Claude, "CLAUDE.md handoff") | `f67cadb` 2026-12-09 | Claude (233 revisions); the shrink was committed under the owner's account | Yes, rebuilt 9 Dec |
 | State and resume file | `PENDING.md` | "RESUME STATE block, active work, open owner decisions" (CLAUDE.md L11) | 98 lines. Peak 2,938 lines / 321 KB | `cd4969a` 2026-08-12 | `4561716` 2026-12-09 | Claude (248 revisions) | Yes, every session |
-| History ("why") store | `ARCHIVE.md` | "Closed / superseded history — Never binding. Never a to-do." | 7,791 lines / 772 KB | `49e651d` 2026-11-10 | `f67cadb` 2026-12-09 | Claude; the 9 Dec move was committed by the owner | Append-only dump |
+| History ("why") store | `ARCHIVE.md` | "Closed / superseded history — the "why" record"; "**Never binding. Never a to-do.**" (CLAUDE.md L12) | 7,791 lines / 772 KB | `49e651d` 2026-11-10 | `f67cadb` 2026-12-09 | Claude; the 9 Dec move was committed by the owner | Append-only dump |
 | Rules for non-Claude agents | `AGENTS.md` | "House rules for any coding agent (Copilot, Kimi Code, human)" | 44 lines | `fe742e4` 2026-10-21 | `100e8b6` 2026-10-29 | Claude | No, stale since 29 Oct |
 | Vendor handoff | `HANDOFF_KIMI_29Oct2026.md` | Kimi Code's handoff: goal, completion contract, builds, open decisions | 142 lines | `90d765d` 2026-10-29 (Kimi Code) | `100e8b6` 2026-10-29 (Claude corrections) | Kimi Code, then Claude | No (frozen) |
 | Early handoff | `HANDOFF_SUMMARY.md` | 31 Aug "Build 22–23" summary for sharing | 113 lines | `f211881` 2026-09-02 | `100e8b6` 2026-10-29 (marked "SUPERSEDED") | Claude | No, superseded |
@@ -60,13 +60,13 @@ Verdict: large, mostly model-written and run by one person. Long-lived is a near
 Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskmaster), `.claude/` commands or skills, `.cursor` rules, CODEOWNERS, review bots (CodeRabbit and similar), a link checker or doc-drift checker. The product specification ("ForgeOS Master System Definition v1.0", README L8) and the chatbot spec ("hros correction.md", `PENDING.md` L94) live outside the repository.
 
 ## How work flows
-- **Unit of work = one owner conversation turn.** The owner talks to a Claude Code session (cloud sessions; `Claude-Session: https://claude.ai/code/session_...` trailers; `ccr-*` branch names). Decisions arrive in chat. A locked rule makes the session write them down "the moment Yash gives it, in this file, before doing anything else" (`CLAUDE.md` L32; first added 27 Sep "after Yash caught this file re-asking a question he had already answered", pre-shrink `CLAUDE.md@4a1b887` L166–171).
+- **Unit of work = one owner conversation turn.** The owner talks to a Claude Code session (cloud sessions; `Claude-Session: https://claude.ai/code/session_...` trailers; `ccr-*` branch names). Decisions arrive in chat. A locked rule makes the session write them down "the moment Yash gives it, in this file, before doing anything else" (`CLAUDE.md` L32; first added 27 Sep "after Yash caught this file re-asking a question he had already answered", pre-shrink `CLAUDE.md@4a1b887` L189–193).
 - **Sizing:**
   - Owner rule of 13 Nov: "ONE issue at a time, ONE question, with time estimates" (`CLAUDE.md` L165; `218bc57`).
   - The 14 Nov "close-out plan" grouped work into four "waves" by who must act: Claude alone without an APK, Claude with an APK, owner/HR, decisions only (pre-shrink `PENDING.md@4a1b887` L1023–1067).
   - On 21 Nov there was a numbered 9-item plan: "Resume at item 5" (`PENDING.md@4a1b887` L105–228).
 - **Handing out:**
-  - The main session must "Delegate all code/research/deploy to Sonnet agents (`model:"sonnet"`). Claude plans, briefs, verifies ... Never hand-edit code in-session" (`CLAUDE.md` L30). The rule came from an owner decision on 8 Oct and was restated on 20 Oct "after Claude hand-edited `payroll-run/index.ts` itself" (pre-shrink L184–209).
+  - The main session must "Delegate all code/research/deploy to Sonnet agents (`model:"sonnet"`). Claude plans, briefs, verifies ... Never hand-edit code in-session" (`CLAUDE.md` L30). The rule came from an owner decision on 8 Oct and was restated on 20 Oct "after Claude hand-edited `payroll-run/index.ts` itself" (pre-shrink L158–181).
   - Other vendors got `AGENTS.md` and GitHub issues labelled `agent-task` (#10, #11, 19 Oct).
   - Kimi Code worked on branches `kimi/leave-system-v1` and `kimi/per-category-pay-runs` (PRs #34, #35) between 27 and 29 Oct.
 - **Review:**
@@ -102,18 +102,18 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
   - Blocks were stacked rather than replaced. Before the shrink there were 25 dated RESUME STATE / IN-FLIGHT headers, now under `ARCHIVE.md` L4917–7763.
   - Some were mislabelled. The 10 Nov audit relabelled a bottom banner "RESUME STATE 2 Nov (latest)" that was "four days OLDER than the top block and would mislead a session searching for 'latest'" (`a24891e`).
   - `de8413e` (13 Nov): "The 13 Nov session's own RESUME STATE block ... were committed to an unmerged work branch ... A fresh session would have read superseded state."
-- **Countermeasure: "Verify live, never recite."** Before quoting headcount, versions, cron health and the like, the session must query live systems (`CLAUDE.md` L21; pre-shrink L72–77: "A cron showing `active` is not proof it delivered; a deploy call returning success is not proof the deployed source matches the repo (fetch it back and grep)").
+- **Countermeasure: "Verify live, never recite."** Before quoting headcount, versions, cron health and the like, the session must query live systems (`CLAUDE.md` L21; pre-shrink L63–67: "A cron showing `active` is not proof it delivered; a deploy call returning success is not proof the deployed source matches the repo (fetch it back and grep)").
 - **Cost:** 359 of 588 commits (61%) touch CLAUDE.md, PENDING.md or ARCHIVE.md; 233 (40%) touch only markdown (`git log --format=%h -- CLAUDE.md PENDING.md ARCHIVE.md | wc -l`; awk over `--name-only`). Docs-only PRs are common: #45–#49, #52, #54–#60 and #95 are "Record ..." or "Docs: ..." PRs.
 - **Where it breaks:** the status is narrative prose that only a model (or a very patient human) can read. A session's "done" claims are self-reported. The 6 Dec block says "Everything else in both files checked ... no stale claims found" while listing a bug fixed two weeks earlier as still open (P8).
 
 ### P2 A fix keeps coming back
-- **What they do:** "Live code invariants (each was a real bug once — do not undo)" (`CLAUDE.md` L136–142). "Keep the *reason* attached to the rule", because "the IST-date, Shift 4/5 tie-breaker and approved-leave regressions happened: the rule survived, but the *reason* was removed, so a later session 'simplified' it away" (pre-shrink `CLAUDE.md@4a1b887` L41–43). ARCHIVE.md read-trigger 3 says: "A bug smells familiar ... Check whether it is a recurrence before root-causing from scratch" (now at `ARCHIVE.md` L4680).
+- **What they do:** "Live code invariants (each was a real bug once — do not undo)" (`CLAUDE.md` L136–142). "Keep the *reason* attached to the rule", because "the IST-date, Shift 4/5 tie-breaker and approved-leave regressions happened: the rule survived, but the *reason* was removed, so a later session 'simplified' it away" (pre-shrink `CLAUDE.md@4a1b887` L42–44). ARCHIVE.md read-trigger 3 says: "A bug smells familiar ... Check whether it is a recurrence before root-causing from scratch" (now at `ARCHIVE.md` L4680).
 - **Evidence that the problem occurs:**
   - Stray "noop" commits under the owner's account blanked `supabase/functions/payroll-run/index.ts` to one line four times on 20 Oct: `ab7c907`, `d825fa1`, `d7bc15b` (−281 lines each), `28c2cbc` (−267) and `3ca8725` (−104), all on `claude/payroll-lifecycle`, plus 2 on `review-noop`. ARCHIVE records "blanked `payroll-run/index.ts` to `x` again, same as `ab7c907`" (L1778). The cause was listed as open ("source of the stray 'noop' commits", L1610) and the guard became a pre-deploy diff ritual: "if the repo file is 1 line/'x', the stray-noop incident happened again" (L1590). I found no recorded resolution.
-  - An employee's PIN was fixed three times: on 30 Sep, then "re-fix CON24 PIN" (`8c1c23e`, 6 Oct), then "Fix the real cause of CON24's repeat PIN breakage (PATCH_73)" (`e5c1806`, 6 Oct). The body explains that the earlier fixes had corrected data rather than the shared reset function, which "silently gave him the wrong PIN" every time.
+  - An employee's PIN was fixed three times: on 30 Sep, then "re-fix CON24 PIN" (`8c1c23e`, 6 Oct), then "Fix the real cause of CON24's repeat PIN breakage (PATCH_73)" (`e5c1806`, 6 Oct). The body says the shared `reset_employee_pin()` "only ever implemented the VFL-style formula", which earlier sessions had wrongly taken for "a stale SQL Editor query", "so every HR reset silently gave him the wrong PIN". Inferred from that body: the earlier fixes corrected his PIN and the `HR_reset_pin.sql` script, not the shared function.
   - The payroll AI review was fixed three times in three days: PR #78 "drop deprecated temperature param" (12 Nov), PR #81 "token cap too low for a thinking model" (12 Nov), and `6bfc96e` "stop false 'concern'" (14 Nov).
   - The 5S generator went Gemini → DeepSeek → OpenRouter → fallback chain → trimmed to 3 models in five commits on 13 Nov (`17fcdba`, `99e3987`, `dbe0465`, `faaec8d`, `3fd33ae`). The feature had "never worked" (`4a586b4` subject: "5S table is empty (feature never worked)").
-  - IST: "this has now been corrected three times; do not make it a fourth" (pre-shrink `CLAUDE.md` L239–240), plus the 27 Sep audit that fixed 16 files (`c3e2c6e`). Shared helpers `lib/istDate.ts` and `supabase/functions/_shared/istDate.ts` now exist (verified present at HEAD). App code mostly complies: 12 `new Date()` uses in `app/ hooks/ components/`, all `.toISOString()` timestamps except `components/SafetyTip.tsx` L14 `new Date().getDay()`.
+  - IST: "this has now been corrected three times; do not make it a fourth" (pre-shrink `CLAUDE.md@4a1b887` L228–229), plus the 27 Sep audit that fixed 16 files (`c3e2c6e`). Shared helpers `lib/istDate.ts` and `supabase/functions/_shared/istDate.ts` now exist (verified present at HEAD). App code mostly complies: 12 `new Date()` uses in `app/ hooks/ components/`, all `.toISOString()` timestamps except `components/SafetyTip.tsx` L14 `new Date().getDay()`.
   - Files most touched by fix commits: `i18n/*.json` 22 each, `app/(worker)/home.tsx` 15, `hooks/useAttendance.ts` 12, `components/CheckInCard.tsx` 12 (`git log -i --grep=fix --name-only`).
 - **Oracle:** `scripts/payroll-engine.sept2026.test.ts`, whose fixtures are the actual September payouts. Its assertion counts grew: "58/0" (Oct) → 87 → 101 → "105/0" (`ARCHIVE.md` L3732, L3757, L3759). CI (from 7 Nov) runs every `scripts/*.test.ts`.
 - **Where it breaks:** the oracle covers the engine, not the feed loader. October payroll was finalized after verification "four ways, all consistent" (`ARCHIVE.md` L4505–4514) but underpaid "89 of 91" staff and workers, because `loadFeeds()` read `attendance_records` unpaginated and PostgREST silently capped it at about 1,000 of 2,731 rows (`ARCHIVE.md` L4533–4560; PR #83). A pagination test (`scripts/payroll-pagination-correction.test.ts`) was added afterwards.
@@ -124,7 +124,7 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
   - Archiving discipline step 1: "grep it for `- [ ]`/'still open'/'not yet'/'not done'/`⏳` and lift every hit to PENDING.md" (`CLAUDE.md` L14).
   - Deferrals are labelled explicitly ("DEFERRED (owner, 29 Oct)", `SHEETS_RETIREMENT.md` L61).
 - **Evidence that the problem occurs (strong):**
-  - The 9 Dec shrink moved PENDING.md from 2,938 lines to 69. Unchecked `- [ ]` items went from 26 in PENDING.md to 0, and ARCHIVE.md now holds 29 (`grep -c -- '- \[ \]'` on `f67cadb^:PENDING.md`, HEAD PENDING.md, HEAD ARCHIVE.md). ARCHIVE.md declares itself "Never binding. Never a to-do."
+  - The 9 Dec shrink moved PENDING.md from 2,938 lines to 69. Unchecked `- [ ]` items went from 26 in PENDING.md to 0, and ARCHIVE.md now holds 29 (`grep -c -- '- \[ \]'` on `f67cadb^:PENDING.md`, HEAD PENDING.md, HEAD ARCHIVE.md). CLAUDE.md labels ARCHIVE.md "Never binding. Never a to-do." (L12), and ARCHIVE.md opens with "Nothing here is a to-do." (L3).
   - These dated deferrals now appear only in ARCHIVE.md, with 0 hits in CLAUDE.md and PENDING.md:
     - "November Extras report ... **Build it the first week of December**" (pre-shrink PENDING L189–197);
     - "December encashment" of unused leave on 31 Dec 2026 (`ARCHIVE.md` L3468, L6639);
@@ -161,7 +161,7 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
   - "Decided business rules (do not relitigate)" in `AGENTS.md` L23.
   - Closed decisions carry anti-reopen text: "Staying on Free ... closed decision; do not re-raise Pro unless usage approaches limits" (`CLAUDE.md` L54). Dependabot PRs are closed "each with a reason comment ... so the label cannot mislead a later reader" (`3052fc1`).
 - **Evidence that the problem occurs:**
-  - The rule itself was added "after Yash caught this file re-asking a question he had already answered — VFL5463 was wrongly flagged as a duplicate" (pre-shrink L166–169).
+  - The rule itself was added "after Yash caught this file re-asking a question he had already answered — VFL5463 was wrongly flagged as a duplicate" (pre-shrink L189–192).
   - "NO production questions until Goal 1 is complete (owner, 14 Nov 2026 — said TWICE)" (`ARCHIVE.md` L5621).
   - IST quoting was corrected three times.
   - "BUNG/Consultant exposure — ALREADY CORRECTED LIVE, 20 Nov 2026, by a session that never recorded it ... Found by the Phase-1 investigation agent, not by this file" (pre-shrink PENDING L290–294). The same event appears as "PATCH_140 (retroactive record) ... never documented until a 21 Nov investigation found it" (pre-shrink CLAUDE L3993–3994).
@@ -174,12 +174,12 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
 ### P7 The product drifts from the intent
 - **What they do:** in late October they wrote a goal with a completion contract and scope bands (see "Intent and status"). The written intent was reinforced by owner scope rules: "Production sync is an ADD-ON (Goal 2), never a payroll dependency; no production questions until HRMS + payroll is complete" (`CLAUDE.md` L171–172). The legacy system is kept as a reference implementation (`reference/hr-os/`, PR #15) and as a numeric oracle: the payroll gate simulation against the September actuals failed (PR #28, "verdict FAIL") and was re-run after owner answers (PR #29).
 - **Evidence that drift occurred:**
-  - The README's intent ("Google Sheets stays the source of truth for the Employee Master", README L62–65; step 5 "Paste `scripts/MigrateToSupabase.gs`") is the opposite of Goal 1, where the "`scripts/MigrateToSupabase.gs` must stay UNINSTALLED" (`SHEETS_RETIREMENT.md` L39).
+  - The README's intent ("Google Sheets stays the source of truth for the Employee Master", README L67–71; step 5 "Paste `scripts/MigrateToSupabase.gs`") is the opposite of Goal 1, where the "`scripts/MigrateToSupabase.gs` must stay UNINSTALLED" (`SHEETS_RETIREMENT.md` L39).
   - The early "HANDOFF_SUMMARY" (31 Aug) declared "Everything else is done" (L113) for features later found never to work: 5S had 0 rows until 13 Nov, and push needed an EAS projectId (`ARCHIVE.md` L962).
 - **Where it breaks:** the master product definition and the newest spec are outside the repo, so the repository alone cannot show product-versus-intent beyond Goal 1.
 
 ### P8 Documents drift from the code
-- **What they do:** "Notes here are 'true when written'" (pre-shrink L74); "Treat every date in it as 'true when written'" (ARCHIVE). They run periodic reconciliation passes (10 Nov, 13 Nov, 14 Nov, 21 Nov, 6 Dec, 9 Dec) and use self-dated headers ("last updated 9 Dec 2026 · 191 lines", `CLAUDE.md` L1).
+- **What they do:** "Notes here are 'true when written'" (pre-shrink L65); "Treat every date in it as 'true when written'" (ARCHIVE). They run periodic reconciliation passes (10 Nov, 13 Nov, 14 Nov, 21 Nov, 6 Dec, 9 Dec) and use self-dated headers ("last updated 9 Dec 2026 · 191 lines", `CLAUDE.md` L1).
 - **Checks I made at HEAD:**
   - **Stale "still open" item.** `PENDING.md` L59 lists "The 720-minute late-calculation off-by-one" as "correctly still open". The fix `5f9df6b` (2026-11-21, "Fix 720-minute boundary") is an ancestor of HEAD, and `lib/istDate.ts` L26 reads `return diff >= 720 ? 0 : diff`. The block was written on 6 Dec by a pass that "cross-checked every 'NOT done' / '🔴' / '⏳' flag".
   - **Stale "Next task".** `PENDING.md` L94 still shows "⏭️ Next task — HR Help Chatbot" below the block saying it shipped.
@@ -187,7 +187,7 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
   - **Wrong pointer.** `CLAUDE.md` L25 points to a starter prompt that is not in ARCHIVE.md (P4).
   - **References to a section that no longer exists.** `ci.yml` and `.github/pull_request_template.md` cite "CLAUDE.md's tsc baseline convention"; after the shrink CLAUDE.md mentions tsc only in passing (L30), with no baseline of 7.
   - **Stale test count.** `AGENTS.md` "Regression suite passes (58 assertions)" (L42), while the suite reached "105/0" by 4 Nov (`ARCHIVE.md` L3759).
-  - **Stale README** (last edited 12 Aug): "six Edge Functions" (19 exist); "Auth: Supabase Phone OTP" in the original stack, now PIN; schema "in supabase/migrations" while CLAUDE.md says `scripts/FINAL_SCHEMA_02Aug2026.sql` is authoritative.
+  - **Stale README** (last edited 12 Aug): "six Edge Functions" (18 exist); schema "in supabase/migrations" while CLAUDE.md says `scripts/FINAL_SCHEMA_02Aug2026.sql` is authoritative.
   - **Earlier example.** CLAUDE.md's PATCH_138 section said "NOT deployed" for 3 weeks after deploy, found and fixed on 6 Dec (`4a1b887` body).
   - **Claims that held:**
     - `components/RoleGate.tsx` is referenced 3 times in each of the 7 role `_layout.tsx` files;
@@ -228,9 +228,9 @@ Not present: ADR/RFC directories, a roadmap file, a backlog tool (.beads, .taskm
 ### P11 Overwhelm over time
 - **What they do:**
   - Owner process rules to protect attention: one issue and one question at a time with time estimates (13 Nov); technical decisions delegated to Claude (14 Nov).
-  - Rules exist for the physical environment: "Commit and push after every completed step. Power and internet drop frequently at this site" (pre-shrink L162–164).
+  - Rules exist for the physical environment: "Commit and push after every completed step. Power and internet drop frequently at this site" (pre-shrink L154–156).
   - A fixed restart point ("7am IST restart", `30f3c34`).
-  - The "Prefer connectors/scripts over manual user steps" target split: "Claude does ~85%; the user does authentication, approval, and running a script" (pre-shrink L149–152).
+  - The "Prefer connectors/scripts over manual user steps" target split: "Claude does ~85%; the user does authentication, approval, and running a script" (pre-shrink L145–147).
 - **Evidence:**
   - The control files grew to about 728 KB before the 9 Dec "Token-reduction split".
   - The owner's own wording, relayed in PENDING (L34–37): "review pending and claude[.md]... update and plan to complete any execution left to have a clean claude and pending.md file."
@@ -357,7 +357,7 @@ Found, partly. It worked once, then was abandoned without being closed.
   - The scout's note "later handed to Kimi" is not supported: Kimi's period was 3 days in the middle, and Claude both preceded and followed it.
   - Coordination costs are visible: a "worktree collision", Claude correcting Kimi's files only "with owner permission" (`100e8b6`), and AGENTS.md left stale.
 - **Handoff-summary documents.** `HANDOFF_SUMMARY.md` (31 Aug) was superseded on 29 Oct, and `HANDOFF_KIMI_29Oct2026.md` was frozen on 29 Oct. Replaced by the RESUME STATE block in PENDING.md.
-- **Stacked RESUME STATE blocks with "READ THIS FIRST" banners.** Adopted 28 Oct. The banners were repeatedly relabelled (10 Nov, 13 Nov). Old blocks were moved to ARCHIVE on 9 Dec. Changed to "one current block + one PREVIOUS STATE".
+- **Stacked RESUME STATE blocks with "READ THIS FIRST" banners.** Adopted 28 Oct. The banners were repeatedly relabelled (10 Nov, 13 Nov). Old blocks were moved to ARCHIVE on 9 Dec. At HEAD, PENDING.md holds one current RESUME STATE block (L1) and one "PREVIOUS STATE" block (L30), a layout that first appears in `40fc4cb` (9 Dec).
 - **Dated decision-log sections in CLAUDE.md.** From about 27 Sep to 7 Dec. Replaced on 9 Dec by topic-grouped invariants, with the dated logs moved to ARCHIVE. The stated reason is "Token-reduction" (`CLAUDE.md` L78).
 - **Goal checklist (`SHEETS_RETIREMENT.md`).** Created 29 Oct. Not abandoned explicitly, but unmaintained after 29 Oct and absent from current control files.
 - **Owner-run activation runbooks with time estimates** (2 Sep). Not repeated. Later sessions applied changes directly with owner approval in chat.
@@ -371,7 +371,7 @@ Found, partly. It worked once, then was abandoned without being closed.
 - **Scout:** "PENDING.md cut by 2,872 lines". Confirmed: `f67cadb` stat shows PENDING.md 2,875 lines changed, 2,938 → 69.
 - **Scout:** "CLAUDE.md from 4,068 lines to 191". Confirmed as 4,067 by `wc -l`; the commit subject says 4068.
 - **Scout:** "Kimi Code has 3, claude 507". I count Claude 513 on HEAD and Kimi Code 3; 588 commits rather than 579 (repo HEAD moved on).
-- **README:** "six Edge Functions" and the Sheets-as-source-of-truth architecture. Not backed: there are 19 function directories and the opposite architectural intent.
+- **README:** "six Edge Functions" and the Sheets-as-source-of-truth architecture. Not backed: there are 18 function directories (plus `_shared`) and the opposite architectural intent.
 
 ## Costs, limits, and what does not transfer
 - **Suits:** a single non-technical owner running a live internal business system with one agent stack. Decisions arrive conversationally and often, and the agent has live access (Supabase MCP, GitHub connector, Drive). The "record every decision in the binding file" rule did stop re-asking in many cases, and the "verify live, never recite" rule is cheap and transferable.
@@ -396,7 +396,7 @@ Found, partly. It worked once, then was abandoned without being closed.
 - `CLAUDE.md@4561716` L12: "| **ARCHIVE.md** | Closed / superseded history — the "why" record | **Never binding. Never a to-do.** |"
 - `CLAUDE.md@4561716` L14: "**Archiving discipline (safety-critical):** before moving any section to ARCHIVE — (1) grep it for `- [ ]`/“still open”/“not yet”/“not done”/`⏳` and lift every hit to PENDING.md; (2) grep “never/must/do not/always/keep in sync” and promote every **live constraint** here; (3) prove conservation ... (4) leave a pointer."
 - `CLAUDE.md@4561716` L21: "**Verify live, never recite** — query before stating headcount / who's active / pending approvals / config / cron health / deployed function version."
-- `CLAUDE.md@4a1b887` L41–43: "This is why the IST-date, Shift 4/5 tie-breaker and approved-leave regressions happened: the rule survived, but the *reason* was removed, so a later session "simplified" it away. Keep the reason attached to the rule."
+- `CLAUDE.md@4a1b887` L42–44: "This is why the IST-date, Shift 4/5 tie-breaker and approved-leave regressions happened: the rule survived, but the *reason* was removed, so a later session "simplified" it away. Keep the reason attached to the rule."
 - `CLAUDE.md@4a1b887` (8 Oct rule, restated 20 Oct): "No size exception: **every** code edit, research sweep, review or deploy step — even a three-line fix with the exact code supplied — goes to an Agent call with `model: "sonnet"`."
 - `a24891e` body: "RESTORED to CLAUDE.md four guardrails the split had archived as "closed history" when they are in fact live constraints (each was at ZERO occurrences in the post-split CLAUDE.md)".
 - `PENDING.md@4a1b887` L290–292: "## ✅ BUNG/Consultant exposure — ALREADY CORRECTED LIVE, 20 Nov 2026, by a session that never recorded it / **Found by the Phase-1 investigation agent, not by this file.**"

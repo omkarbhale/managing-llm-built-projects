@@ -18,10 +18,10 @@ A one-person web reimplementation of the discontinued Windows time-management ap
 |---|---|---|
 | Large | 2,830 tracked files; `src/` TypeScript 312,650 lines (all `.ts` 241,502 + `.tsx` 73,130 lines repo-wide); 504 test files; 107 SQL migrations; 925 markdown files (100,431 lines), of which `agent-os/**/*.md` is 87,907 lines | `git ls-files \| wc -l`; `git ls-files -z -- '*.ts' \| xargs -0 cat \| wc -l` and same for `src/*.ts src/*.tsx` |
 | Long-lived | First commit 2026-07-26, last 2026-12-07; commits per month: Jul 120, Aug 807, Sep 503, Oct 311, Nov 146, Dec 5; 91 distinct commit days | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
-| Mostly model-written | 592 of 1,892 commits (31%) carry a model trailer: Claude Opus 5.5 264, Claude Opus 5 249, Claude Sonnet 5.5 38, Claude Sonnet 5 34, Claude 7, Cursor 6; after the attribution ban was dropped (2026-08-08), 600 of 1,465 non-merge, non-Dependabot commits (41%) carry one. Two commits authored by "Claude", two by "Cursor Agent", one closed PR by `app/copilot-swe-agent`. Trailers undercount: an attribution ban existed in AGENTS.md until `c5441fed` (2026-08-08), and Codex, Grok and Copilot sessions leave no trailer. The repo's own files say "This code is mostly agent-written" (AGENTS.md:163-165 @9f29b44c) and "Most of the code here is written by an agent and reviewed by one person in a hurry" (`agent-os/standards/development/clean-code.md`:3) | `git log --format=%B \| grep -iE '^co-authored-by:'`; `git shortlog -sne HEAD` |
+| Mostly model-written | 598 of 1,892 commits (32%) carry a model trailer: Claude Opus 5.5 264, Claude Opus 5 249, Claude Sonnet 5.5 38, Claude Sonnet 5 34, Claude 7, Cursor 6; after the attribution ban was dropped (2026-08-08), 598 of 1,461 non-merge, non-Dependabot commits (41%) carry one. Two commits authored by "Claude", two by "Cursor Agent", one closed PR by `app/copilot-swe-agent`. Trailers undercount: an attribution ban existed in AGENTS.md until `c5441fed` (2026-08-08), and Codex, Grok and Copilot sessions leave no trailer. The repo's own files say "This code is mostly agent-written" (AGENTS.md:163-165 @9f29b44c) and "Most of the code here is written by an agent and reviewed by one person in a hurry" (`agent-os/standards/development/clean-code.md`:3) | `git log --format=%B \| grep -iE '^co-authored-by:'`; `git shortlog -sne HEAD` |
 | One person or tiny team | One human (GitHub `lraulin`) under three email identities: 1,861 commits; `dependabot[bot]` 27 (bot); "Claude" 2 and "Cursor Agent" 2 (agents) | `git shortlog -sne HEAD` |
 
-Verdict: qualifies on all four criteria. It is large, one person, and mostly model-written by the repo's own statement, with trailers on 31% to 41% of commits. "Long-lived" holds only at the low end: about 4.5 months of activity, intense in August and September and tapering to maintenance by November and December.
+Verdict: qualifies on all four criteria. It is large, one person, and mostly model-written by the repo's own statement, with trailers on 32% to 41% of commits. "Long-lived" holds only at the low end: about 4.5 months of activity, intense in August and September and tapering to maintenance by November and December.
 
 ## What the project is
 
@@ -82,7 +82,7 @@ Review. There is no human review record on GitHub: 0 issues, and PR reviews come
 
 1. The 2026-08-07 overnight report first raises per-user time zones. The 2026-09-12 report says: "**Per-user timezone is still the biggest open date question** (08-07, 08-25, 08-30). About 40 server-side `localDateKey(...)` calls read the _server's_ zone, UTC on Vercel ... The test suite pins `TZ=America/New_York`, so nothing in the gate sees it" (`agent-os/overnight/2026-09-12.md`:424-427 @9f29b44c).
 2. In the meantime fixes landed site by site: `7e29ea96` 2026-08-25 "Read finance today from the wall clock, not UTC"; `2c0f0272` and `4e85beef` 2026-09-12; `af10984c` 2026-10-01 "Read "today" in Eastern time for the finance agent tools".
-3. The decision was finally made in code, not in a spec or the overnight queue: `3cad66a8` 2026-10-13 creates `src/lib/schedule/readerZone.ts`, whose comment reads "One constant rather than a lookup: this is a one-person app and Lee's zone is the reader's zone" (`readerZone.ts`:12-14), with `READER_TIME_ZONE = "America/New_York"`, now referenced 28 times in `src`. `agent-os/standards/development/dates.md` does not mention it (`git grep READER HEAD -- agent-os` returns nothing).
+3. The decision was finally made in code, not in a spec or the overnight queue: `3cad66a8` 2026-10-13 creates `src/lib/schedule/readerZone.ts`, whose comment reads "One constant rather than a lookup: this is a one-person app and Lee's zone is the reader's zone" (`readerZone.ts`:12-14), with `READER_TIME_ZONE = "America/New_York"`, now appearing 24 times in 10 files under `src` (`git grep -o READER_TIME_ZONE HEAD -- src`). `agent-os/standards/development/dates.md` does not mention it (`git grep READER HEAD -- agent-os` returns nothing).
 
 ### Unit of work 3 (late phase): a cloud agent breaks master, and a bot-approved PR repairs it
 
@@ -105,7 +105,7 @@ Where it breaks:
 - Status lines lag reality. `5bc3d713` (2026-11-10) "Freeze eight specs whose work is done and verified" says "Six had every acceptance box met and were only never closed".
 - Freezing does not guarantee checked boxes. `2026-08-22-1948-zero-based-budget/plan.md` is frozen (2026-08-22, line 3) with all 9 acceptance boxes unchecked (lines 234-250), and ten frozen specs have unchecked boxes.
 - 64 of 214 spec folders are not cited in the roadmap, including October work such as `2026-10-30-0900-mcp-budget-editing`, so the roadmap is not a complete "done" list.
-- Seven specs stay active because they wait on the human. `2026-07-30-2126-apple-reminders-drain` reads "server side complete and verified; awaiting on-device Shortcut run", and `c7d869fa` (2026-10-24) "Spell out the Amazon capture Lee runs before both specs freeze" records the blocking step.
+- Seven specs are still active, and at least three of them wait on a human step. `2026-07-30-2126-apple-reminders-drain` reads "server side complete and verified; awaiting on-device Shortcut run", and `c7d869fa` (2026-10-24) "Spell out the Amazon capture Lee runs before both specs freeze" records the blocking step.
 
 The problem is visible in the repository: yes (the cleanup commit above).
 
@@ -131,7 +131,7 @@ What they do:
 - The overnight skill tells unattended agents to take "deferred follow-ups explicitly listed at the end of a frozen spec" (`overnight/SKILL.md`:96-99).
 
 Evidence of loss:
-- 143 frozen plans have a Follow-ups section with 405 bullet items, of which only 15 contain done/shipped/superseded markers. By rule frozen specs are not edited, so a follow-up done later is never marked there. Inferred: the follow-up lists are effectively write-only unless the roadmap repeats them.
+- 151 frozen plans have a Follow-ups heading, holding 447 top-level bullet items; only 10 of those bullets contain the word done, shipped or superseded, and some of those 10 are not completion markers (script over `##`/`###` Follow-ups headings in frozen `agent-os/specs/*/plan.md`, top-level `- ` bullets). By rule frozen specs are not edited, so a follow-up done later is never marked there. Inferred: the follow-up lists are effectively write-only unless the roadmap repeats them.
 - Overnight "Noticed but didn't touch" holds 113 items across 22 reports. The roadmap never references `agent-os/overnight/` (`grep -c overnight roadmap.md` = 0). Example: the 2026-10-16 report notes a monthly task recurrence drifting from the 31st to the 28th (`src/lib/recurrence/pattern.ts:134`), and `pattern.ts` has no commit since.
 - Only the first three overnight reports (Aug 4-6) mark their decisions closed ("Decisions — done ... closed on 2026-08-07"); 2026-08-07 through 2026-10-12 carry 45 "Needs a decision" items with no closed markers (script count), apart from one struck-through item on 10-16.
 - Roadmap deferrals went stale the other way: `ef7117aa` (2026-09-10) "Stop the roadmap deferring Find deep links that shipped ... A reader planning from the roadmap would have picked up finished work."
@@ -168,7 +168,7 @@ What they do:
 Evidence it was needed: `4ab3391f` found that the YNAB-wins budget rule "lived only in Claude's private memory, so every other harness started from the opposite default", and that "The completion-cascade decision was likewise memory-only". Both moved into the repository.
 
 Where it breaks:
-- `Spec:` trailer use fell from 333 commits in August to 29 in September and 29 in October (`git log --format='%ad %(trailers:key=Spec,valueonly)'`). Implementation commits often omit it (unit of work 1).
+- `Spec:` line use fell from 405 commits in August to 67 in September and 58 in October (commits whose message has a line starting `Spec:`, `git log --format=%B`; git's trailer parser finds only 333, 29 and 29 because many messages put a blank line between `Spec:` and `Co-Authored-By:`). Implementation commits often omit it (unit of work 1).
 - Decisions settled in code comments (`READER_TIME_ZONE`) do not reach the standards.
 
 ### P7 The product drifts from the intent
@@ -368,10 +368,10 @@ Skills: shape-spec grew from 267 lines (as `.claude/commands/agent-os/shape-spec
 
 - Author says "Significant work is shaped with `/shape-spec`" (AGENTS.md:194). Backed through October (214 specs). Not after: 0 spec folders in November and December despite 151 commits, and some November commits are behaviour changes (e.g. "Retire the budget Move up and Move down commands", 2026-11-10).
 - Author says "Specs ... say so" when diverging, and frozen specs are as-built records. Mostly backed (1,849 checked boxes); counter-example: zero-based-budget frozen with 9 unchecked.
-- Author says commits.md "trailer ... is the link from a blamed line back to intent". Partly backed: 541 `Spec:` lines, concentrated in August (333 commits); implementation commits often lack it.
+- Author says commits.md "trailer ... is the link from a blamed line back to intent". Partly backed: 541 `Spec:` lines, concentrated in August (405 commits); implementation commits often lack it.
 - Author says "Nobody reviews these before they land" (AGENTS.md:15). Backed: 0 human reviews on any PR; only bot reviews.
 - Author says the AGENTS.md 2026-10-30 audit removed contradictions. Mostly backed, but the specs README contradiction (standards "often full text") survives, and shape-spec's "~86 KB" is stale.
-- Author says "This code is mostly agent-written" (AGENTS.md:164). Plausible; trailers show 31% to 41% (see Qualification for the undercount reasons). Not independently verifiable.
+- Author says "This code is mostly agent-written" (AGENTS.md:164). Plausible; trailers show 32% to 41% (see Qualification for the undercount reasons). Not independently verifiable.
 - Assignment notes say "a status-against-intent example". Backed at feature level (specs plus roadmap) and for one parity matrix. Not backed at mission level.
 
 ## Costs, limits, and what does not transfer
@@ -438,7 +438,7 @@ Skills: shape-spec grew from 267 lines (as `.claude/commands/agent-os/shape-spec
 
 ## Open questions and thin evidence
 
-- Model share is uncertain: trailers cover 31% to 41%. Codex, Grok and Copilot sessions leave no mark, and before 2026-08-08 attribution was banned. The repository's "mostly agent-written" claim is not independently testable.
+- Model share is uncertain: trailers cover 32% to 41%. Codex, Grok and Copilot sessions leave no mark, and before 2026-08-08 attribution was banned. The repository's "mostly agent-written" claim is not independently testable.
 - Why `/overnight` stopped after 2026-10-16 is not stated anywhere. Neither is whether the 45 open "Needs a decision" items were resolved off-repository (for example in chat).
 - The `planner-agent` repository named in README.md:50-52 (conversation prompts and skills) is not public, so the assistant-side management cannot be studied.
 - Whether `docs/agent-api.md` matches the registry at HEAD was not verified (nothing was run).

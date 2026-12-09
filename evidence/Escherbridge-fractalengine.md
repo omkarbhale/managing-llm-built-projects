@@ -17,7 +17,7 @@ A Rust (Bevy + egui) peer-to-peer 3D "spatial analytics engine" built in eight m
 | Large | 586k lines of Rust in 1,189 `.rs` files; 148k lines of markdown in 819 `.md` files; 2,566 tracked files; 27 workspace members | `( cd <clone> && git ls-files -z -- '*.rs' \| xargs -0 cat \| wc -l )`; same for `*.md`; `Cargo.toml@7122f1e` `members` |
 | Long-lived | 2026-03-21 to 2026-11-20 (8 months). Commits per month: Mar 23, Apr 16, May 6, Jun 1, Jul 125, Aug 29, Sep 0, Oct 241, Nov 1,232 | `git log --format=%ad --date=format:%Y-%m \| sort \| uniq -c` |
 | Commit count | 1,673; 2 merge commits; direct to `main` | `git rev-list --count HEAD`; `git rev-list --merges --count HEAD` |
-| Authors | The owner (two display names, three emails): 1,104. `Codex` <codex@openai.com>: 359 (all 2026-11-01..03). `hermes-agent`: 210 (2026-07..10, committing with the owner's email). `atooz`: 1 | `git shortlog -sne HEAD` |
+| Authors | The owner (two display names, two emails): 1,103. `Codex` <codex@openai.com>: 359 (all 2026-11-01..03). `hermes-agent`: 210 (2026-07..10, committing with the owner's email). `atooz` (the owner's gmail address): 1 | `git shortlog -sne HEAD` |
 | Model-written signals | 1,222 commits carry a `Co-authored-by` trailer. Trailer lines: Claude Haiku 5.5 411, Opus 5.5 234, Fable 5 126, Fable 5.1 109, Fable 5.2 90, Sonnet 5.5 84, Opus 4.8 56, Sonnet 5 31, Opus 5 19, Codex 18, Sonnet 4.6 15, factory-droid[bot] 14, Opus 4.6 14, others 7. Adding commits authored by `Codex` or `hermes-agent` gives **1,585/1,673 (94.7%)** with an agent author or trailer. The remaining 88 are mostly March to May commits by the owner | `git log --format=%B \| grep -iE '^co-authored-by:' \| sed 's/<.*//' \| sort \| uniq -c`; awk over `%an` + `%(trailers)` |
 | Repository's own statement | Root AGENTS.md: "the canonical reference for AI agents (Claude, Codex, etc.) working on this codebase" (AGENTS.md@7122f1e:3) | file |
 | Team size | One human. Every agent identity commits under the owner's identity or a tool identity. No external contributors, issues or PRs | shortlog; `gh-axi` |
@@ -40,7 +40,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
 |---|---|---|---|---|---|---|---|
 | Conductor bundle README | conductor/README.md | Declares `conductor/` "open project management" (D-70); says metadata.json is "machine source of truth" | 28 lines | 2026-07-17 (hermes-agent) | 2026-07-17 | agent | stale-ish (1 commit) |
 | Live board | conductor/tracks.md | Track list ordered by roadmap slate; status conventions; dated bookkeeping notes | 565 lines, 66 commits | 2026-03-21 (Conductor setup `c099b7b`) | 2026-11-20 | agent (Claude) | yes, but counts are "historical snapshots" (tracks.md:13) |
-| Track folders | conductor/tracks/<id>/ (50 live), conductor/tracks/_archive/<id>/ (90) | spec.md, plan.md, metadata.json, and later retro.md, completeness-turnN.md, review-*, checkpoint.md, evidence/, slices.json | 140 metadata.json, 138 spec.md, 95 plan.md, 26 completeness-turn*.md, 23 retro.md, 232 review files | 2026-03 | 2026-11-20 | agents | yes |
+| Track folders | conductor/tracks/<id>/ (50 live), conductor/tracks/_archive/<id>/ (90) | spec.md, plan.md, metadata.json, and later retro.md, completeness-turnN.md, review-*, checkpoint.md, evidence/, slices.json | 140 metadata.json, 138 spec.md, 95 plan.md, 26 completeness-turn*.md, 23 retro.md, 286 paths containing "review" | 2026-03 | 2026-11-20 | agents | yes |
 | Doneness ledger | conductor/doneness-ledger.md | Classified remaining-work queue (AGENT_DOABLE_RATIFIED, NEEDS_RATIFICATION, USER_GATED, NO_GO, OFF_STRATEGY_OR_SPEC_ONLY, STALE_OR_OBSOLETE) with ID, size, source, evidence and acceptance per row | 394 lines, 27 commits | 2026-10-11 (`97663e4`, hermes-agent) | 2026-11-20 | agents | bursts only (see P1) |
 | Accountability critic log | conductor/accountability-log.md | A periodic "critic" agent audits the orchestrator; numbered directives (AC-1..), dispositions ACCEPT/OVERRIDE, review findings (OF-1..14), user directives | 794 lines, 58 commits | 2026-10-13 | 2026-11-14 | agents | stopped after 2026-11-14 |
 | Runbook | conductor/RUNBOOK.md | Session-open "grill loop" protocol; State; Decisions; Assumptions ranked by reversal cost; Environment; Continuation plan; Session log | 1,770 lines, 99 commits | 2026-08-16 (`00e2189`) | 2026-11-20 | agents | yes, growing |
@@ -55,7 +55,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
 | Root agent instructions | AGENTS.md | Architecture guide, manager pattern, anti-patterns, test execution policy, pointers to nested docs | 385 lines | 2026-04-11 | 2026-11-20 | owner + agents | yes |
 | Directory AGENTS.md | 90 files under crates/tools (e.g. fe-sync/src/AGENTS.md 2,714 lines) | "Design rationale, the 'why', and cross-cutting notes"; code holds one-line `§anchor` pointers | 38,543 lines across 91 files incl. root | first 2026-07-04/10 | 2026-11-20 | agents | yes, growing fast |
 | Code style guides | conductor/code_styleguides/{general,rust,ui_ux}.md | Conventions, including the directory-AGENTS.md rule | 204 / 288 / 213 lines | 2026-03-21 / 07-17 | 2026-10-13 | agents | yes |
-| Claude assets | .claude/agents/design-patterns.md, .claude/skills/fe-qa-pass/SKILL.md; .codex/agents/design-patterns.toml | Reviewer subagent (Opus); QA-pass skill driving the real app | 107 / 132 / 99 lines | 2026-05-13 / 2026-11-01 | 2026-11-01 | agents | QA skill unchanged since creation |
+| Claude assets | .claude/agents/design-patterns.md, .claude/skills/fe-qa-pass/SKILL.md; .codex/agents/design-patterns.toml | Reviewer subagent (Opus); QA-pass skill driving the real app | 107 / 132 / 99 lines | 2026-05-13 / 2026-11-01 | 2026-11-01 | agents | QA skill unchanged since its creation day (5 commits, all 2026-11-01) |
 | Untracked orchestration | `.omc/` (gitignored since `8328d43` 2026-03-22): `.omc/plans/*.js` workflow scripts, `.omc/accountability/critic-brief.md`, tick reports, `.omc/state/bus/passoff-*.md` | The actual dispatch layer: oh-my-claudecode workflows, critic brief, cross-session pass-offs | not in repo | — | — | agents | in use, invisible to readers (see P12) |
 | QA evidence | qa/ (tracked 2026-11-01..05, untracked by `accda61` 2026-11-06) | QA pass verdicts, findings.jsonl, scenario catalog J01–J11 | deleted from index | 2026-11-01 | 2026-11-06 | agents | moved off-repo |
 | CI | .github/workflows/build-artifacts.yml, release.yml | fmt, cargo-deny, scoped `cargo test` (fe-ui, fe-terrain, fractalengine + 2 fe-sync tests), artifacts; release on `v*` tags only | 2 workflows | 2026-07-14 | 2026-11 | agents | yes. No `v*` tag ever cut (`git tag` lists only `latest`) |
@@ -73,7 +73,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
 
 **Unit of work walked end to end: terrain proposal delta visualisation (2026-10-25/26).**
 1. Intent and finding: during the owner's only recorded hands-on session (2026-10-25 19:13), finding F5 says "terrain proposals save but show NO visible delta — the whole point is volume reporting" (accountability-log.md@7122f1e:660-668).
-2. Plan: "opus planner drafts track terrain_proposal_delta_viz_20261025 (docs only)". Commit `52eccdc` (2026-10-25, "docs(conductor): … track — spec + plan (in-app F5)", Claude Fable 5). metadata.json records `origin: "in-app finding F5"` and four `root_causes` with file:line (tracks/terrain_proposal_delta_viz_20261025/metadata.json@7122f1e).
+2. Plan: "opus planner drafts track terrain_proposal_delta_viz_20261025 (docs only)". Commit `52eccdc` (2026-10-25, "docs(conductor): … track — spec + plan (in-app F5)", Claude Fable 5). metadata.json records `origin: "in-app finding F5 (2026-10-25): …"` and four `root_causes` with file:line (tracks/terrain_proposal_delta_viz_20261025/metadata.json@7122f1e).
 3. Decisions: the spec carried 12 open decisions with recommended defaults. On 2026-10-26 the user, asked through AskUserQuestion, said "LAUNCH delta-viz P1+P2 with best-guess ODs: all 12 recommended options ADOPTED as D-DV-1..12" (accountability-log.md:701-706). plan.md §0 records each with a reversal cost ("D-DV-4 … *Medium*").
 4. Agent work: three waves. `95ac555` "wave 1 — S1, S1b (tests deferred)" (Sonnet 5), `585784b` "wave 2" (Fable 5), `5bf9883` "wave 3" (Sonnet 5), all 2026-10-26 between 04:40 and 05:51.
 5. Review: `9165f75` "S7 review-and-fix + track tests green" (06:37). The log notes the review "CAUGHT A GATE BLIND SPOT … `cargo test -p fe-terrain` does NOT enable the `render` feature, so the S2/S5 Bevy-app tests … silently never ran in waves 1-3". It turned this into a standing rule (accountability-log.md:708-716).
@@ -102,7 +102,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - The ledger frontmatter says `updated: 2026-10-13` while its body carries edits dated up to 2026-11-20 (doneness-ledger.md:1-5, 38, 118).
 - **Class totals overstate what remains.** The "Remaining work by class" table says 125 AGENT_DOABLE_RATIFIED items (doneness-ledger.md:96). Of those 125 rows, **74 have titles starting with `DONE` or `DONE-pending-sweep`**; done rows are kept in place rather than removed (awk over the AGENT_DOABLE section). The per-class row counts themselves do verify: 125/30/15/16/18.
 - **Cost.**
-  - The ledger got 23 of its 27 commits in a single campaign (2026-10-11..15); after that only 4 commits (10-25, 10-31, 11-13/14, 11-20) while the repository made about 1,100 commits (sizes.sh over the ledger).
+  - The ledger got 22 of its 27 commits in a single campaign (2026-10-11..15); after that only 5 commits (10-25, 10-31, 11-13, 11-14, 11-20) while the repository made about 1,100 commits (sizes.sh over the ledger).
   - Round 5 was **appended** as a separate table ("Round 5 status (2026-11-14, I5-CONDUCTOR)", :376) instead of reconciled into the per-track table.
   - tracks.md disclaims itself: "The dated track counts and early status prose below are historical snapshots, not a fresh current census" (tracks.md:13).
 - **Where it breaks.** Status is kept true only by expensive audit passes: three auditors plus a consolidator in October, and about ten completeness critics in round 4. Between passes, four sources (metadata, board, ledger, plan ticks) diverge. Inferred: "machine source of truth" did not hold, because nothing validates metadata.json against the closed status set.
@@ -121,7 +121,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - Test filters silently ran zero tests: "the R1/R2 filters silently ran 0 tests until 5067e466" (AGENTS.md:257); "`cargo test -p fe-terrain` does NOT enable the `render` feature … silently never ran" (accountability-log.md:711-714).
   - `49e57b3` (2026-11-14): "test: repair thirteen stale tests in fe-database, fe-sync and fe-api".
 - **Hotspots.** The files most often touched by `fix` commits are fe-database/src/lib.rs (45), fe-ui/src/verse_manager/db_results/mod.rs (39), fe-database/src/op_log.rs (39) and fe-sync/src/sync_thread.rs (33) (`git log -i -E --grep='^fix' --name-only -- '*.rs' | sort | uniq -c`).
-- **Cost.** 550 commits start with `fix`. 34 commit messages use "honest" and 18 "truth/truthful" (e.g. `acd719c` "report external fallback honestly", `3b8297b` "honest restart guidance"). Inferred: agent-written UI and status code repeatedly claimed more than it did, and later passes made it "honest".
+- **Cost.** 541 commit subjects start with `fix` (`git log --format=%s | grep -ciE '^fix'`). 34 commit messages use "honest" and 18 "truth/truthful" (e.g. `acd719c` "report external fallback honestly", `3b8297b` "honest restart guidance"). Inferred: agent-written UI and status code repeatedly claimed more than it did, and later passes made it "honest".
 - **Problem visible:** yes.
 
 ### P3 Deferred things vanish
@@ -141,15 +141,15 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   | Date | Files | Lines |
   |---|---|---|
   | 2026-05-01 | 1 | 263 |
-  | 2026-07-15 | 26 | 3,713 |
+  | 2026-07-15 | 26 | 3,725 |
   | 2026-08-01 | 34 | 6,522 |
   | 2026-10-01 | 47 | 9,801 |
-  | 2026-10-15 | 50 | 17,722 |
-  | 2026-11-01 | 50 | 20,473 |
+  | 2026-10-15 | 50 | 18,133 |
+  | 2026-11-01 | 50 | 20,952 |
   | 2026-11-10 | 84 | 34,319 |
   | 2026-11-21 | 91 | 38,543 |
 
-  Command: `git rev-list -1 --before=<date> HEAD`, then summed `wc -l` of every AGENTS.md at that commit. The largest files are fe-sync/src 2,714, fe-api 2,699, fractalengine/src 2,474 and fe-database/src 2,348 lines. fe-sync/src/AGENTS.md has 60 headings, many named after QA IDs ("§stable-port … (QA-0145, 2026-11-07)").
+  Command: `git rev-list -1 --before='<date> 23:59' HEAD` (a bare date takes the current time of day, so it gives different results on different runs), then summed `wc -l` of every AGENTS.md at that commit. The largest files are fe-sync/src 2,714, fe-api 2,699, fractalengine/src 2,474 and fe-database/src 2,348 lines. fe-sync/src/AGENTS.md has 60 headings, many named after QA IDs ("§stable-port … (QA-0145, 2026-11-07)").
 - **Code pointers.** 1,978 references to `AGENTS.md` across 855 `.rs` files; 310 distinct `§anchor` names. About 4 point at anchors that exist nowhere as headings (`§kv`, `§plugin-bridge`, `§portal-install`, `§portal-resolver`); a few more match only loosely (grep over all AGENTS.md text at HEAD).
 - **Instructions restated in many files.** The clippy decision ("user decision 2026-11-09") is cited in 18 files. Policies are also restated outside the repository's instruction files: the goal prompt `tracks/project_completion_20261104/goal-service.txt` (2026-11-04) still requires "workspace/all-targets Clippy with warnings denied", which contradicts the later rule.
 - **Cost and where it breaks.** Inferred: directory AGENTS.md is effectively a per-module decision log and changelog, not an instruction file. It grows with every QA finding because the rule routes every "why" there, and nothing prunes it. The root file stays small only because content is pushed down.
@@ -163,7 +163,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - test-batches.md maps tests to "usability regions … around how a user actually encounters the app, not crate boundaries" (test-batches.md:24-26).
   - Commit scopes must be crate names (workflow.md:123-133).
   - Hand-offs name file owners: "N5-08 still HANDED-OFF (fe-api/src/network.rs owner)" (accountability-log.md).
-- **Where it breaks.** The root map is partly stale. It says NavigationManager lives at `fe-ui/src/node_manager.rs`, VerseManager at `verse_manager.rs`, and "Add the panel rendering function to `panels.rs`" (AGENTS.md:142, 161, 303-332). At HEAD `verse_manager`, `node_manager` and `panels` are directories; the File Ownership Map lines 232-236 were updated to the directories, the prose was not. workflow.md lists "22 crates" as commit scopes (workflow.md:125); Cargo.toml has 27 members.
+- **Where it breaks.** The root map is partly stale. It says NodeManager lives at `fe-ui/src/node_manager.rs`, VerseManager at `verse_manager.rs`, and "Add the panel rendering function to `panels.rs`" (AGENTS.md:142, 161, 303-332). At HEAD `verse_manager`, `node_manager` and `panels` are directories; the File Ownership Map lines 232-236 were updated to the directories, the prose was not. workflow.md lists "22 crates" as commit scopes (workflow.md:125); Cargo.toml has 27 members.
 - **Problem visible:** partly (stale pointers inside the instruction file).
 
 ### P6 Decisions do not persist
@@ -183,14 +183,14 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - (c) Round-4 completeness critics check each spec FR/NFR as complete/partial/missing/obsolete/blocked-user/pending-run with file:line evidence. Across the 23 turn-4 files the rough tally is about 420 complete, 83 partial, 15 missing, 33 blocked-user, 10 obsolete, 6 pending-run (awk over table cells; approximate).
   - (d) The owner's in-app findings become tracks directly (F5, delta-viz).
 - **Where it breaks.**
-  - The alignment verdict exists on only 32 tracks, all `assessed: 2026-07-14`; none of the 38 tracks created later carry one (jq over metadata.json).
+  - The structured alignment verdict (verdict, priority, rationale) exists on only 31 tracks, all `assessed: 2026-07-14`, and none was re-assessed. 29 tracks created later carry only a free-text `alignment` line instead (jq `.alignment|type` over metadata.json).
   - product.md itself admits "hands-on checking in the app is still rare … The one session on 2026-10-25 found 6 bugs" (product.md:91-93, 130-131).
   - The project_completion goal prompt pushes scope outward: "expanded scope is persisted in Conductor" (tracks.md:13).
 - **Problem visible:** yes. The pivot was explicit and recorded; the per-track intent check was done once and not repeated.
 
 ### P8 Documents drift from the code
 - **What they do.**
-  - "Truth passes" as explicit slices: `3a1eaf7` (2026-11-13, "shipped-docs truth pass for MSRV, crate count, MCP tools…") and `1958882` (2026-11-14, "truth pass on clippy, CI sweep scope, MCP counts"). 101 commits mention truth/drift/recount/reconcile/re-verify.
+  - "Truth passes" as explicit slices: `3a1eaf7` (2026-11-13, "shipped-docs truth pass for MSRV, crate count, MCP tools…") and `1958882` (2026-11-14, "truth pass on clippy, CI sweep scope, MCP counts"). 107 commits mention truth/drift/recount/reconcile/re-verify (`git log -i -E --grep='truth|drift|recount|reconcil|re-verif'`).
   - A `## diagram-truth` footer of code anchors "so drift is easy to spot" (docs/diagrams.md@7122f1e:171-173).
   - Test assertions as doc oracles: `assert_eq!(TOOLS.len(), 64, "DEC-C14: …")` (fe-api/src/mcp/mod.rs@7122f1e:858-863), which fe-api/AGENTS.md:89 cites ("64-row `ToolSpec` table (length assert `mcp/mod.rs:859`)").
   - The ledger STALE_OR_OBSOLETE class lists doc and TODO cleanups.
@@ -200,7 +200,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - docs/diagrams.md "re-verified 2026-11-14" anchors: `fractalengine/src/main.rs:144` is now `let ch = ChannelHandles::new();`, and `spawn_network_thread` is at :146. `fractalengine/src/plugin_bridge.rs:4553` no longer exists (it became the `plugin_bridge/` directory). All this happened within 6 days of re-verification.
   - docs/architecture.md (last changed 2026-07-15) says "`fe-network` is an iroh networking helper used only by `fe-sync`". fe-network/Cargo.toml has `libp2p` and no iroh, and root AGENTS.md:42 says "no iroh dependency". architecture.md also shows only 6 crates.
   - Ledger rows overtaken by code: FEUI-IDENTITY-TODO ("Stale NodeIdentity TODO", fe-ui/src/plugin.rs:795) — there is no TODO in plugin.rs at HEAD and `NodeIdentity` is threaded at :1212. FEUI-MANIFEST-SAVE ("PetalManifestSave only logs (silent failure)", NEEDS_RATIFICATION) — at HEAD fe-ui/src/actions/mod.rs:1487-1490 saves through `requirements_state::save` and shows an error. Both are still listed as open.
-  - test-batches.md:20 claims "**4242 total**" tests, while HEAD has 3,825 `#[test]` + 677 `#[tokio::test]` = 4,502 (`git grep -cE`).
+  - test-batches.md:22 claims "**4242 total**" tests, while HEAD has 3,825 `#[test]` + 677 `#[tokio::test]` = 4,502 (`git grep -cE`).
   - .gitignore contradicts itself: "QA pass screenshots (fe-qa-pass skill) - verdict.md + findings.jsonl are tracked" sits beside `/qa/` being ignored since `accda61`. fe-qa-pass/SKILL.md (unchanged since 2026-11-01) still names `qa/features.md` etc. as "the canonical contract".
   - The ledger cites untracked files as evidence (`.omc/accountability/tick-20261015-0908.md`, doneness-ledger.md:83).
 - **Cost.** Line-number citations (file:line everywhere in the ledger, AGENTS.md and completeness files) rot within days. The repository answers by re-citing ("this pass only re-cites its drifted line numbers", doneness-ledger.md:29), which is recurring bookkeeping.
@@ -292,7 +292,7 @@ No evidence found for: none of P1–P12 lacked evidence.
 - Product.md's "Built but not wired" list is an unusually honest summary (for example, the plugin host "runs in the host binary behind an opt-in admission gate … No package can be installed in-app yet").
 
 **What happened over time.**
-- Each investigation was a **one-off campaign**. The alignment verdict was never re-assessed after 2026-07-14 and is missing from 38 later tracks.
+- Each investigation was a **one-off campaign**. The structured alignment verdict was never re-assessed after 2026-07-14; later tracks got only a free-text `alignment` line.
 - The ledger was maintained densely for five days, then appended to rather than reconciled. At HEAD it contradicts metadata on at least four tracks, its "remaining" class counts include 74 DONE rows, and two open rows are already resolved in code.
 - product.md's status list (2026-10-31) is already wrong on the MCP count three weeks later.
 - The human-facing checklist (607 boxes) is almost untouched.
@@ -316,7 +316,7 @@ Inferred: the hypothesis works as a periodic audit by agents with code access. I
 
 - **Structure.** Project Overview; Crate Structure; fe-webview; 4-Level Hierarchy; 3 Manager Pattern; Key Bevy Patterns; File Ownership Map; Test execution policy (user directive 2026-11-07); What NOT to Do (7 anti-patterns); Entry Points for Common Tasks; §petal-map; §tileset-p2p; and one-line pointers ("Licensed hexons: fe-hexon/src/AGENTS.md §entitlement …").
 - **Layering.** The root file points into 90 directory AGENTS.md files by `§section` names (AGENTS.md:6, 24-26, 40, 103-107, 349-385). Directory files are module notes whose headings are dated and tied to IDs (fe-sync/src/AGENTS.md: 60 headings, such as "§relay-health (track `p2p_asset_streaming_20260718` FR-1 / decision D-77; SYNC-RELAYWATCH 2026-10-11)").
-- **Totals over time:** 1 file / 263 lines (May), 26 / 3,713 (mid-July), 47 / 9,801 (Sept), 50 / 20,473 (Nov 1), 91 / 38,543 (Nov 21). 36 directory files were added in November alone (`git log --diff-filter=A -- '*/AGENTS.md'` by month).
+- **Totals over time:** 1 file / 263 lines (May), 26 / 3,725 (mid-July), 47 / 9,801 (Sept), 50 / 20,952 (Nov 1), 91 / 38,543 (Nov 21). 42 directory files were added in November alone (`git log --diff-filter=A -- '*/AGENTS.md'` by month).
 - **How the root is kept small.** By rule, everything is pushed down. code_styleguides/general.md requires moving multi-line doc comments into the directory AGENTS.md on next edit ("Grandfather / migration rule … never as a bulk rewrite. Every crate gains an `AGENTS.md` lazily on first substantive edit", general.md@609db51:86-91). Code then points back with `§anchor` (1,978 references in 855 `.rs` files).
 - **Other instruction files.**
   - conductor/workflow.md: 234 → 209 lines. Rewritten on 2026-07-17 from stock Conductor (TDD, ">80% coverage", git notes, per-task commits) to "track is the source of truth … One sweep at the end … Verification evidence lives in the track folder, **not** git notes" (workflow.md@c099b7b vs @7122f1e).
@@ -367,7 +367,7 @@ Inferred: the hypothesis works as a periodic audit by agents with code access. I
 - **Per-wave advocate/critic ritual.** Introduced 2026-10-31; "The per-wave ritual is superseded by round-4 critic lanes" (accountability-log.md, 2026-11-13 entry).
 - **Hourly critic cron.** Attempted 2026-10-13 and "denied by the permission classifier"; the critic ran at workflow boundaries instead (accountability-log.md:14-15).
 - **LLM peer agents in the P2P swarm simulator.** Tried 2026-11-07 ("minutes per step … ~90k tokens per peer per tick"); replaced by a "PRE-SCRIPTED swarm simulation" (accountability-log.md:779-780).
-- **Roadmap alignment verdicts in metadata.** Introduced 2026-07-14; never repeated per track. Replaced by the prose re-audit of 2026-10-31 and the completeness critics.
+- **Roadmap alignment verdicts in metadata.** Introduced 2026-07-14; never re-assessed. Later tracks carry only a free-text `alignment` line. Replaced by the prose re-audit of 2026-10-31 and the completeness critics.
 - **Single-use handoff files** (`.claude/next-session-prompt.md` 2026-04-28; `conductor/handoff-20261101-qa-chain.md`). Each has 1 commit; replaced by RUNBOOK §8 Session log and the untracked pass-off bus.
 
 ## Claims versus evidence
