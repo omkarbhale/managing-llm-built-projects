@@ -65,7 +65,7 @@ Verdict: large (yes, strongly), long-lived (yes, about 10.5 months), mostly mode
 
 ## How work flows
 - **Intent.**
-  - Larger work starts as a GitHub "Roadmap:" issue. The issue gives Outcomes, a Delivery sequence of numbered PRs, Design constraints, Adjacent items, and often "What works today, and why it is not enough", read against a named `main` sha (#534, #1002, #1369, #1449, #2553).
+  - Larger work starts as a GitHub "Roadmap:" issue. The issue gives Outcomes, a Delivery sequence of numbered PRs, Design constraints, Adjacent items, and, in the newer ones, "What works today, and why it is not enough" (#1449, #2553, #2612), which #2553 reads against a named `main` sha (`4169316`); #534, #1002 and #1369 have no such section.
   - Smaller work starts as an issue in a fixed shape: "The situation / What works today, and why it is not enough / Ask", with file and line citations (#2612, salmonumbrella, 2026-12-09).
   - Many issues are filed in bursts: 27 issues on 2026-12-09 alone, nearly all by salmonumbrella (items.tsv from the issues API).
 - **Sizing.**
@@ -296,7 +296,7 @@ No evidence found for: none. All of P1–P12 have some evidence.
 
 ## Intent and status: the hypothesis
 Partly found, and done in GitHub issues rather than files.
-- **The format.** "Roadmap:" issues (24 found by title) write the high-level wish as "Outcomes" and add "Design constraints". The newer ones (#1449, #2553, #2612) add a "What works today, and why it is not enough" section: a gap analysis of the product against the wish, read against a named `main` sha, with file and line citations. They then list numbered rows (a delivery sequence, or a table with an Issue or PR column marked "none yet", "#2550", "(merged)", "(in progress)"). That is close to the hypothesis: wish → investigate fit → checklist of where things stand.
+- **The format.** "Roadmap:" issues (24 found by title) write the high-level wish as "Outcomes" and add "Design constraints". The newer ones (#1449, #2553, #2612) add a "What works today, and why it is not enough" section: a gap analysis of the product against the wish, with file and line citations; #2553 reads it against a named `main` sha (`4169316`), #1449 and #2612 name none. They then list numbered rows (a delivery sequence, or a table with an Issue or PR column marked "none yet", "#2550", "(merged)", "(in progress)"). That is close to the hypothesis: wish → investigate fit → checklist of where things stand.
 - **How it is maintained.**
   - #534 is the most mature example. It has 25 numbered steps with inline status and a linked-PRs block listing 23 PRs with state.
   - Contributors post "Roadmap status:" comments.
