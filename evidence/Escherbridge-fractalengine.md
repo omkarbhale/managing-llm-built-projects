@@ -173,7 +173,7 @@ Verdict: **qualifies on all four criteria.** It is large, active for eight month
   - (c) A **session-open "AGGRESSIVE GRILL LOOP"**: "every session opens by re-aligning with the user through a multi-round `AskUserQuestion` loop … Record each round's answers into §3 Decisions immediately … Unasked items become ranked lines in §4 Assumptions" (RUNBOOK.md:15-38, user directive 2026-10-12).
   - (d) **Decision records** in conductor/decisions/ (7 files).
   - (e) "User directive"/"user decision" dated citations: 55 occurrences at HEAD.
-- **Cost.** RUNBOOK §3 Decisions alone runs lines 972-1185. Decisions spread across the register, RUNBOOK §3, decisions/*.md, plan.md §0 and the accountability log. D-26, D-29, D-46 and D-53 have stayed open since 2026-10-13 because they need a user *action*, not a decision (spec.md:17-18).
+- **Cost.** RUNBOOK §3 Decisions alone runs lines 972-1185. Decisions spread across the register, RUNBOOK §3, decisions/*.md, plan.md §0 and the accountability log. D-26, D-29, D-46 and D-53 have stayed open since 2026-10-13: D-26 because the proposal put to the owner was not accepted, and D-29, D-46 and D-53 because they need a user *action*, not a decision (spec.md:16-17).
 - **Problem visible.** Reopening is handled explicitly: D-42 "supersedes its exit report's CONDITIONAL-GO" (tracks.md:36-40). The "user decision 2026-11-09" on clippy reversed months of "compile+clippy gates", and the repository records it as a decision rather than letting it drift. Policies flip back and forth (see Tried and abandoned) but each flip is dated.
 
 ### P7 The product drifts from the intent

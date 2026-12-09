@@ -2,6 +2,17 @@
 
 This chapter is about the always-loaded instruction file: the root `CLAUDE.md` or `AGENTS.md` and whatever it imports, which the harness (the program that runs an agent session) puts into every session. It covers why the file grows and what people did about it, at what cost. Decisions stored in the file belong to [06](06-decisions-do-not-stick.md), document growth in general to [09](09-a-new-file-for-everything.md), and rules shared across a team to [17](17-alone-or-in-a-team.md).
 
+## In brief
+
+- The file grows, though not every file does: the same rule returns louder, copies disagree, tools stop reading past a cap. Published studies show the same direction. [How to recognise it](#how-to-recognise-it)
+- Incidents, feature work, agents and installers all add lines. This is an inference: only a deliberate, costly human act removes them. [Why it happens](#why-it-happens)
+- A wholesale cut is the most common response, seen in about 35 independent repositories. Cuts did not hold on their own; some lost rules. [A wholesale cut, and checking that the cut lost nothing](#a-wholesale-cut-and-checking-that-the-cut-lost-nothing)
+- Moving detail on demand kept the always-loaded file smaller; the on-demand layer grew. Two splits failed outright. [Detail loaded on demand, and rules placed where their code lives](#detail-loaded-on-demand-and-rules-placed-where-their-code-lives)
+- Limits checked by a test held over short windows; limits held only by review were loosened. In graphty-org/graphty-monorepo the always-loaded file fell 78% from its peak, the total about 5%. [Size ceilings, in bytes rather than lines](#size-ceilings-in-bytes-rather-than-lines)
+- Where measured, prose deleted because a check enforces it stayed out over short windows. It does not fit rules about judgement or reply style. [Prose rules replaced by checks](#prose-rules-replaced-by-checks)
+- One canonical file removes duplication once; it does not stop growth. [One canonical file with pointers, or generated from one source](#one-canonical-file-with-pointers-or-generated-from-one-source)
+- Whether context files help, whether size itself matters and whether cutting is risky are unsettled; no repository measured agent behaviour before and after a cut. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 - You hear yourself say "CLAUDE.md is thousands of lines", or "we cut it, and a month later it was back".
@@ -116,7 +127,7 @@ A verified case study found the same: a size-cap lint shrank one `AGENTS.md` on 
 
 ### Shared organisation text (brief)
 
-One shared text, copied into each repository, holds the common rules. In the storytold organisation, local files that had peaked at up to 248 lines fell to under 100 after the shared block came in, and grew by 0 to 6 lines in three weeks.[^53] Hexalith/Hexalith.EventStore cut its `CLAUDE.md` from 293 to 15 lines on 2026-07-08, relying on an organisation-wide file that had grown from 38 to 369 lines two days earlier (380 by the day of the cut).[^54] The text moved rather than shrank: Hexalith's always-read total at HEAD is about 646 lines.[^54] Copies lag their source: after storytold's standard changed eleven more times, none of 36 copies carried the current text.[^53] The full account is in [17](17-alone-or-in-a-team.md).
+One shared text, copied into each repository, holds the common rules. In the storytold organisation, local files that had peaked at up to 248 lines fell to under 100 after the shared block came in, and grew by 0 to 6 lines in three weeks.[^53] Hexalith/Hexalith.EventStore cut its `CLAUDE.md` from 293 to 15 lines on 2026-07-08, relying on an organisation-wide file that had grown from 38 to 369 lines two days earlier (380 by the day of the cut).[^54] The text moved rather than shrank: Hexalith's always-read total at HEAD is about 646 lines.[^54] Copies lag their source: after storytold's standard changed in eleven more commits (2026-11-30 to 12-07; four merged pull requests on main, one later reverted), none of 36 copies carried the current text.[^53] The full account is in [17](17-alone-or-in-a-team.md).
 
 ### A reason and a retirement trigger for each rule
 
@@ -148,7 +159,7 @@ One shared text, copied into each repository, holds the common rules. In the sto
 
 **How it looks.** The Backpass method proposes additions, rewrites and removals only from quotes in at least two sessions, removes a rule only on evidence of harm, and has a human apply each edit ([16](16-packaged-methods-and-practice.md)).[^57] empirica split its constitution skill after counting that it "was loaded 12 times against ~540 session starts" (private telemetry).[^39] rakazo's author reports an ablation in a PR body: full file 85.0, pruned 84.7 at lower cost, almost none 82.5 at higher cost; the repository holds neither harness nor results.[^12] the-anchor's audit produced the "obeyed 2/30" finding, and its verdict for that block was to demote it to on-demand.[^33]
 
-**Over time.** Six of the eight Backpass adopters with visible runs ran it once, and gains wore off through hand edits between runs. In lowicz/oncall, `AGENTS.md` was back above its pre-run size within three days (13,931 bytes on 2026-09-27, against 13,628 before the run) and reached 15,502 bytes nine days after the run; in carverauto/serviceradar it grew from 21.1 to 28.2 KB in seven weeks. The tool's own repository cut its `AGENTS.md` from 33,498 to 7,240 bytes by a human-requested audit, not a run.[^57]
+**Over time.** Six of the eight Backpass adopters with visible runs used it on a single occasion (lowicz/oncall ran it twice on the same day) and did not return, and gains wore off through hand edits between runs. In lowicz/oncall, `AGENTS.md` was back above its pre-run size within three days (13,931 bytes on 2026-09-27, against 13,628 before the run) and reached 15,502 bytes nine days after the run; in carverauto/serviceradar it grew from 21.1 to 28.2 KB in seven weeks. The tool's own repository cut its `AGENTS.md` from 33,498 to 7,240 bytes by a human-requested audit, not a run.[^57]
 
 **What it costs.** Model cost ("≈ USD 17 per file on 50 sessions" in one report), local transcripts, and for ablations a benchmark.[^57]
 
@@ -277,7 +288,7 @@ One shared text, copied into each repository, holds the common rules. In the sto
 [^50]: climate-federation/legoESM, `1b78058860` (PR #1636); see [evidence/climate-federation-legoESM.md](../evidence/climate-federation-legoESM.md).
 [^51]: aqm857886159/Nomi, `docs/engineering/rules.json`; `dbda4f01f`; see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).
 [^52]: TeFuirnever/Murmur, VISION.md@f742a1d:67 ("门禁只增不减,除非有记录在案的替代方案"); see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
-[^53]: storytold organisation, craft-contrib `7853567`; filmcraft #5090; `git log 1eaa257 -- standards/app-agents.md` and the block hashes in every clone; see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md).
+[^53]: storytold organisation, craft-contrib `7853567`; filmcraft #5090; `git log 1eaa257 -- standards/app-agents.md` and the block hashes in every clone; craft-contrib `git log --first-parent -- standards/app-agents.md` (#107, #110, #102, #105 and its revert #116); see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md) and [evidence/storytold-craft-contrib.md](../evidence/storytold-craft-contrib.md).
 [^54]: Hexalith/Hexalith.EventStore, `1eeb4842`; Hexalith/Hexalith.AI.Tools `hexalith-llm-instructions.md` at `b7c4081` (38 lines), `485d0aa` (369, 2026-07-06) and `6eca284` (380, 2026-07-08); always-read total at HEAD measured in the evidence file; see [evidence/Hexalith-Hexalith.EventStore.md](../evidence/Hexalith-Hexalith.EventStore.md).
 [^55]: kunchenguid/firstmate, `AGENTS.md` line 160; see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
 [^56]: kunchenguid/no-mistakes, `agent.MemoryFilesRule` (#1189), softened by #1203; see [evidence/kunchenguid-no-mistakes.md](../evidence/kunchenguid-no-mistakes.md).

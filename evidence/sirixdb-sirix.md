@@ -64,7 +64,7 @@ Verdict: qualifies on all four criteria. It is large, long-lived (2012 to 2026),
 | PR template (upper case) | .github/PULL_REQUEST_TEMPLATE.md | An older generic template that points to the other one for the Vision check | 48 lines | 2026-06-01 `90d13d866` | 2026-11-23 | Claude, then agents | Collision reported in #1421, still open |
 | Issue templates | .github/ISSUE_TEMPLATE/{bug_report,feature_request}.md, config.yml; root ISSUE_TEMPLATE.md | Generic templates | 20 bytes (root) | 2018 / 2019 / 2026-06-01 | 2019 / 2026-06-01 | Human (old) | Not adapted to spec-first. Issue #1421 mentions "the issue template proposed in this batch", which does not exist at HEAD |
 | Contributing | CONTRIBUTING.md | Build, branch, spec/mutation/lesson duties, DCO | 195 lines | 2018-04-10 | 2026-12-06 | Owner, then agents | Yes |
-| Postmortems | docs/postmortems/*.md + TEMPLATE.md | One root-cause write-up per bug | 199 non-evidence files (198 postmortems plus TEMPLATE.md) | 2026-11-14 | 2026-12-06 | Agents | Yes, about 10 a day |
+| Postmortems | docs/postmortems/*.md + TEMPLATE.md | One root-cause write-up per bug | 205 non-evidence files (204 postmortems plus TEMPLATE.md) | 2026-11-14 | 2026-12-06 | Agents | Yes, about 9 a day |
 | Lessons | docs/LESSONS.md + docs/lessons.d/ fragments | A table of failure → "apply next time" → evidence | 394 lines (66 rows) + 96 uncollected fragments (plus a README) | 2026-11-14 / 2026-11-23 | 2026-12-05 | Agents | Yes |
 | Changelog | CHANGELOG.md + changelog.d/ fragments | Release notes. Fragments are collected at release | 572 lines + 48 fragments (plus a README) | 2026-03-21 / 2026-11-23 | 2026-11-23 | Agents | Fragments accumulate; no release since beta7 |
 | Mutation dispositions | .github/mutation-dispositions.toml, mutation-test-associations.toml | Reviewed per-mutant equivalence records, machine-checked by CI | 1,162 lines, 64 `[[mutant]]` | 2026-11-21 `c0dbcce4f` | 2026-12-06 | Agents | Yes, 18 commits |
@@ -153,7 +153,7 @@ It also carries an `Evidence class` (code+test / code-only / doc-only) and a `Ga
 - Hot spots: since 2026-01-01, NodeStorageEngineWriter.java was touched by 33 fix commits, KeyValueLeafPage.java by 26 and PageKind.java by 25.
 - 630 commit messages in 2026 match revert, regress, again, still and similar. Genuine reverts are few: `23112c848` 2026-09-09 "Revert generic grouping mechanism after paired negative result"; `b9b506a98` 2026-08-23 "Revert the projection ordering rework…"; `93d0885c0` 2026-05-24.
 
-**Cost:** about 10 postmortems a day. 350 postmortem-directory files were added from 2026-11-14 to 2026-12-06 (including evidence JSON), 199 non-evidence files at HEAD (198 postmortems plus TEMPLATE.md), plus 96 lesson fragments. Lesson rows grow into paragraphs, for example the "lost-spine" row in docs/LESSONS.md.
+**Cost:** about 9 postmortems a day. 350 postmortem-directory files were added from 2026-11-14 to 2026-12-06 (including evidence JSON), 205 non-evidence files at HEAD (204 postmortems plus TEMPLATE.md), plus 96 lesson fragments. Lesson rows grow into paragraphs, for example the "lost-spine" row in docs/LESSONS.md.
 
 **Where it breaks:** the lessons file is append-and-extend. Nothing shows a lesson being read before a change. It is not loaded into AGENTS.md. Inferred: lessons reach agents only through review rounds.
 
@@ -285,7 +285,7 @@ Measured with `git show <c>:<file> | wc -l` at sampled commits. Within AGENTS.md
 **Evidence of load:**
 - Commits per month in 2026: 83, 87, 215, 202, 88, 79, 201, 305, 376, 94, 90, 23 (to 12-06).
 - Owner PR bodies average about 34k characters.
-- About 10 postmortems a day.
+- About 9 postmortems a day.
 - Inferred: no human can read the PR bodies, so the design routes attention through the escalation flags.
 
 **Where it breaks:** the flags rely on agents ticking the boxes honestly, and they are skipped in about a third of PRs (next section).
@@ -445,7 +445,7 @@ Command: `for c in $(git log --format=%h -- AGENTS.md); do git show $c:AGENTS.md
 - **Cost:**
   - Process artefacts dominate merged changes: since 2026-11-14, 83 of 98 first-parent commits touch spec/, postmortems, lessons, changelog, process docs or .github.
   - Doc, md and toml lines changed: 45,997, against 238,571 other lines (`git log --first-parent --numstat`, classified by path).
-  - About 10 postmortems a day; PR bodies of about 34k characters.
+  - About 9 postmortems a day; PR bodies of about 34k characters.
   - Process documents of about 3,000 lines.
   - Hand-maintained status across 252 requirements, which is itself a drift surface: two status formats already coexist in the spec chapters.
 - **Limits:**
@@ -478,7 +478,7 @@ Command: `for c in $(git log --format=%h -- AGENTS.md); do git show $c:AGENTS.md
 | Dated maintainer decisions folded into requirement Gap/notes; retired IDs with reasons | P6 | 2026-11-17 | In use | spec/RETIRED.md; spec/VER line 58 |
 | "Captain's decisions" quoted verbatim in PR bodies | P6, P11 | about 2026-11 | In use (42 of 85 PRs) | https://github.com/sirixdb/sirix/pull/1552 |
 | Intent-as-acceptance-contract review by the no-mistakes pipeline | P7, P10 | 2026-08 | In use (304 markers) | DEVELOPMENT.md §8 |
-| Postmortem per bug with "Why tests missed it" plus a lesson fragment | P2 | 2026-11-14 | In use (199 postmortems) | docs/postmortems/TEMPLATE.md; LESSONS.md |
+| Postmortem per bug with "Why tests missed it" plus a lesson fragment | P2 | 2026-11-14 | In use (204 postmortems) | docs/postmortems/TEMPLATE.md; LESSONS.md |
 | Mechanical fail-before proof and an evidence manifest bound to commits | P2, P10 | 2026-12-06 | New | CONV-307/308; #1550 |
 | Changed-line PIT lane with machine-checked dispositions | P10 | 2026-11-14 / 2026-11-21 | In use, waivable | VERIFICATION.md §PR mutation testing; .github/mutation-dispositions.toml |
 | Work-budget tests (counted work, no wall-clock) | P2, P10 | 2026-09-20 | In use; inventory drift (#1424) | `cd7c90776`; AGENTS.md line 37 |

@@ -2,13 +2,24 @@
 
 This chapter sets 23 packaged methods beside what the studied repositories did with them and without them. A packaged method is a published set of templates, commands, skills or conventions that someone installs or copies into a repository. Nothing here recommends one. Each appears as an example of an idea, with what it cost, what was still in use after months, and which projects and people it suited.
 
+## In brief
+
+- Most adopters used a method hard for days to a few months, then stopped touching its files. What was written once lasted; what needed upkeep went stale. [What this chapter covers](#what-this-chapter-covers)
+- In spec kits, the opening intent, the feature folder while hot and the project-level file lasted; status and archiving did not. [Spec-driven kits](#spec-driven-kits)
+- Kit authors disagree whether the agent now absorbs the method: Agent OS v3 deleted its agents and workflows; Spec Kit kept adding steps. [Spec-driven kits](#spec-driven-kits)
+- In process packs, one file per story or plan survived; hand-kept status did not. Compound Engineering and GSD later derived status from git or disk; BMAD v7 kept it in each story's plan file. Four authors scaled ceremony to the change. [Process packs and loops](#process-packs-and-loops)
+- Beads ids and dependency edges mostly outlived the tool. Most independent adopters left. By inference, Beads lasted longest with its authors and one owner who closes issues personally. [Beads in and out of its authors' hands](#beads-in-and-out-of-its-authors-hands)
+- 286 of 351 cloned repositories have an instruction file. Decision records backed by gates survived in one repository. Of the long-lived memory-bank adopters, two reshaped the bank, two let it rot, three deleted it and one kept it. [Memory banks, decision records, instruction conventions and intent documents](#memory-banks-decision-records-instruction-conventions-and-intent-documents)
+- Repositories built their own status tied to the merge, dated owner rulings and mechanical checks. CCPM's validator passed everything until 2026-11-04. [How the methods compare with practices built without them](#how-the-methods-compare-with-practices-built-without-them)
+- No adopter and no study shows a method reducing regressions, drift or rework. Samples are small and lean toward drops. [Where the evidence is thin](#where-the-evidence-is-thin)
+
 ## What this chapter covers
 
 The problem chapters use methods as one example among several. This chapter looks across them, family by family.
 
 Three patterns run through all four families:
 
-- **Burst adoption.** Most adopters used a method hard for days to a few months, then stopped touching its files while the repository carried on: Conductor (10 of 14 adopters), Spec Workflow MCP (all 9), ai-dev-tasks (9 of 11), GSD (8 of 10 stopped its phase work; 6 stopped touching `.planning` altogether), CCPM (10 of 13).[^1]
+- **Burst adoption.** Most adopters used a method hard for days to a few months, then stopped touching its files while the repository carried on: Conductor (10 of 14 adopters), Spec Workflow MCP (7 of 9; the other two projects ended or lapsed), ai-dev-tasks (9 of 11), GSD (8 of 10 stopped its phase work; 5 stopped touching `.planning` altogether), CCPM (10 of 13).[^1]
 - **Written once survives; kept up decays.** Intent written at the start, the per-change folder while the change is hot, project-level context files, and issue ids with dependency edges last. Status fields, ticked boxes, archive and sync steps, and roadmaps go stale.
 - **The authors removed the same parts.** Method authors later removed the parts adopters had stopped using, and several converged on two moves: derive status from something that changes anyway, and scale ceremony to the size of the change.
 
@@ -94,7 +105,7 @@ Independent adopters mostly left:
 
 The clearest counter-case is goread2, despite the lost records above: Beads has been its only tracker from 2025-10-14 to 2026-12-05, 404 issues with 382 closed, export committed "for visibility", and the maintainer closes most epics and decisions personally. atgreen/evergreen, three months in, still cites bead ids in 57 of 60 commit bodies in 2026-11, though its issues live in Dolt and could not be read.[^47]
 
-The ids and dependency edges carried over when the tool did not: q2 kept "1051 / 1051" dependencies through two moves, and the Dicklesworthstone repositories kept the format under beads_rust. rue, where old ids stayed cited but unmapped, is the exception.[^45] The storage, sync commits and continuous use did not carry over; Beads itself dropped git-tracked JSONL, and a user wrote "Moving to dolt pretty much made beads unusable for me".[^48] This is an inference from small samples: the tool lasted longest with its authors and with one owner (goread2) who reads and closes issues personally. The samples cannot separate the tool from that attention.
+The ids and dependency edges carried over when the tool did not: q2 kept its ids through two moves and all its dependencies ("1053/1053") through the second, to braid, and the Dicklesworthstone repositories kept the format under beads_rust. rue, where old ids stayed cited but unmapped, is the exception.[^45] The storage, sync commits and continuous use did not carry over; Beads itself dropped git-tracked JSONL, and a user wrote "Moving to dolt pretty much made beads unusable for me".[^48] This is an inference from small samples: the tool lasted longest with its authors and with one owner (goread2) who reads and closes issues personally. The samples cannot separate the tool from that attention.
 
 ### The other trackers
 
@@ -111,7 +122,7 @@ The ids and dependency edges carried over when the tool did not: q2 kept "1051 /
 
 **Mechanical consistency checks.** jlevy/squares runs `check_bead_tree`: "No open bead sits under a closed parent"; "Every deferral a record declares names a bead that is still open".[^56] Beads added `bd doctor` to find open issues that commits already reference.[^57] empirica lists goals whose status text and completion flag disagree, and OTGW's commit hook rejects a task id with no task file.[^58] CCPM's validator shows the failure mode: a check that always passed.[^51]
 
-**Tracker for state, documents for intent.** "Tracker only, no markdown" held in goread2, which records decisions in a tracker issue or a commit message and never in `docs/`,[^47] and in the Beads author's efrit, which deleted its status and plan files once the tracker took over. Elsewhere it did not: q2 kept 2,276 plan files linked from issues; beads_viewer generates beads from planning documents; Beads' `decision` type was unused in four adopter trackers.[^59] cerulean-echoes moves "a spec or a decision" to `docs/` before deleting an epic.[^51]
+**Tracker for state, documents for intent.** "Tracker only, no markdown" held in goread2, which records decisions in a tracker issue or a commit message and never in `docs/`,[^47] and in the Beads author's efrit, which deleted its status and plan files once the tracker took over. Elsewhere it did not: q2 kept 1,446 plan files (2,276 files in its plans directory) that its tracker items point to; beads_viewer generates beads from planning documents; Beads' `decision` type was unused in four adopter trackers.[^59] cerulean-echoes moves "a spec or a decision" to `docs/` before deleting an epic.[^51]
 
 **Cost.** Commits touching only `.beads` were 27% of non-merge commits in efrit and 3% in q2. An experiment found Beads "measurably *adds* cost" on short tasks, with one to three runs per cell.[^60]
 
@@ -284,7 +295,7 @@ The authors' later changes moved in the same direction as these practices; wheth
 [^56]: jlevy/squares `check_bead_tree.py`; see [evidence/jlevy-squares.md](../evidence/jlevy-squares.md).
 [^57]: gastownhall/beads `240a4e2db`; see [evidence/gastownhall-beads.md](../evidence/gastownhall-beads.md).
 [^58]: EmpiricaAI/empirica `checkpoint_parsers.py` lines 2236-2239; see [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md). Backlog.md (method), OTGW `ab5fba58`; see [evidence/methods/backlog-md.md](../evidence/methods/backlog-md.md).
-[^59]: Beads (method), steveyegge/efrit `a5f49bb`; q2 plan files; beads_viewer `7393a06`; see [evidence/methods/beads.md](../evidence/methods/beads.md).
+[^59]: Beads (method), steveyegge/efrit `a5f49bb`; q2 plan files; beads_viewer `7393a06`; see [evidence/methods/beads.md](../evidence/methods/beads.md). quarto-dev/q2 `claude-notes/plans/`; see [evidence/quarto-dev-q2.md](../evidence/quarto-dev-q2.md).
 [^60]: Beads (method), `.beads`-only commit shares; adrianco/retort README line 92; see [evidence/methods/beads.md](../evidence/methods/beads.md).
 [^61]: Memory bank (method), code search; see [evidence/methods/memory-bank.md](../evidence/methods/memory-bank.md).
 [^62]: AGENTS.md (method), convention text line 29; sample of 351 cloned repositories; see [evidence/methods/agents-md.md](../evidence/methods/agents-md.md).

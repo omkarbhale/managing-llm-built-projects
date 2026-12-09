@@ -2,6 +2,16 @@
 
 This chapter covers written material that describes the code (READMEs, architecture pages, contributor guides, instruction files, skills): which claims go wrong first, why, and what people did to keep documents true or to stop stale ones misleading. Status pages are covered in [02](02-cannot-tell-what-is-done.md), the number of documents in [09](09-a-new-file-for-everything.md), and the size of instruction files in [10](10-instructions-keep-growing.md).
 
+## In brief
+
+- Every one of the 76 repositories studied had documents that said something the code no longer did. Counts, versions, paths, enforcement claims and roadmap lines went wrong in project after project (inferred). [How to recognise it](#how-to-recognise-it)
+- Most widely seen: a change updates the document about its own subject, not the other places that mention the same thing. Checks cover some files, and drift moves to the rest. [Why it happens](#why-it-happens)
+- Across the families, what a working check covered stayed right, and the text next to it drifted. Generating documents was kept where a blocking check or a fixed release step ran the generator. [Generate the document from the code, and check that it is fresh](#generate-the-document-from-the-code-and-check-that-it-is-fresh)
+- Declaring which source wins was kept wherever it was seen. It fails when the precedence points at the stale side. [Declare which source wins, and verify live](#declare-which-source-wins-and-verify-live)
+- Same-change documentation rules were narrowed where they cost most. [Update the documents in the same change](#update-the-documents-in-the-same-change)
+- Audits are episodic, and passes can write new errors. A single-author study found one model audit caught 49.6% of known drift. [Periodic audits and truth passes](#periodic-audits-and-truth-passes)
+- Whether to test documentation at all is disputed: some repositories removed or demoted doc checks, others kept adding them. No repository measures how often drift causes a defect. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 Every one of the 76 repositories studied had documents that said something the code no longer did, usually found by checking a handful of claims. The same kinds of claim went wrong in project after project (inferred from which claims the evidence readers found wrong):
@@ -155,7 +165,7 @@ Line numbers split repositories. climate-federation/legoESM re-checks every `fil
 
 ## Where the evidence disagrees or is thin
 
-**Should documentation be tested at all?** seLe4n concluded "Tests are for code, not documentation", although two remaining checks still read README files and a docs register.[^33] Nomi's demoted gates "结构上拦不住任何生产 bug" ("structurally cannot stop any production bug").[^34] firstmate deleted tests pinning instruction text after two weeks.[^84] MrLesk/Backlog.md: "do not freeze incidental wording".[^85] On the other side, spec-kitty, Smana, zudo-doc, the-anchor and the Dicklesworthstone repositories beads_viewer and mcp_agent_mail_rust (one owner) kept adding doc tests,[^86] and rakazo shows drift arriving within minutes once a check became a report. This is the "more gates or fewer" tension from [01](01-underlying-ideas.md), where Nomi and others cut gates, keeping checks that execute the product and dropping checks of paperwork. Inferred: most documentation checks are of the second kind. Murmur states the counter-position: "门禁只增不减,除非有记录在案的替代方案" (gates only increase, unless a recorded replacement exists).[^87] Inferred: both sides report real costs, and the disagreement is about which claims are worth a check, not about whether unchecked claims drift.
+**Should documentation be tested at all?** seLe4n concluded "Tests are for code, not documentation", although two remaining checks still read README files and a docs register.[^33] Nomi's demoted gates "结构上拦不住任何生产 bug" ("structurally cannot stop any production bug").[^34] firstmate deleted tests pinning instruction text after two weeks.[^84] MrLesk/Backlog.md: "do not freeze incidental wording".[^85] On the other side, spec-kitty, Smana, zudo-doc, the-anchor and the Dicklesworthstone repositories beads_viewer and mcp_agent_mail_rust (one owner) kept adding doc tests,[^86] and rakazo shows drift arriving within days once a check became a report. This is the "more gates or fewer" tension from [01](01-underlying-ideas.md), where Nomi and others cut gates, keeping checks that execute the product and dropping checks of paperwork. Inferred: most documentation checks are of the second kind. Murmur states the counter-position: "门禁只增不减,除非有记录在案的替代方案" (gates only increase, unless a recorded replacement exists).[^87] Inferred: both sides report real costs, and the disagreement is about which claims are worth a check, not about whether unchecked claims drift.
 
 **Do model audits help, and are their verdicts stable?** zudo-doc, graphty and goread2 report that audits found real drift; forge-os-trial's passes introduced new stale claims; one study measured 49.6% recall. [14](14-from-wishes-to-checklists.md) owns this disagreement.
 

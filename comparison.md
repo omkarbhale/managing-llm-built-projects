@@ -27,7 +27,7 @@ Columns:
 | Repository | What it is | First → latest | Commits | Size | Model signals | People | Verdict | Role |
 |---|---|---|---|---|---|---|---|---|
 | [2389-research/orrery](evidence/2389-research-orrery.md) | Knowledge-graph pipeline (FastAPI, worker, Next.js, Tauri) | 2026-03-27 → 2026-12-08 | 1,013 | Python ~62k lines; Markdown ~48k | 772/900 non-merge (86%) Claude trailers; 98/110 PR bodies "Generated with" | solo (95.9%) | All four; low end of large | Shortlist |
-| [Aider-AI/aider](evidence/Aider-AI-aider.md) | AI pair-programming CLI | 2023-04-03 → 2026-05-22 (dormant) | 13,138 | 38,281 Python lines | Published per-release share in HISTORY.md: 42–92% from v0.45.0; 35% of non-merge commits attributed | solo (96.3%) | All four; interactive pair programming, not autonomous agents | Shortlist |
+| [Aider-AI/aider](evidence/Aider-AI-aider.md) | AI pair-programming CLI | 2023-04-03 → 2026-05-22 (dormant) | 13,138 | 38,281 Python lines | Published per-release share in HISTORY.md: 42–93% from v0.45.0, except v0.76.1 (0%) and v0.85.0 (21%); 35% of non-merge commits attributed | solo (96.3%) | All four; interactive pair programming, not autonomous agents | Shortlist |
 | [AntaresAndBharani/crosstrainingapp](evidence/AntaresAndBharani-crosstrainingapp.md) | Android strength-training tracker plus MCP server | 2026-06-28 → 2026-12-09 | 389 (squash; 754 issues/PRs) | Kotlin 70.8k main + 42.3k test | 17.5% trailers; agent pipeline described in GEMINI.md@c57feac; 102 issues labelled `dev-implemented` | solo | All four (trailers undercount) | Course change (removed Spec Kit) |
 | [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Async runtime for Rust | 2026-01-16 → 2026-12-09 | 26,057 | ~4.34M Rust lines | 46% trailers; 1,046 tracker assignees (agent handles) | solo, several identities; no outside contributions | All four | Shortlist |
 | [Dicklesworthstone/beads_viewer](evidence/Dicklesworthstone-beads_viewer.md) | Terminal UI and "robot" JSON for Beads | 2025-11-26 → 2026-12-08 | 2,527 | ~184k non-test Go + ~246k test | 45% trailers (70–98% Dec 2025–Apr 2026); Codex and agent-mail assignees | solo | All four | Round 2 |
@@ -51,10 +51,10 @@ Columns:
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Booking, waiver and admin system for an airsoft business | 2026-04-03 → 2026-11-10 | 842 | 89k JS + 46k JSX | 85% of non-merge commits trailered | solo | All four; ~50 working days | Course change (CLAUDE.md split) |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Differentiable Earth System Model in JAX | 2026-02-28 → 2026-12-08 | 24,657 | 714k Python in packages, 1.05M tests, 924k Markdown | 83.7% of non-merge commits Claude-trailered; 14,148 `Claude-Session:` | tiny team (2 people, 95%) + tail | All four | Shortlist (Ralph loop) |
 | [elie222/rakazo](evidence/elie222-rakazo.md) | Self-hosted AI-bot platform (TS) | 2026-08-13 → 2026-12-09 | 6,158 | 1.2M TS + 285k TSX | 56% trailers (69% of the owner's commits) | solo + crowd (308 identities) | Partial: long-lived borderline (4 months); not solo | Round 2 (Vision) |
-| [erpvarsha-star/forge-os-trial](evidence/erpvarsha-star-forge-os-trial.md) | Plant operations app for one forging company | 2026-08-02 → 2026-12-09 | 588 | ~33k TS/TSX + 19k SQL | ~97% agent marker; Claude authors 513 | solo | Partial: near-miss on long-lived (~4.25 months) | Course change (CLAUDE.md 4,068 → 191 lines) |
+| [erpvarsha-star/forge-os-trial](evidence/erpvarsha-star-forge-os-trial.md) | Plant operations app for one forging company | 2026-08-02 → 2026-12-09 | 588 | ~33k TS/TSX + 19k SQL | ~97% agent marker; Claude authors 513 | solo | Partial: near-miss on long-lived (~4.25 months) | Course change (CLAUDE.md 4,067 → 191 lines) |
 | [exponential-im/exponential](evidence/exponential-im-exponential.md) | Productivity and project-management platform (T3) | 2025-02-15 → 2026-12-09 | 2,926 | 679k TS/TSX lines | 27.6% overall; >80% since 2026-10 | solo (96.7%) | All four; mostly model-written only in the last 3 months | Shortlist |
 | [gastownhall/beads](evidence/gastownhall-beads.md) | Agent issue tracker (Go) | 2025-10-11 → 2026-12-09 | 11,686 | 494k non-test Go + 874k test | 37.4% Claude trailers; 62% with any signal, excluding sync commits | founder, then 3–5 maintainers and an agent factory | Partial: tiny team only partly | Shortlist + method |
-| [gastownhall/gastown](evidence/gastownhall-gastown.md) | Multi-agent workspace manager (Go) | 2025-12-15 → 2026-11-12 | 7,783 | 475k Go lines | 53% trailers; 66% with persona authors | founder + personas (62%) + co-maintainer + crowd | Partial: tiny team only partly | Shortlist |
+| [gastownhall/gastown](evidence/gastownhall-gastown.md) | Multi-agent workspace manager (Go) | 2025-12-15 → 2026-11-12 | 7,783 | 475k Go lines | 53% of all commits with trailers; 66% of non-merge commits with a trailer or a persona author | founder + personas (62%) + co-maintainer + crowd | Partial: tiny team only partly | Shortlist |
 | [gematik/zero-lab](evidence/gematik-zero-lab.md) | Rust and Go libraries for German health telematics | 2024-02-26 → 2026-12-06 | 2,083 | 135k Rust + 121k Go | 0 trailers by policy; agent worktree names; 87% of Rust/Go lines added since 2026-06 | solo (organisation account) | All four by inference; managed era ~2 months | Round 2 (Backlog.md) |
 | [ghuntley/cursed](evidence/ghuntley-cursed.md) | Esoteric programming language (Zig), origin of the Ralph loop | 2025-03-23 → 2025-09-09 | 1,198 | ~227k Zig + ~675k CURSED-language lines | 32% Amp thread trailers (from July); loop prompt from day one | solo (100%) | All four | Shortlist |
 | [graphty-org/graphty-monorepo](evidence/graphty-org-graphty-monorepo.md) | Graph-visualisation TS monorepo | 2024-03-08 → 2026-12-09 | 28,254 | ~1.92M TS lines | `graphty-agent` 13,398 commits; 3 Claude trailers in all | solo + agent account + bots | All four; ~27,300 commits in the last 14 weeks | Shortlist |
@@ -69,11 +69,11 @@ Columns:
 | [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Web app for managing features and AI agents | 2026-01-01 → 2026-06-03 (archived) | 1,288 | 103k C# + 103k TS/TSX | 72% marked; 86% of non-bookkeeping commits | solo + product bot | All four; long-lived only narrowly (5 months) | Shortlist (arc: Spec Kit → OpenSpec → archived) |
 | [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Staff and admin app for a pub and venue business | 2025-03-29 → 2026-12-09 | 3,933 | 1.1M TS/TSX (some generated); 837 migrations | 71% of non-merge commits; 100/100 of the latest | solo | All four | Shortlist |
 | [pmatos/jsse](evidence/pmatos-jsse.md) | JavaScript engine aiming at 100% test262 (Rust) | 2026-01-27 → 2026-11-15 | 2,021 | 289k Rust lines | README: "I didn't touch a single line of code"; 13.6% "Generated with" | solo (91.9%) | All four (statement-backed) | Shortlist |
-| [quarto-dev/q2](evidence/quarto-dev-q2.md) | Rust rewrite of the Quarto CLI | 2025-03-10 → 2026-11/12 | 5,726 | 955k Rust; 654k Markdown in `claude-notes/` | 58% of 2026 non-merge commits Claude-marked; 4% in 2025 | tiny team led by one (66%) + ~5 colleagues | Partial: small team rather than one person | Round 2 (Beads) |
+| [quarto-dev/q2](evidence/quarto-dev-q2.md) | Rust rewrite of the Quarto CLI | 2025-03-10 → 2026-12-09 | 5,726 | 955k Rust; 654k Markdown in `claude-notes/` | 58% of 2026 non-merge commits Claude-marked; 4% in 2025 | tiny team led by one (66%) + ~5 colleagues | Partial: small team rather than one person | Round 2 (Beads) |
 | [rue-language/rue](evidence/rue-language-rue.md) | Language and compiler without GC or LLVM | 2025-12-15 → 2026-10-12 | 4,870 | 716k Rust + 60k Lean | 37.6% signals; attribution banned from 2026-07-13; Claude author 758 | tiny team (2 humans) | All four; 5-month gap | Shortlist |
 | [ruvnet/ruflo](evidence/ruvnet-ruflo.md) | Agent meta-harness for Claude Code and Codex | 2025-06-02 → 2026-12-08 | 10,761 | 1.05M TS lines | 68.9% with a model signal | solo (85.8–90.8%) | All four | Shortlist (read critically) |
 | [rvdbreemen/OTGW-firmware](evidence/rvdbreemen-OTGW-firmware.md) | OpenTherm gateway firmware | 2020-10-25 → 2026-12-09 | 8,638 | ~76k firmware lines; 166k Python; 377k Markdown | 73.6% overall; 82.8% since 2025-10; ~100% since 2026-10 | solo (+ a domain designer on Discord) | All four; agent era 14 months | Round 2 (decision records, Backlog.md) |
-| [saurabhav88/EnviousWispr](evidence/saurabhav88-EnviousWispr.md) | On-device dictation app for macOS (Swift) | 2026-02-16 → 2026-12-09 | 2,888 | 449k Sources + 532k Tests Swift | 33.6% trailers; 81.9% with self-audit trailers | solo | All four | Shortlist |
+| [saurabhav88/EnviousWispr](evidence/saurabhav88-EnviousWispr.md) | On-device dictation app for macOS (Swift) | 2026-02-16 → 2026-12-09 | 2,888 | 449k Sources + 532k Tests Swift | 33.6% of all commits with Claude trailers; 81.9% of non-bot commits with a Claude or self-audit trailer | solo | All four | Shortlist |
 | [singlepagestartup/singlepagestartup](evidence/singlepagestartup-singlepagestartup.md) | Modular web-startup framework (TS monorepo) | 2023-02-14 → 2026-11-30 | 4,809 | 32k files; 31.7 MB TS/TSX | Trailers banned; 785 `Downstream-Impact:` trailers; agent branches | solo (93.8%) | All four for 2026 only | Round 2 (research-plan-implement) |
 | [sirixdb/sirix](evidence/sirixdb-sirix.md) | Bitemporal database (Java) | 2012-06-09 → 2026-12-06 | 5,408 | 1.06M Java; ~85–90% written in 2026 | 29% of 2026 commits marked (attribution banned Jan–Aug) | solo | All four for its 2026 form | Round 2 (Vision) |
 | [skyoxu/lastking](evidence/skyoxu-lastking.md) | Godot survival game plus a 141k-line Python harness | 2025-11-06 → 2026-09-23 | 588 | ~30k product lines; 141k harness | 44% provable (Claude trailers, `codex-bot`) | solo | Partial: fails long-lived; model share proven only for 44% | Round 2, near-miss (Taskmaster) |
@@ -96,7 +96,7 @@ Columns:
 | [storytold/wordcraft](evidence/storytold-wordcraft.md) | Clean-room Word-class word processor in Rust | 2026-10-05 → 2026-12-09 | 5,925 | 436k Rust | 45% trailer or agent author | organisation (384 identities) | Partial: not tiny | Org |
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | TypeScript compiler in Rust | 2026-01-17 → 2026-10-15 | 33,438 | 2.65M Rust | 3,134 trailered; sparse before May; 9,208 commits in February | solo (96.7%) | All four | Shortlist |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Offline-first point-of-sale system (Go + mobile) | 2025-09-08 → 2026-12-09 | 10,204 | 1.0M Go (641k test) | 92.8% of non-merge commits marked | tiny team (owner + 1 regular + 1 occasional) | All four | Shortlist (Spec Kit) |
-| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | University audience-response platform (TS monorepo) | 2017-05-16 → 2026-12-08 | 9,769 | 14.6 MB TS (lines not measured) | 4 trailers in all history; agent branches and plan bylines | solo in 2026 (small human team before) | All four for 2026 | Round 2 (compound engineering) |
+| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | University audience-response platform (TS monorepo) | 2017-05-16 → 2026-12-08 | 9,769 | 14.6 MB TS (lines not measured) | 4 trailers in all history; agent branches and plan bylines | one maintainer plus 1–4 occasional contributors in 2026 (small human team before) | All four for 2026 | Round 2 (compound engineering) |
 | [voonhous/crforge](evidence/voonhous-crforge.md) | Deterministic Clash Royale simulator (Java) | 2026-01-23 → 2026-12-09 | 1,259 | 252k Java | No trailers; CLAUDE.md committed then gitignored; volume and prose | solo (96.7%) | All four (model authorship inferred) | Named |
 | [wdcossey/Avonic](evidence/wdcossey-Avonic.md) | Ionic components re-created for Avalonia (C#), v2 | `main` 2026-10-14 → 2026-12-08 (v1 2026-03 discarded) | 1,130 | 72k src + 108k test C# | 100% of non-merge commits trailered | solo | Partial: ~8 weeks | Course change (CLAUDE.md 85 KB → 51 KB) |
 | [williamblair333/Uncle-J-s-Refinery](evidence/williamblair333-Uncle-J-s-Refinery.md) | Tools and rules that make Claude Code sessions cheaper and better | 2026-04-20 → 2026-12-08 | 2,359 | 85k Python + 21k shell | 80% of non-merge commits trailered | solo | All four | Course change (CLAUDE.md trimmed under a cap) |
@@ -180,7 +180,7 @@ The 23 methods fall into four groups: spec kits, process packs and loops, agent 
 
 | Method | Group | Studied repositories that use or used it (from their evidence files) |
 |---|---|---|
-| [Spec Kit](evidence/methods/spec-kit.md) | Spec kit | universal-till; llm-fw; crosstrainingapp (removed); Homespun (replaced by OpenSpec); spec-kitty (a fork); cloud-native-ref (an in-house SDD "modelled on GitHub Spec Kit", `6583c0ef8`) |
+| [Spec Kit](evidence/methods/spec-kit.md) | Spec kit | universal-till (removed 2025-12; constitution left unused); llm-fw (one feature, then dropped); crosstrainingapp (removed); Homespun (replaced by OpenSpec); spec-kitty (a fork); cloud-native-ref (an in-house SDD "modelled on GitHub Spec Kit", `6583c0ef8`) |
 | [OpenSpec](evidence/methods/openspec.md) | Spec kit | Homespun (then archived) |
 | [Kiro-style specs](evidence/methods/kiro-specs.md) | Spec kit | no studied repository found using it as its main method |
 | [Spec Workflow MCP](evidence/methods/spec-workflow-mcp.md) | Spec kit | no studied repository found using it as its main method |
@@ -189,13 +189,13 @@ The 23 methods fall into four groups: spec kits, process packs and loops, agent 
 | [BMAD](evidence/methods/bmad-method.md) | Process pack | Hexalith.EventStore (heaviest use found); yadflow (removed); lastking (template stack) |
 | [GSD](evidence/methods/gsd.md) | Process pack | the-anchor-management-tools: `.planning/` tree 2026-05-18 → 2026-06-28, "no, abandoned" |
 | [Superpowers](evidence/methods/superpowers.md) | Process pack | used as a plugin in cloud-native-ref, Nomi, zero-lab and others (mentioned in 17 evidence files) |
-| [Compound engineering](evidence/methods/compound-engineering.md) | Process pack | Fusion; klicker-uzh |
+| [Compound engineering](evidence/methods/compound-engineering.md) | Process pack | Fusion; klicker-uzh (the `docs/solutions` learnings convention only, with no visible use of the plugin) |
 | [AI dev tasks](evidence/methods/ai-dev-tasks.md) | Process pack | fhfhockey.com |
 | [Research, plan, implement](evidence/methods/research-plan-implement.md) | Process pack | slug; singlepagestartup |
 | [Ralph loop](evidence/methods/ralph-loop.md) | Process pack (loop) | cursed (origin), legoESM; clax (one day, then deleted); Uncle-J (harness kept, unused); exponential (`.ralphrc`, "no evidence of use") |
 | [Beads](evidence/methods/beads.md) | Tracker | Kept: beads, gastown, beads_viewer, asupersync, frankensqlite, mcp_agent_mail_rust (`.beads/issues.jsonl`, 2,919 records), goread2. These are three owners, not seven independent sources: gastownhall (beads is the method's own repository, plus gastown), Dicklesworthstone (beads_viewer, asupersync, frankensqlite, mcp_agent_mail_rust) and jeffreyp (goread2). Dropped or replaced: rue (added `df00038c0` 2025-12-17, plugin dropped `a0dea9bcd` 2026-01-02, replaced by Linear `3a417999f`); Homespun (`99f2675b` → deleted `a94f9ecd` 2026-02-01, replaced by Fleece); EnviousWispr (to GitHub Issues); exponential (deleted `96e5e607` 2026-11-15); empirica ("BEADS retired", `5fd54dd3e` 2026-11-24); q2 (frozen export at `bfab083a`, own tracker "braid") |
 | [Backlog.md](evidence/methods/backlog-md.md) | Tracker | Backlog.md itself; zero-lab; OTGW-firmware |
-| [Taskmaster](evidence/methods/taskmaster.md) | Tracker | lastking; exponential (left in place); forge-os-trial |
+| [Taskmaster](evidence/methods/taskmaster.md) | Tracker | lastking; exponential (left in place) |
 | [CCPM](evidence/methods/ccpm.md) | Tracker | no studied repository found using it as its main method |
 | [tasks-axi](evidence/methods/tasks-axi.md) | Tracker | Murmur; firstmate |
 | [Decision records](evidence/methods/decision-records.md) | Memory and context | jsse (101 ADRs), OTGW-firmware (ADRs as CI checks), craft-contrib (RFCs) and many local `docs/adr` folders |
@@ -282,7 +282,7 @@ The per-change folder (intent, design, task checklist) survives as a working sur
 
 ### Process packs and loops
 
-Most packs were cut back by their own authors. Superpowers, GSD and BMAD trimmed after complaints about ceremony and token cost, though GSD's prompt corpus still grew about 16-fold overall. Compound engineering dropped its todos as write-mostly (#635). AI dev tasks dropped its process file because current models no longer needed it (#60). Research, plan, implement deprecated its thoughts repository for flexibility (#994, #1048). The Ralph playbook was changed by its packagings rather than by its author. Adopters who kept a pack for months added a standing layer the pack does not ship: an index, a status script, a verification report or a tracker.
+Most packs were cut back by their own authors. Superpowers, GSD and BMAD trimmed after complaints about ceremony and token cost, though GSD's prompt corpus still grew about 16-fold overall. Compound engineering dropped its todos as write-mostly (#635). AI dev tasks dropped its process file because current models no longer needed it (#60). Research, plan, implement deprecated `humanlayer thoughts init` (#994, no reason given) and, separately, replaced full-code plans with outlines because "It gives more flexibility" (#1048). The Ralph playbook was changed mostly by its packagings (Stop hooks, circuit breakers); upstream also merged Specs Audit and brownfield modes, and its PR #9 stopped pushing every iteration. Adopters who kept a pack for months added a standing layer the pack does not ship: an index, a status script, a verification report or a tracker.
 
 | Repository | Practice family | What they do | Status | Citation |
 |---|---|---|---|---|
@@ -322,7 +322,7 @@ Most packs were cut back by their own authors. Superpowers, GSD and BMAD trimmed
 | [Smana/cloud-native-ref](evidence/Smana-cloud-native-ref.md) | Dated write-once records | Plans frozen after merge by policy | kept | `docs/superpowers/plans/README.md`@47d1eaa29:3-5 |
 | [Smana/cloud-native-ref](evidence/Smana-cloud-native-ref.md) | Verification at close | `/verify-spec` live verification reports | dropped in practice (none since 2026-09-05) | `2026-08-25-gcp-openbao-verification.md` |
 | [2389-research/orrery](evidence/2389-research-orrery.md) | Staged pipeline; Plan as progress record | Spec → plan → SDD; 0 of 854 boxes ticked | kept (pipeline); never used (ticks) | `docs/superpowers/plans/*` |
-| [aqm857886159/Nomi](evidence/aqm857886159-Nomi.md) | Status derived (index) | Generated plan INDEX with status, doc-status gate | dropped with plan stream (after 2026-09-05) | `25b22d16d`; `dfe2540f2` ([evidence/methods/superpowers.md](evidence/methods/superpowers.md)) |
+| [aqm857886159/Nomi](evidence/aqm857886159-Nomi.md) | Status derived (index) | Generated `docs/superpowers/plans/INDEX.md` with a status column | dropped with the Superpowers plan stream (after 2026-09-05); the doc-status gate itself continued, advisory since 2026-10-01 | `25b22d16d`; `dfe2540f2` ([evidence/methods/superpowers.md](evidence/methods/superpowers.md)) |
 | Futsch1/medTimer (adopter; [Superpowers](evidence/methods/superpowers.md)) | Plan as progress record | Hand-ticked tables with `[—]` skip and Status line; hand indexes | kept | `669f23ef` |
 | [kenn-io/msgvault](evidence/kenn-io-msgvault.md) | Where artefacts live; Dated records | Removed from `docs/superpowers`; later plans kept as historical in `docs/internal` | changed (2026-06-21) | `5d88ee7d`; `1c6dec7f` |
 | [gematik/zero-lab](evidence/gematik-zero-lab.md) | Shedding layers | Superpowers plans replaced by Backlog.md tasks | changed (2026-10-09) | `eca60b7c`; `6fab154c` |
@@ -335,7 +335,7 @@ Most packs were cut back by their own authors. Superpowers, GSD and BMAD trimmed
 | [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Lessons store | `docs/solutions/` within a facts/decisions/lessons/words taxonomy | kept | `948301a0a` |
 | Jamf-Concepts/jamf-cli (adopter; [Compound engineering](evidence/methods/compound-engineering.md)) | Lessons store | Pattern copied without plugin; rules cite learnings | kept | `a754bd8` |
 | EvilBit-Labs/opnDossier (adopter; [Compound engineering](evidence/methods/compound-engineering.md)) | Lessons store | Learnings amended in fix PRs; one store refresh | kept | `c064a89`; #823 |
-| [FHFHockey-dev/fhfhockey.com](evidence/FHFHockey-dev-fhfhockey.com.md) | Plan as progress record | 5,991-line Master Task List as a reconciliation ledger; `process-task-list.mdc` grew to 211 lines | kept (ledger); process rule deleted 2026-08-05, restored unchanged 2026-10-09 (`d75f8f91`) | `tasks/TASKS/rules/generate-tasks.mdc`@40e8ce1d; `0f2658b4` ([evidence/methods/ai-dev-tasks.md](evidence/methods/ai-dev-tasks.md)) |
+| [FHFHockey-dev/fhfhockey.com](evidence/FHFHockey-dev-fhfhockey.com.md) | Plan as progress record | 5,991-line Master Task List as a reconciliation ledger; `process-task-list.mdc` grew to 211 lines | dropped (ledger frozen 2026-10-19, `b8fe1072e`); process rule deleted 2026-08-05, restored unchanged 2026-10-09 (`d75f8f91`) | `tasks/TASKS/rules/generate-tasks.mdc`@40e8ce1d; `0f2658b4` ([evidence/methods/ai-dev-tasks.md](evidence/methods/ai-dev-tasks.md)) |
 | treycausey/flowstate (adopter; [AI dev tasks](evidence/methods/ai-dev-tasks.md)) | Plan as progress record | Stale checklist explicitly demoted | dropped (2026-08-11) | `c615e1c` |
 | bxmty/dotca (adopter; [AI dev tasks](evidence/methods/ai-dev-tasks.md)) | Deferral ledger; Dated records | PRD with Status, "Decisions (settled)", follow-ups file; archive folder | kept | `b122b14`; tasks/prd-paid-checkout-and-email-redundancy.md@ea7b059 |
 | ChrisRomp/playa-plan (adopter; [AI dev tasks](evidence/methods/ai-dev-tasks.md)) | Shedding layers | ai-dev-tasks replaced by GitHub issues and Copilot agent PRs | dropped (tasks/ last touched 2025-06-05; rule files deleted 2026-05-14) | `e3b2118` |
@@ -349,7 +349,7 @@ Most packs were cut back by their own authors. Superpowers, GSD and BMAD trimmed
 | apache/magpie (adopter; [Ralph loop](evidence/methods/ralph-loop.md)) | Unattended loop; Verification | Four beats, `.last-sync`, evidence before queuing a gap, human keeps PR | kept | `fdb56da8`; tools/spec-loop/README.md@HEAD |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Unattended loop | Gate-defined done, no push, human escalations | dropped (after 2026-07-30) | `604ee4698c`; `abc0aef791` |
 | mifunedev/agro (adopter; [Ralph loop](evidence/methods/ralph-loop.md)) | Plan as progress record | Ralph runner deleted; `prd.json` kept as task contract | changed (2026-08-23) | `ac8aa433` |
-| [smsharma/clax](evidence/smsharma-clax.md) | Unattended loop | `while true` GPU loop and one-day Ralph trial | dropped (2026-02-11 / 02-22) | `1cd05be`; `60a9eb7` |
+| [smsharma/clax](evidence/smsharma-clax.md) | Unattended loop | `while true` GPU loop and one-day Ralph trial | dropped (loop 2026-02-22; Ralph 2026-02-11) | `60a9eb7`; `1cd05be` |
 | [exponential-im/exponential](evidence/exponential-im-exponential.md) | Unattended loop | `.ralphrc` only | installed, never used (no evidence of use) | `64971405` |
 | [storytold (org)](evidence/storytold-org-survey.md) | Where artefacts live | No packaged pack; founder plan in gitignored `plan/`; skills corpus repo left empty | decided-not-adopted (Inferred) | storytold/craft-skills; filmcraft CLAUDE.md@3e834442 |
 
@@ -386,12 +386,12 @@ Capture works: follow-ups get filed. Accuracy does not hold, because most status
 | steveyegge/efrit (adopter; [Beads](evidence/methods/beads.md)) | Closed items / plans | purged 285 closed issues; deleted plans and STATUS.md | dropped (records) | `.beads/deletions.jsonl` @ a4d9001; `a5f49bb` |
 | [quarto-dev/q2](evidence/quarto-dev-q2.md) | Leaving a tracker | bd → br → braid with IDs preserved; frozen archive | changed | `d0b8229c`; `bfab083a` |
 | [quarto-dev/q2](evidence/quarto-dev-q2.md) | Grooming | in-progress audit 55 → 3; deferral pass | one-off (problem recurred) | `520c4ff0` |
-| [quarto-dev/q2](evidence/quarto-dev-q2.md) | Tracker for state, documents for intent | 2,276 plans linked from strands | kept | AGENTS.md @ d7626915 lines 69-71; https://github.com/quarto-dev/q2/issues/1469 |
+| [quarto-dev/q2](evidence/quarto-dev-q2.md) | Tracker for state, documents for intent | 1,446 top-level plans (2,276 files under `claude-notes/plans/`); 1,683 of 3,147 strands cite a plan path | kept | AGENTS.md @ d7626915 lines 69-71; https://github.com/quarto-dev/q2/issues/1469 |
 | [quarto-dev/q2](evidence/quarto-dev-q2.md) | Reality check | per-area inventory → divergence table → strands | kept | `claude-notes/research/2026-07-13-lua-api-mismatch-catalog.md` |
 | subsy/ralph-tui (adopter; [Beads](evidence/methods/beads.md)) | Leaving a tracker | stopped after 12 days; instructions left | dropped (rot in place) | `3cf6e73`; AGENTS.md @ c0424d7 |
 | atgreen/evergreen (adopter; [Beads](evidence/methods/beads.md)) | Computed ready set / claims | 722 closures in 5 weeks; item IDs in PR bodies | kept | `.beads/interactions.jsonl`; `6266499c` |
 | [Dicklesworthstone/beads_viewer](evidence/Dicklesworthstone-beads_viewer.md) | Reality check | vision checklist → NO_BEAD → epics with "Done when"; open final item | kept (episodic) | `REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md`; `bv-oonu.11` |
-| [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Done needs evidence | independent verifier on exact revision; bare close reasons fell then rose | changed | bridge plan lines 1736-1737 |
+| [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Done needs evidence | independent verifier on exact revision; bare close reasons fell then rose | kept (bare close reasons rose again in Oct: 54 of 291) | bridge plan lines 1736-1737 |
 | [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Grooming | stale in-progress reaper script | kept; 206 still in_progress | `docs/stale_in_progress_bead_reaper.md` |
 | [Dicklesworthstone/frankensqlite](evidence/Dicklesworthstone-frankensqlite.md) | Done needs evidence / claims | closure on cited oracle evidence; CLOSE-REQUEST, coordinator closes | kept | `bd-reality-check-1022-llk6g`; AGENTS.md@4e60330 lines 23-25 |
 | [Dicklesworthstone/mcp_agent_mail_rust](evidence/Dicklesworthstone-mcp_agent_mail_rust.md) | Reality check | Dec 7 check filed 12 NO_BEAD gap items | kept | `83931156` |
@@ -465,7 +465,7 @@ Each of these gives a model worker something durable to read. Each is cheap to w
 | monocongo/climate_indices (adopter; [BMAD](evidence/methods/bmad-method.md), [Decision records](evidence/methods/decision-records.md)) | Decision log (amend in place) | Status as implementation log; deleted source-grep compliance tests | changed | ADR 0015; ADR 0008 |
 | mattpocock/skills (ADR rule used by agents) (adopter; [Decision records](evidence/methods/decision-records.md)) | Decision log (delete superseded) | Delete superseded ADRs; Status field removed | changed | PR #1507, `8755a4c9` |
 | [rue-language/rue](evidence/rue-language-rue.md) | Decision log + mechanical checks | Validated lifecycle; principle ADRs; "historical ADRs provide context, not proof" | kept | `scripts/validate-adrs.py` (`91a1d392b`); AGENTS.md:54 |
-| [graphty-org/graphty-monorepo](evidence/graphty-org-graphty-monorepo.md) | Decision log; decisions where agent reads | 55 records under a "never edited after it lands" rule (42 modified later, 25 by commits other than a spelling sweep); owner standing rules; dated owner quotes | changed (records quiet after agent loop) | design/decisions/README.md; design/owner-standing-rules.md |
+| [graphty-org/graphty-monorepo](evidence/graphty-org-graphty-monorepo.md) | Decision log; decisions where agent reads | 55 records under a "never edited after it lands" rule (42 modified later, 23 by commits other than its three spelling fixes); owner standing rules; dated owner quotes | changed (records quiet after agent loop) | design/decisions/README.md; design/owner-standing-rules.md |
 | [ruvnet/ruflo](evidence/ruvnet-ruflo.md) | Append-only decision log | Hundreds of ADRs; 43 renumbered; checker excluded from CI | kept (collisions persist) | `5f8111246`; ADR-480 |
 | [spec-kitty/spec-kitty](evidence/spec-kitty-spec-kitty.md) | Decision log + mechanical checks | Dated amendments; tests enforce superseded ADRs; ID collisions | kept | `test_adr_hygiene_convergence_retirement.py`; `5b0dd7b859` |
 | [gematik/zero-lab](evidence/gematik-zero-lab.md) | Append-only decision log | Two-way supersede; 7 of 25 still proposed | kept (status lags) | decision-7/decision-14 |
@@ -473,7 +473,7 @@ Each of these gives a model worker something durable to read. Each is cheap to w
 | [TeFuirnever/Murmur](evidence/TeFuirnever-Murmur.md) | Decision log; intent per change; canonical entry; size budget; evidence-driven curation | ADRs (collision, stale status); VISION + answers; merged AGENTS/CLAUDE; 5,000-token budget; one Backpass run | kept (vision frozen) | `7e174a0`; `73f13b0`; `6bc1d76` (#427) |
 | [2389-research/orrery](evidence/2389-research-orrery.md) | Decision log (stalled); decisions where agent reads | One ADR; CLAUDE.md invariants "do not 'fix' it back" | dropped (ADR practice stalled) | docs/adr/; CLAUDE.md lines 240-272 |
 | [Dicklesworthstone/frankensqlite](evidence/Dicklesworthstone-frankensqlite.md) | Decision log (stalled); decisions where agent reads | JSONL register + 2 ADRs abandoned; owner decisions in AGENTS.md with item id | dropped (register); kept (AGENTS.md) | `docs/decision_register.jsonl`; AGENTS.md lines 301-302 |
-| [Dicklesworthstone/mcp_agent_mail_rust](evidence/Dicklesworthstone-mcp_agent_mail_rust.md) | Decisions where agent reads; shared rules | RULE 2 to stop agents "fixing" broadcast; RULE 0.5 suite-wide file; 3 ADRs, one stale | kept | `6e9c7615`; `201ccb93` |
+| [Dicklesworthstone/mcp_agent_mail_rust](evidence/Dicklesworthstone-mcp_agent_mail_rust.md) | Decisions where agent reads; shared rules | RULE 2 to stop agents "fixing" broadcast; RULE 0.5 suite-wide file; 3 ADRs, one stale | kept (rules); dropped (ADRs after Feb) | `6e9c7615`; `201ccb93` |
 | [gastownhall/gastown](evidence/gastownhall-gastown.md) | Decision log (dropped); repo vs private memory | Record 009 added and deleted; `gt remember` instead of MEMORY.md | dropped (record); kept (gt remember, reported broken) | `1c82d514`, `88f784a9`; `37bc19d4` |
 | [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Decisions where agent reads; lessons journal; evidence-driven curation | Owner decisions in CLAUDE.md went stale; lessons 470 lines then consolidated; transcript audit | changed | `fd4a8be6a`; `1eab281bb`; `tasks/claude-code-audit-report.md` |
 | [jasperfordesq-ai/Project-NEXUS](evidence/jasperfordesq-ai-Project-NEXUS.md) | Decisions where agent reads; decision log | Dated owner quotes in AGENTS.md; ADRs with supersession; manual propagation into 30 files | kept | ADR-0005; `web-uk/AGENTS.md` lines 16-17 |
@@ -607,7 +607,7 @@ The problem numbers map to the guide's chapters:
 | [Backlog.md](evidence/methods/backlog-md.md) | 15 | 3 | . | 2 | 2 | . | 4 | 3 | 1 | 3 | 4 | 3 | 1 |
 | [Backpass (kunchenguid/backpass)](evidence/methods/backpass.md) | 12 | . | 2 | . | 8 | 1 | 2 | 1 | 1 | . | 2 | 2 | 2 |
 | [Beads](evidence/methods/beads.md) | 19 | 5 | . | 4 | 4 | . | 2 | 2 | 2 | 5 | 3 | 4 | 2 |
-| [BMAD Method](evidence/methods/bmad-method.md) | 17 | 2 | 2 | 1 | 3 | 1 | 2 | 5 | 2 | 4 | 3 | 1 | 2 |
+| [BMAD Method](evidence/methods/bmad-method.md) | 18 | 2 | 2 | 1 | 3 | 1 | 2 | 5 | 2 | 4 | 3 | 1 | 2 |
 | [CCPM (Claude Code PM)](evidence/methods/ccpm.md) | 14 | 5 | 1 | 2 | 1 | 1 | 2 | 1 | 1 | 3 | 1 | 3 | 1 |
 | [Compound engineering](evidence/methods/compound-engineering.md) | 18 | 2 | 4 | 2 | 3 | . | 4 | 3 | 2 | 1 | 3 | 2 | 5 |
 | [Conductor (Gemini CLI extension)](evidence/methods/conductor.md) | 17 | 5 | 3 | 1 | 1 | . | 3 | 3 | 2 | 1 | 5 | 1 | 2 |
@@ -662,7 +662,7 @@ Hand-written status pages and plan checkboxes are the rows most often marked dro
 | [Hexalith/Hexalith.EventStore](evidence/Hexalith-Hexalith.EventStore.md) | Fixed list | PRD gate table; epics `covers` | kept | PRD §11.4; `b49fb8e3` |
 | [MrLesk/Backlog.md](evidence/MrLesk-Backlog.md.md) | Tracker + DoD | task files, board, DoD, Final Summary | kept | `bae504f9`; `180ed547` |
 | [MrLesk/Backlog.md](evidence/MrLesk-Backlog.md.md) | Dashboard | README board snapshot per release | dropped 2026-02-16 | `f09b0d17`, `0dde9e83` |
-| [PIsberg/llm-fw](evidence/PIsberg-llm-fw.md) | Hand-written page | PLAN-1.0 "Where it stands" | dropped (stale since 2026-11-09) | `7b6431f0`, `ea14131b` |
+| [PIsberg/llm-fw](evidence/PIsberg-llm-fw.md) | Hand-written page | PLAN-1.0 "Where it stands" | changed (stale since 2026-11-09) | `7b6431f0`, `ea14131b` |
 | [PIsberg/llm-fw](evidence/PIsberg-llm-fw.md) | Done-record | `[Unreleased]` per change with size ceiling | kept | `test/ci/changelogSize.test.ts` |
 | [Runfusion/Fusion](evidence/Runfusion-Fusion.md) | Tracker / dashboard | live board (DB) with GitHub mirror issues | kept | #1341, #3690 |
 | [Runfusion/Fusion](evidence/Runfusion-Fusion.md) | Event changes status | landing evidence, trailers, post-merge evidence gate | kept | `f98115ec8` |
@@ -685,8 +685,8 @@ Hand-written status pages and plan checkboxes are the rows most often marked dro
 | [bobmatnyc/claude-mpm](evidence/bobmatnyc-claude-mpm.md) | Shrink-only baseline | WWL baseline 3,433 → 3,154 | changed (gate in use; draining stopped 2026-06-15) | b409c4237 |
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Entry point | `docs/next-session.md` START HERE | kept (stale at HEAD) | `98204e9`; `a48b693` |
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Levels of done | batch board with sandbox vs live verify | dropped | `docs/m6-batch-tracker.md` |
-| [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Periodic audit | staleness sweeps | changed (not run after November) | `cb19c27`, `1c1821a`, `3040f76` |
-| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Outside reference | fidelity gate AT BAR / DEBT / UNMEASURED | changed (frozen with campaign) | `fidelity_bar_gate.py` |
+| [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Periodic audit | staleness sweeps | changed (not run after July; the November session ran none) | `cb19c27`, `1c1821a`, `3040f76` |
+| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Outside reference | fidelity gate AT BAR / DEBT / UNMEASURED | dropped (frozen with the campaign) | `fidelity_bar_gate.py` |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Shrink-only baseline | CONTRACT_TODO 81 → 3 | kept (local only) | `tests/test_physics_contracts.py` |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Generated view | `project_status.md` template maturity | kept (irregular; half hand-declared) | `0a2ff6b2a4` |
 | [elie222/rakazo](evidence/elie222-rakazo.md) | Generated view | feature map with parity report | changed (blocking 1 day, now report) | #7132, #7246 |
@@ -744,7 +744,7 @@ Hand-written status pages and plan checkboxes are the rows most often marked dro
 | [singlepagestartup/singlepagestartup](evidence/singlepagestartup-singlepagestartup.md) | Hand-written page | per-issue process logs with status | kept (stale) | `thoughts/shared/processes` |
 | [sirixdb/sirix](evidence/sirixdb-sirix.md) | Levels of done + evidence | per-requirement Status and Evidence class | kept (manual) | spec/CONV-conventions.md@9ec118beb lines 937-950 |
 | [sirixdb/sirix](evidence/sirixdb-sirix.md) | Shrink-only baseline | disabled planned tests naming the step | kept | MemPlanned.java@9ec118beb lines 20-29 |
-| [skyoxu/lastking](evidence/skyoxu-lastking.md) | Tracker | Taskmaster triplet as sole authority | kept (statuses inconsistent) | `.taskmaster/tasks/*.json@704880b` |
+| [skyoxu/lastking](evidence/skyoxu-lastking.md) | Tracker | Taskmaster triplet as sole authority | changed (no touches after May 2026; statuses inconsistent; files not deleted) | `.taskmaster/tasks/*.json@704880b` |
 | [skyoxu/lastking](evidence/skyoxu-lastking.md) | Levels of done | acceptance `Refs:` to tests validated at close | kept (not re-validated) | `scripts/sc/_acceptance_steps.py:137` |
 | [smsharma/clax](evidence/smsharma-clax.md) | Hand-written page | CHANGELOG `## Status:` headline and dated measured entries | kept (top entry current) | CHANGELOG.md line 3 |
 | [smsharma/clax](evidence/smsharma-clax.md) | Plan checkboxes | checklists in log; superpowers plans | dropped (frozen Mar 14) | CHANGELOG.md lines 3464-3487, 4150-4165 |
@@ -762,7 +762,7 @@ Hand-written status pages and plan checkboxes are the rows most often marked dro
 | [storytold/craft-libs](evidence/storytold-craft-libs.md) | Hand-written page | design-doc §9.3/§9.9 status tables | dropped in practice (stale since ~11-17) | `docs/craft-framework.md` |
 | [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Dashboard | cross-repo status with Freshness pill; PR truth table | changed (idle since 2026-11-15) | `5780653`; `crates/pr-core/src/assess.rs` |
 | [storytold org (first-wave apps)](evidence/storytold-org-survey.md) | Hand-written page | ROADMAP stage, measured/estimated numbers, agent-hours | kept (stamps stale) | filmcraft `3ad5a593`; gridcraft ROADMAP.md@4d18aaad |
-| [storytold org (8 apps)](evidence/storytold-org-survey.md) | Generated view | `cargo xtask parity` with `--check` | kept | gridcraft `xtask/src/parity.rs`; main.rs line 27 |
+| [storytold org (8 apps)](evidence/storytold-org-survey.md) | Generated view | `cargo xtask parity` in 8 apps; `--check` in CI in gridcraft, not in wordcraft | kept | gridcraft `xtask/src/parity.rs`; main.rs line 27 |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | Generated view | scorecard from TOML checklists, `--check` in lint gate | changed (rows rarely flipped since Oct) | `0f955e6c82`; `xtask/src/scorecard.rs` |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | Hand-written page | progress docs with status lines | dropped in practice (Nov) | PR #2696 |
 | [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | Periodic audit | rescore PR, lower reading wins | kept (occasional) | https://github.com/storytold/vectorcraft/pull/10199 |
@@ -775,7 +775,7 @@ Hand-written status pages and plan checkboxes are the rows most often marked dro
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Tracking issues | CI-red sentinel issue every 15 min | kept | https://github.com/tsz-org/tsz/issues/17638 |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Hand-written page | STATUS.md; Spec Kit COMPLETION.md | dropped | `dbaafd80b`; `specs/007-plugin-host/COMPLETION.md` |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Done-record | release notes required before tag | kept | `guard-release-notes.sh` |
-| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Hand-written page | per-workstream plans with append-only Progress | kept (288 of 334 written once) | `project/2026-09-13-ci-efficiency-roadmap.md` |
+| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Hand-written page | per-workstream plans with append-only Progress | kept (288 of 334 paths in history written once; 317 md files at HEAD) | `project/2026-09-13-ci-efficiency-roadmap.md` |
 | [voonhous/crforge](evidence/voonhous-crforge.md) | Outside reference | expectations per case; coverage badge; N -> M in commits | kept | conformance/README.md@ae8017e6 line 69; `b7aaab49` |
 | [voonhous/crforge](evidence/voonhous-crforge.md) | Hand-written page | card tracker DONE/PARTIAL/MISSING | dropped 2026-10-08 | `b5193684`; `47da3f6c` |
 | [wdcossey/Avonic](evidence/wdcossey-Avonic.md) | Per-item files / forcing step | `Status: done · [#N]` per component, roll-ups | changed (roll-ups ended with tiers) | PROCESS.md l.168-170; `88260e35` |
@@ -853,7 +853,7 @@ The widest families are a test per fix shown to fail without it, a recurring cla
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Root cause; test per fix | Diagnostic-reasoning skill; incidents as regression coverage | kept; upkeep-ratio finding rejected | `.agents/skills/diagnostic-reasoning/SKILL.md`; #4873 |
 | [kunchenguid/no-mistakes](evidence/kunchenguid-no-mistakes.md) | Test per fix; ownership | Invariant → Owner → "Regressions:" named tests | kept; 4 phantom names | VISION.md line 82; skills |
 | [lraulin/planner](evidence/lraulin-planner.md) | Mechanical check; root cause; keep the reason | Incident → standard + check script; `/fix-bug`; "Do not 'fix' with startOfDay" | kept; scripts manual only | `dates.md`:24-35; `.agents/skills/fix-bug/SKILL.md` |
-| [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Fix the class; net on real artefact | Single event envelope + fidelity tests; post-merge live tests | kept; lint gate dropped then restored | `e6ae69b9`; `worker-live-tests.yml`; `f00a6d2e` |
+| [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Fix the class; net on real artefact | Single event envelope + fidelity tests; post-merge live tests | kept; lint dropped from the PR gate (errors cleared 2026-05-17, back nine days later) | `e6ae69b9`; `worker-live-tests.yml`; `f00a6d2e` |
 | [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Mechanical check; guard copies; net on real artefact | Class guard tests; counterpart check; real-Postgres CI | kept | `tests/guards/`; `.github/workflows/counterpart-check.yml` |
 | [pmatos/jsse](evidence/pmatos-jsse.md) | Mechanical check; outside references; fix the class | GC stress gate and asserts; test262; one seam for N places | kept | ADR `2026-09-10-2014-gc-root-scope-guard.md`; PR #694 |
 | [quarto-dev/q2](evidence/quarto-dev-q2.md) | Mechanical check; fix the class | Bug class → contract + AGENTS rule + lint; single source | kept; lint scope leaks | `9b6f89f3`; `e82e3180`; `4d4cfd7f` |
@@ -987,7 +987,7 @@ Two opposite failures show. Lists written where the work happened vanish: lrauli
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Way back | decisions as owner-held tasks with `--until` dates | kept | AGENTS.md line 374; #2728 |
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Way back | separate decision-hold object | dropped | #593, #2728, `9d76aa8e` |
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Sweep for orphans | typed reason for every non-progressing item | kept (opt-in, new) | `bin/fm-progress-sweep.sh`; `92c4cc90` |
-| [kunchenguid/no-mistakes](evidence/kunchenguid-no-mistakes.md) | Owner queue | owner-decision holds with 14-day restamps | kept (~70 open) | #1128, #1515 comments |
+| [kunchenguid/no-mistakes](evidence/kunchenguid-no-mistakes.md) | Owner queue | owner-decision holds with periodic restamps (cadence not written down) | kept (~70 open) | #1128, #1515 comments |
 | [kunchenguid/no-mistakes](evidence/kunchenguid-no-mistakes.md) | One live tracker | ExecPlan tech-debt tracker | dropped (one contributor's artefact, never used) | `.agent/exec-plans/` |
 | [lraulin/planner](evidence/lraulin-planner.md) | Name the leftovers | frozen-spec "Follow-ups" sections | kept (write-only) | `agent-os/specs/README.md`:100-101 |
 | [lraulin/planner](evidence/lraulin-planner.md) | Owner queue | overnight "Needs a decision" and "Noticed but didn't touch" | changed (dormant since 2026-10-16) | `.agents/skills/overnight/SKILL.md` |
@@ -1033,7 +1033,7 @@ Two opposite failures show. Lists written where the work happened vanish: lrauli
 | [storytold/craft-wiki](evidence/storytold-craft-wiki.md) | Name the leftovers | reader-facing "Known problems, not fixed yet" with issue links | changed (decaying) | https://github.com/storytold/craft-wiki/pull/25 |
 | [storytold/.github](evidence/storytold-dotgithub.md) | Carry the remainder | "Part of #N." and what is left instead of `Fixes` | kept | template line 9 |
 | [storytold (org)](evidence/storytold-org-survey.md) | One live tracker | ranked `docs/gaps.md` as the work list in 15 repos | kept | gridcraft ROADMAP.md line 14 |
-| [storytold (org)](evidence/storytold-org-survey.md) | Sweep / reconcile | progress-log fragments and per-item gap files | proposed (RFCs accepted, never implemented) | RFC-0017, RFC-0044 |
+| [storytold (org)](evidence/storytold-org-survey.md) | Sweep / reconcile | progress-log fragments and per-item gap files | proposed (RFCs accepted; not implemented as designed: no `progress.d`/`gaps.d` in 58 clones; vectorcraft keeps unjoined fragments in `docs/progress/`) | RFC-0017, RFC-0044 |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | Carry the remainder | "Part of #N"; "Found on the way ... filed as #22222" | kept | #22196 |
 | [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | Owner queue | "needs owner" notes in docs; `needs-maintainer-decision` label | kept (unresolved) | `docs/gaps.md` G18; `docs/target-app-parity.md` line 596 |
 | [storytold/wordcraft](evidence/storytold-wordcraft.md) | Bots file follow-ups | post-merge review creates follow-up issues | kept (381 of 566 closed) | #8790, #10209 |
@@ -1113,7 +1113,7 @@ The most common response is a periodic wholesale cut, and the rows record regrow
 | [erpvarsha-star/forge-os-trial](evidence/erpvarsha-star-forge-os-trial.md) | Periodic cut | Split into CLAUDE / PENDING / ARCHIVE | changed (77 lines lost; total grew) | `f67cadb` |
 | [Smana/cloud-native-ref](evidence/Smana-cloud-native-ref.md) | Put rules where code lives | `.claude/rules/` with `globs:` | dropped (loaded every session) | ADR-0038 |
 | [Smana/cloud-native-ref](evidence/Smana-cloud-native-ref.md) | Put rules where code lives | Nested lazy AGENTS.md per directory | kept (+13% in 12 weeks) | ADR-0038; `36208b5e1` |
-| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Put rules where code lives | 18 nested CLAUDE.md files | dropped ("focus on serena memories") | `2093e4b47` |
+| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Put rules where code lives | root CLAUDE.md plus 17 nested CLAUDE.md files (18 files, 4,744 lines) | dropped ("focus on serena memories") | `2093e4b47` |
 | [Escherbridge/fractalengine](evidence/Escherbridge-fractalengine.md) | Put rules where code lives | Directory AGENTS.md with `§anchor` pointers | kept (1 → 91 files, unpruned) | `609db51` |
 | [gematik/zero-lab](evidence/gematik-zero-lab.md) | Load on demand | Map file plus docs; nested CLAUDE.md into READMEs | kept | `fa52ba67`; `be790e19` |
 | [MrLesk/Backlog.md](evidence/MrLesk-Backlog.md.md) | Load on demand | 873-line guide → 3-line nudge + step guides by CLI | kept | BACK-896; BACK-899 |
@@ -1313,13 +1313,13 @@ The record usually exists; it sits off the path the next worker reads, or a seco
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Tombstones; do-not-reopen list; revisit condition | "do not re-add"; "Decided against (with blockers)"; consider-later with conditions | kept | CLAUDE.md:37; DEPENDENCIES.md; #4837 |
 | Method: [Decision records](evidence/methods/decision-records.md) | Record store with supersession | append-only ADRs, two-way supersede links, status | kept in human-led adopters; changed in agent era (amend in place, or delete per mattpocock PR #1507) | adr-tools src/adr-new:115-120 |
 | Method: [Agent OS](evidence/methods/agent-os.md) | Decision log → reasons in standards | `decisions.md` with superseded status | dropped (v1.4.1) | `CHANGELOG.md@e892e61` 228-230 |
-| Method: [Beads](evidence/methods/beads.md) | Decision queue | `decision` type, `supersedes` links | decided-not-adopted (0 in four trackers) | methods/beads.md |
+| Method: [Beads](evidence/methods/beads.md) | Decision queue | `decision` type, `supersedes` links | prescribed; unused by adopters (0 in four trackers) | methods/beads.md |
 | Method: [Backlog.md](evidence/methods/backlog-md.md) | Record store with supersession | `backlog/decisions/`, `decision supersede` | changed (author repo 1 record; tldw 253, gematik 25) | [evidence file](evidence/methods/backlog-md.md) adopter table |
 | Method: [GSD](evidence/methods/gsd.md) | Register by id; revisit mark | Key Decisions Good/Revisit/Pending; CONTEXT D-NN; coverage gate | partly kept (gate not observed) | gsd-core/templates/project.md@15007d14e |
 | Method: [BMAD](evidence/methods/bmad-method.md) | Mark who decided (flags) | dated `Decision:` lines; flagged assumptions | changed (log mechanism changed twice) | CHANGELOG L374, L292, L101 |
 | Method: [Compound engineering](evidence/methods/compound-engineering.md) | Inline settled annotations | `(session-settled: …)` "Never re-ask" | unknown | `skills/ce-plan/references/settled-decisions.md` |
 | Method: [Spec Kit](evidence/methods/spec-kit.md) | Principles; per-feature decisions | versioned constitution; research.md | kept (constitution); per-feature decisions not read later | #620 |
-| Method: [OpenSpec](evidence/methods/openspec.md), [Kiro-style specs](evidence/methods/kiro-specs.md), [CCPM](evidence/methods/ccpm.md), [Conductor](evidence/methods/conductor.md) | Per-feature decisions | design.md / epic decisions archived with feature | changed (adopters add ADRs) | OpenSpec #1980 |
+| Method: [OpenSpec](evidence/methods/openspec.md), [Kiro-style specs](evidence/methods/kiro-specs.md), [CCPM](evidence/methods/ccpm.md), [Conductor](evidence/methods/conductor.md) | Per-feature decisions | decisions stay in per-feature files (design.md, epic, track spec), archived with the feature where the method archives (OpenSpec, CCPM, Conductor; cc-sdd has no archive step) | changed (some adopters keep decisions in ADRs: Kiro's kolt, CCPM's aegis) | OpenSpec #1980 |
 | Method: [Superpowers](evidence/methods/superpowers.md) | Per-feature decisions | spec Approaches; rulings in final chat | kept (spec); dropped in practice (rulings not durable) | #2253 |
 | Method: [Memory bank](evidence/methods/memory-bank.md) | Decision log | Roo `decisionLog.md` append-only | changed (agent overwrites; adopters build own) | Roo #21 |
 | Method: [Vision](evidence/methods/vision.md) | Principles as precedent | refusals and aligns/resisted tests | kept; interpretations need own record | firstmate `.greptile/rules.md` |
@@ -1333,12 +1333,12 @@ Checks a machine runs on every change (gates, ratchets, outside-reference suites
 |---|---|---|---|---|
 | [2389-research/orrery](evidence/2389-research-orrery.md) | Whole-product audit | Five agent personas graded the deployed app; P0–P3 checklist | dropped (checklist never updated) | https://github.com/2389-research/orrery/issues/7 |
 | [Aider-AI/aider](evidence/Aider-AI-aider.md) | Owner's words verbatim | Human request verbatim in each model commit body | dropped 2024-06-11 | `20f730a67` |
-| [Aider-AI/aider](evidence/Aider-AI-aider.md) | Outside reference | Benchmarks/leaderboards measure the central promise | dropped (dormant since 2025-10) | `benchmark/README.md` |
+| [Aider-AI/aider](evidence/Aider-AI-aider.md) | Outside reference | Benchmarks/leaderboards measure the central promise | kept (dormant since 2025-10) | `benchmark/README.md` |
 | [AntaresAndBharani/crosstrainingapp](evidence/AntaresAndBharani-crosstrainingapp.md) | Owner looks at product | Grill-me plus HTML mockup approval gate before coding | kept (external skill) | external `e2e-sdlc`, rule 01 |
 | [AntaresAndBharani/crosstrainingapp](evidence/AntaresAndBharani-crosstrainingapp.md) | Whole-product audit | Verdict Matrix of owner requisites vs codebase | dropped 2026-12-06 | `implementation-plan.md` at `c57feac` |
 | [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Whole-product audit | Vision crosswalk with measuring stick and owning item | dropped after 2026-09-28 | `ASUPERSYNC_BRIDGE_PLAN_2026-09-01.md` lines 1284-1323 |
 | [Dicklesworthstone/asupersync](evidence/Dicklesworthstone-asupersync.md) | Claims at what is verified | External critique turned into claim calibration | kept | `04d5aed28` |
-| [Dicklesworthstone/beads_viewer](evidence/Dicklesworthstone-beads_viewer.md) | Whole-product audit | README promises as 42 goals, rescored with fresh evidence | kept (last 2026-11-25) | `REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md` lines 3141-3189 |
+| [Dicklesworthstone/beads_viewer](evidence/Dicklesworthstone-beads_viewer.md) | Whole-product audit | README promises as 42 goals (43 from 2026-09-06), rescored with fresh evidence | kept (last 2026-11-25) | `REALITY_CHECK_BRIDGE_PLAN_2026-09-01.md` lines 3141-3189 |
 | [Dicklesworthstone/frankensqlite](evidence/Dicklesworthstone-frankensqlite.md) | Machine gate | Core intent as invariant with exact code locations | kept | AGENTS.md lines 407-429 |
 | [Dicklesworthstone/frankensqlite](evidence/Dicklesworthstone-frankensqlite.md) | Whole-product audit | Reality checks vs shipped binary | kept (periodic) | `docs/reality-checks/2026-04-24-mvcc-claims.md`; bd-6hdwo |
 | [Dicklesworthstone/mcp_agent_mail_rust](evidence/Dicklesworthstone-mcp_agent_mail_rust.md) | Whole-product audit | Recurring reality checks, NO_BEAD gap items | kept | BRIDGE_PLAN:27-99 |
@@ -1420,7 +1420,7 @@ Checks a machine runs on every change (gates, ratchets, outside-reference suites
 | [pmatos/jsse](evidence/pmatos-jsse.md) | Outside reference | test262 as definition of done; "Plan to the spec, not to the test" | kept | `test262-pass.txt`; plan.md line 70 |
 | [pmatos/jsse](evidence/pmatos-jsse.md) | Outside reference | Broader oracles (npm libraries, TypeScript suite) | kept | https://github.com/pmatos/jsse/issues/1214 |
 | [quarto-dev/q2](evidence/quarto-dev-q2.md) | Outside reference | Compatibility target with exactly two divergence levers | kept | `claude-notes/instructions/q1-feature-porting.md` @ d7626915 |
-| [rue-language/rue](evidence/rue-language-rue.md) | Whole-product audit | Recurring spec-audit workflow (drift lens) | proposed (no later run visible) | `2a182fd41` |
+| [rue-language/rue](evidence/rue-language-rue.md) | Whole-product audit | Recurring spec-audit workflow (drift lens) | changed (no run visible after 2026-07-03) | `2a182fd41` |
 | [rue-language/rue](evidence/rue-language-rue.md) | Machine gate | Normative spec with 100% focused-test coverage gate | kept | `cbadacffb` |
 | [ruvnet/ruflo](evidence/ruvnet-ruflo.md) | Claims at what is verified | Claims audit by measurement; shipped-vs-aspirational banners | changed (one-shot; partly propagated) | `docs/reviews/intelligence-system-audit-2026-05-29.md`; `a03f6f6ed` |
 | [rvdbreemen/OTGW-firmware](evidence/rvdbreemen-OTGW-firmware.md) | Owner's words verbatim | Verbatim dated directives; domain-expert decision register | kept (private since 2026-11-21) | `.claude/rules/sat-ground-truth.md`; `0c59f2db` |
@@ -1464,7 +1464,7 @@ Checks a machine runs on every change (gates, ratchets, outside-reference suites
 | [youngbryan97/aura](evidence/youngbryan97-aura.md) | Claims at what is verified | Claims matrix; no claim without its test | kept | CLAIMS_MATRIX.md; `core/organism/model_validation.py` |
 | [youngbryan97/aura](evidence/youngbryan97-aura.md) | Machine gate | Owner's standing rule with enforcing test | kept | `44bee1c22` |
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Outside reference | Parity harness issues driven to zero during migration | dropped after cutover | #663, `4f497efb9` |
-| Method: [Vision](evidence/methods/vision.md) | Acceptance policy; draft from evidence | aligns/resisted test drafted from history and hypotheticals | kept by adopters; text frozen in 2–6 weeks | SKILL.md@acf4d65:59-62 |
+| Method: [Vision](evidence/methods/vision.md) | Acceptance policy; draft from evidence | aligns/resisted test drafted from history and hypotheticals | kept by adopters; text frozen within about 3 to 10 weeks of creation | SKILL.md@acf4d65:59-62 |
 | Method: [Spec Kit](evidence/methods/spec-kit.md) | Trace requirements; decide which side moves | `converge`: code vs spec, intent never rewritten | rarely used (3 of 354) | templates/commands/converge.md |
 | Method: [Superpowers](evidence/methods/superpowers.md) | Owner's words; per-change check | Brainstorm intent with approval; spec compliance per branch | kept (specs longest-lived artefact) | `skills/brainstorming/SKILL.md`@22f0b463 |
 | Method: [GSD](evidence/methods/gsd.md) | Trace requirements | PROJECT.md Core Value; VERIFICATION.md truths per phase | partly (standing lists rot) | gsd-core/templates/project.md@15007d14e |
@@ -1472,9 +1472,9 @@ Checks a machine runs on every change (gates, ratchets, outside-reference suites
 | Method: [Conductor](evidence/methods/conductor.md) | Per-change check | product.md; per-track Intent Verification | partly | workflow.md:154-158 |
 | Method: [Kiro-style specs](evidence/methods/kiro-specs.md) | Trace requirements | EARS criteria; validate-impl (report not persisted) | partly | `kiro-validate-impl/SKILL.md` |
 | Method: [OpenSpec](evidence/methods/openspec.md) | Trace requirements | Proposal = intent; verify is advisory | partly | concepts.md:46,138 |
-| Method: [Spec Workflow MCP](evidence/methods/spec-workflow-mcp.md) | Acceptance policy | Steering product.md; "Alignment with Product Vision" | dropped in use (written once in 7 of 9) | `requirements-template.md` |
+| Method: [Spec Workflow MCP](evidence/methods/spec-workflow-mcp.md) | Acceptance policy | Steering product.md; "Alignment with Product Vision" | dropped in use (product.md touched only in its first weeks in all 9; one commit in 5 of 9) | `requirements-template.md` |
 | Method: [Memory bank](evidence/methods/memory-bank.md) | Acceptance policy | projectbrief.md as scope source of truth | dropped in use (never compared) | cline_docs @1d37328 |
-| Method: [Compound engineering](evidence/methods/compound-engineering.md) | Acceptance policy | STRATEGY.md anchor read by plan and ideate | dropped in use (written once) | PR #614 |
+| Method: [Compound engineering](evidence/methods/compound-engineering.md) | Acceptance policy | STRATEGY.md anchor read by plan and ideate | partly (kept and read, never updated after creation) | PR #614 |
 | Method: [Agent OS](evidence/methods/agent-os.md) | Per-change check | mission.md; one alignment question in `/shape-spec` | partly | `shape-spec.md@e892e61` lines 75-90 |
 | Method: [AI dev tasks](evidence/methods/ai-dev-tasks.md) | Owner's words | Clarifying questions; PRD Goals, Non-Goals, Success Metrics | kept; "Assess Current State" dropped | create-prd.md@efbffaa l.10-29; `efbffaa` |
 | Method: [CCPM](evidence/methods/ccpm.md) | Acceptance policy | PRD with success criteria and out-of-scope; no check after | partly | skill/ccpm/references/plan.md@0bcfabb lines 18-52 |
@@ -1524,7 +1524,7 @@ Whatever a blocking check covers stays right, and the text next to it drifts. Ch
 | [aqm857886159/Nomi](evidence/aqm857886159-Nomi.md) | Line anchors | ARCHITECTURE-NOW `file:line` anchors | kept; drifting, unchecked | `docs/ARCHITECTURE-NOW.md`@af44312 |
 | [bobmatnyc/claude-mpm](evidence/bobmatnyc-claude-mpm.md) | Facts in code; reference checks | Spec-linked docs, WWL docstring ratchet | changed (specs unedited after June; baseline stopped draining) | `391668777`; `b409c4237`; `275b84ab1` |
 | [bobmatnyc/claude-mpm](evidence/bobmatnyc-claude-mpm.md) | Audits | Reconcile-drifted-docs PRs | kept (recurring) | `275b84ab1` (#847); `6cf1d8292` |
-| [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Audits; separate records; verify live | Staleness sweeps; SUPERSEDED banners; "Re-read … live" | kept; sweeps lapsed after November | `cb19c27`; next-session.md line 82 |
+| [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Audits; separate records; verify live | Staleness sweeps; SUPERSEDED banners; "Re-read … live" | kept; sweeps lapsed after July (last `3040f76`, 2026-07-31) | `cb19c27`; next-session.md line 82 |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Line anchors; volatile facts out | Citation gate with re-anchoring; "Prose is pointer, never citable fact" | kept (356 re-anchor commits) | `7f505799b6`; CLAUDE.md lines 250–251 |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Audits | Docs truth sweep | kept (occasional) | PR #2774; #2775–#2785 |
 | [elie222/rakazo](evidence/elie222-rakazo.md) | Pin claims with tests | Feature-map check | changed (blocking → report; drift followed) | `130397e50` (#7246) |
@@ -1612,7 +1612,7 @@ Whatever a blocking check covers stays right, and the text next to it drifts. Ch
 | [youngbryan97/aura](evidence/youngbryan97-aura.md) | Separate records; audits | DOC_STATUS categories; six reconciliation passes | kept | `docs/DOC_STATUS.md`; `6e1b0cb38`; `a232e2db0` |
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Pin claims with tests | Drift gates with reasoned allowlists; b4push↔CI and manifest↔workflow meta-gates | kept | `check-b4push-ci-parity.mjs`; `.required-checks-manifest` |
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Volatile facts out; audits | Skills point at scripts; prose map retired; 8-reader corpus audit | kept | `a1d8c96d1`; #3086 |
-| Method: [Agent OS](evidence/methods/agent-os.md) | None | No drift check; shape-spec copies standards | decided-not-adopted (requests unanswered) | Discussions #329, #331 |
+| Method: [Agent OS](evidence/methods/agent-os.md) | None | No drift check; shape-spec copies standards | proposed (by users; no maintainer reply) | Discussions #329, #331 |
 | Method: [AGENTS.md convention](evidence/methods/agents-md.md) | None | "Treat as living documentation" | proposed, no mechanism | `AGENTS.md@d001185` |
 | Method: [Backlog.md](evidence/methods/backlog-md.md) | None | Drift detection proposed | proposed (BACK-438 `To Do`) | https://github.com/MrLesk/Backlog.md/issues/556 |
 | Method: [Backpass](evidence/methods/backpass.md) | Single source | Warns two full instruction files diverge | proposed | `README.md:698-700` |
@@ -1661,7 +1661,7 @@ Changes to the shape of the data (per-item fragments, per-PR files, ID schemes) 
 | [ZeromatterOSS/slug](evidence/ZeromatterOSS-slug.md) | size cap; calibrate; partition | file allowlists and growth caps; design checkpoint inside packet | changed (2026-09-14) | `09be5c36d`; `SKILL.md` lines 44-47, 55 |
 | [abdelrahmannasr/yadflow](evidence/abdelrahmannasr-yadflow.md) | size cap; claims; isolation | ≤3 files enforced by `yad commit`; claims as advice; worktree per epic | kept | `cli/commit.mjs` line 100; PR #763 |
 | [anthropics/claudes-c-compiler](evidence/anthropics-claudes-c-compiler.md) | claims; bounded attempts | lock files per task; 2-hour sweep | dropped (ended with run) | `a28ff299`; `002201a4`; `64e99bd8` |
-| [aqm857886159/Nomi](evidence/aqm857886159-Nomi.md) | brief; concurrency cap; coordinator; routing | brief-gate hook; ~3 sessions; one coordinator; effort per task | kept (delivery ledger dropped after one day) | `dispatch-brief-gate.sh` (`a5a22248c`); CLAUDE.md at `cb4076b2e` |
+| [aqm857886159/Nomi](evidence/aqm857886159-Nomi.md) | brief; concurrency cap; coordinator; routing | brief-gate hook; ~3 sessions; one coordinator; effort per task | kept (Codex delivery ledger written on one day only) | `dispatch-brief-gate.sh` (`a5a22248c`); CLAUDE.md at `cb4076b2e` |
 | [bobmatnyc/claude-mpm](evidence/bobmatnyc-claude-mpm.md) | size cap; isolation; concurrency | one file per commit; worktree per subagent; sequential over fan-out | changed (fan-out reduced after #573) | CLAUDE.md L23; PM_INSTRUCTIONS.md line 151 |
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | size cap; session sizing; session hand-off | 10-file cap per PR; 80% context hand-off; next-session prompts | changed (cap broken) | CONTRIBUTING.md line 68; `.github/PULL_REQUEST_TEMPLATE.md` line 30; `4e065e5`; `23f841f` |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | landing; reviewable unit; concurrency | merge one at a time and verify; one PR one finished unit; one lane per iteration | kept (second loss 2026-10-26 anyway) | `CONTRIBUTING.md`; `8e76f1fc5d`; #2222 |
@@ -1704,7 +1704,7 @@ Changes to the shape of the data (per-item fragments, per-PR files, ID schemes) 
 | [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | reviewable unit | one branch per change, self-merged | changed (until 2026-11-03; org rules not adopted, #56 open) | PR timings; #41 |
 | [storytold/craft-skills](evidence/storytold-craft-skills.md) | in-flight check | rollout PR body lists overlapping PRs | kept (used once) | https://github.com/storytold/craft-skills/pull/1 |
 | [storytold/craft-wiki](evidence/storytold-craft-wiki.md) | claims; reviewable unit | import of shared claim and one-issue rules | proposed (#81 unmerged) | https://github.com/storytold/craft-wiki/pull/81 |
-| [storytold (org survey)](evidence/storytold-org-survey.md) | landing | agent worktrees merged to main without PRs | dropped (mid-Oct 2026) | `git log --merges --grep=worktree-agent` |
+| [storytold (org survey)](evidence/storytold-org-survey.md) | landing | agent worktrees merged to main without PRs | dropped (last worktree-agent merges 2026-11-02, materialcraft) | `git log --merges --grep=worktree-agent` |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | landing; partition | integration batches / merge train; own `CARGO_TARGET_DIR` | kept (batches); dropped (parallel section 2026-11-20) | https://github.com/storytold/photocraft/pull/22333; AGENTS.md@`5351576daf` |
 | [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | calibrate; landing | agent-hour calibration; merge main only when asked | kept (estimates frozen; rule weakly followed) | `docs/target-app-parity.md` "Calibration"; rule 37 |
 | [storytold/wordcraft](evidence/storytold-wordcraft.md) | shared files; claims | "update every tracking doc" removed; open `Fixes #N` PR counts as claim | changed (2026-11-20) | `49171f117`; RFC-0072 |
@@ -1920,7 +1920,7 @@ Practices for the owner's own load (digests, cadences, decision queues, re-entry
 | [storytold/craft-anything](evidence/storytold-craft-anything.md) | Throttle at source | Review before new work while the queue is long | kept | `docs/ROADMAP.md` line 211 |
 | [storytold/craft-anything](evidence/storytold-craft-anything.md) | Fixed re-entry point | Local devlog | dropped (2026-11-20) | `f64ae3bf:AGENTS.md` |
 | [storytold/craft-common-actions](evidence/storytold-craft-common-actions.md) | Scheduled digest; throttle | Digest tracking issues; main CI turn | kept | #440, #461; cf8bef3 |
-| [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Computed status | Cross-repo dashboard and best-first review queue | changed (stalled since 2026-11-15) | README "Review queue"; `dacc011` |
+| [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Computed status | Cross-repo dashboard and best-first review queue | changed (owner's last commit 2026-11-03, `dacc011`; repository idle since 2026-11-15) | README "Review queue"; `dacc011` |
 | [storytold/craft-skills](evidence/storytold-craft-skills.md), [crafthub](evidence/storytold-crafthub.md), [.github](evidence/storytold-dotgithub.md) | (none) | No P11 evidence | not applicable | [evidence file](evidence/storytold-craft-skills.md) line 99; [evidence/storytold-crafthub.md](evidence/storytold-crafthub.md) line 78; [evidence/storytold-dotgithub.md](evidence/storytold-dotgithub.md) line 69 |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | Automate routine | Discord intake bot; autocraft-bot | changed (ticket-craft → autocraft-bot 2026-11-24) | https://github.com/storytold/photocraft/issues/22378 |
 | [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | Computed status | Triage index of saved-search queues; machine-updated tracker issues | kept (new) | https://github.com/storytold/vectorcraft/issues/11379; /10394 |
@@ -1928,7 +1928,7 @@ Practices for the owner's own load (digests, cadences, decision queues, re-entry
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Wholesale reset; reality check | Repeated process resets; iteration audit skill | kept | `36428c457b`; `.agents/skills/tsz-iteration-audit/SKILL.md` |
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Fixed re-entry point | Per-session status markdown files | dropped (2026-02-14) | `c1aa471777`, `50cf0b0825` |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Scheduled digest | Weekly drift-report bot issue updated in place | kept (264 stale) | `c3f396fb4`, issue #2056 |
-| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Fixed re-entry point | Plans with "Identity and continuity", Progress log, "Next action" | kept (288 of 334 written once) | `project/` |
+| [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Fixed re-entry point | Plans with "Identity and continuity", Progress log, "Next action" | kept (288 of 334 paths in history written once; 317 md files at HEAD) | `project/` |
 | [voonhous/crforge](evidence/voonhous-crforge.md) | Computed status | Dated logs, coverage badge, release per client range | kept (survived 5-month pause) | `b7aaab49` #551; releases v16.402.17… |
 | [wdcossey/Avonic](evidence/wdcossey-Avonic.md) | Batched decisions; throttle | "For you to decide" → ADRs; away decision logs; batch size 2–3 | kept | swarm-brief l.50; ADR 0002; #131 |
 | [williamblair333/Uncle-J-s-Refinery](evidence/williamblair333-Uncle-J-s-Refinery.md) | Quiet channel; batched decisions; measure load | Telegram for must-act only, weekly digest; a "Decisions for" the owner section; ask_gate; meta-question rate | kept (new) | STANDARDS `rate-control-limits`; HANDOFF l.240–258; scripts/meta_questions.py |
@@ -2013,7 +2013,7 @@ No response removes sprawl; purges regrow, and blocking one form moves the volum
 | [storytold/craft-libs](evidence/storytold-craft-libs.md) | Sweeps; keep out; tracker | Consolidation passes; `plan/` gitignored; trackers in issues | kept | `3a0736c569`; `.gitignore` |
 | [storytold/.github](evidence/storytold-dotgithub.md) and [organisation](evidence/storytold-org-survey.md) | Reference, don't copy | Inherited PR template; CLAUDE.md as `@AGENTS.md` in 35 repos | kept | `.github/pull_request_template.md` at `1b4704f`; filmcraft `17a5a6c2`; evidence file; [evidence/storytold-org-survey.md](evidence/storytold-org-survey.md) |
 | [storytold/photocraft](evidence/storytold-photocraft.md) | Tracker; keep out | Status and specs to GitHub issues; screenshots in PR body | kept | AGENTS.md line 97, `0cc411241b` |
-| [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | Fragments; mark records | `docs/progress/` fragments; local `plan/STATUS.md` demoted to "data, not instructions" | partial; changed | `8ae1f7dae6`, `f363f0a3e0` |
+| [storytold/vectorcraft](evidence/storytold-vectorcraft.md) | Fragments; mark records | `docs/progress/` fragments; local `plan/STATUS.md` demoted to "data, not instructions" | partial; dropped (demoted to an optional notebook) | `8ae1f7dae6`, `f363f0a3e0` |
 | [storytold/wordcraft](evidence/storytold-wordcraft.md) | Fragments | Fragment files plus joiner (RFC-0017/0044) | decided-not-adopted (here) | craft-contrib rfcs/0017, rfcs/0044 |
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Few living files; sweeps; index | Single living roadmap, no new plan files; purges; generated inventory | roadmap kept; inventory stale | `8491a57d99`; `50cf0b0825`; `00d30427f3` |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Keep out; retire at event | Management docs in another repo; `docs/wip/` deleted at merge | kept | `guard-private-repo-links.mjs` |
@@ -2060,7 +2060,7 @@ This table tests one idea: write down what the owner wants, check the product ag
 | [Dicklesworthstone/mcp_agent_mail_rust](evidence/Dicklesworthstone-mcp_agent_mail_rust.md) | Periodic audit | Reality checks every 2-4 weeks, NO_BEAD gaps | kept | BRIDGE_PLAN@5ba7865e:27-99 |
 | [EmpiricaAI/empirica](evidence/EmpiricaAI-empirica.md) | Writing the wish to be checkable | ROADMAP.yaml forecasts with confidence capped by evidence kind and a falsifier | kept | `docs/ROADMAP.yaml`; `release.py` |
 | [EmpiricaAI/empirica](evidence/EmpiricaAI-empirica.md) | Periodic audit | Docs-vs-code check found principle contradiction; principle amended | kept (one amendment) | `f83597648`; `3c1b3e472` |
-| [Escherbridge/fractalengine](evidence/Escherbridge-fractalengine.md) | Periodic audit | Three-auditor tick reconciliation; product.md re-audit; completeness critics | changed (episodic) | doneness-ledger.md:12; product.md@7122f1e:88-135 |
+| [Escherbridge/fractalengine](evidence/Escherbridge-fractalengine.md) | Periodic audit | Three-auditor tick reconciliation; product.md re-audit; completeness critics | kept (episodic) | doneness-ledger.md:12; product.md@7122f1e:88-135 |
 | [Escherbridge/fractalengine](evidence/Escherbridge-fractalengine.md) | Writing the wish to be checkable | `[DEFAULTED]` / `[USER]` ratification register | kept | workflow.md:47-50 |
 | [FHFHockey-dev/fhfhockey.com](evidence/FHFHockey-dev-fhfhockey.com.md) | Standing hand checklist | Super-goal: 5,177-row list, 12-question completion gate | dropped (frozen 2026-10-19) | `web/rules/super-goal.md` at `e0a433202` |
 | [FHFHockey-dev/fhfhockey.com](evidence/FHFHockey-dev-fhfhockey.com.md) | Periodic audit | Owner-intent document + owner decisions → math audit → fix lanes | kept (pattern reused) | `OWNER-INTENT-SKO-VUDU.md`; `f051c08c4` |
@@ -2092,7 +2092,7 @@ This table tests one idea: write down what the owner wants, check the product ag
 | [bobmatnyc/claude-mpm](evidence/bobmatnyc-claude-mpm.md) | Writing the wish | PRD standard | proposed (template only, no PRD) | d40db52ba |
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Mechanical check | `verify-m5` 95 structural spec-vs-code checks | dropped (after M5) | `scripts/verify-m5-completeness.js` |
 | [bulletbiter99/air-action-sports](evidence/bulletbiter99-air-action-sports.md) | Periodic audit | Multi-agent journey audits with cross-checkers | kept | `docs/admin-workflow-audit-2026-07.md` |
-| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Mechanical check | Fidelity gate AT BAR / DEBT / UNMEASURED / WAIVED + status board | changed (frozen with campaign) | `fidelity_bar_gate.py`; #1455 |
+| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Mechanical check | Fidelity gate AT BAR / DEBT / UNMEASURED / WAIVED + status board | dropped (frozen with the campaign) | `fidelity_bar_gate.py`; #1455 |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Standing hand checklist | NEXT_STEPS 12 tasks ticked in one commit | dropped | `9588770e72` |
 | [elie222/rakazo](evidence/elie222-rakazo.md) | External reference | Feature map with per-feature status and gap text | changed (blocking → report, drifting) | `scripts/feature-map/feature-map.mjs`; #7246 |
 | [elie222/rakazo](evidence/elie222-rakazo.md) | Standing hand checklist | Feature map linked to PRODUCT.md sections | dropped (after 4 hours) | 5adab7f46; #4776 |
@@ -2119,7 +2119,7 @@ This table tests one idea: write down what the owner wants, check the product ag
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Per-change verdict | VISION rule-by-rule triage per thread | kept | #106; #9051 |
 | [kunchenguid/firstmate](evidence/kunchenguid-firstmate.md) | Periodic audit | Outsider whole-product drift review | kept (done once) | #4873; #5001; #5872 |
 | [kunchenguid/no-mistakes](evidence/kunchenguid-no-mistakes.md) | Per-change verdict | VISION verdict per issue/PR with contract class | kept | #524; #1222; #1484 comment |
-| [lraulin/planner](evidence/lraulin-planner.md) | Standing hand checklist | Roadmap ✅ ledger citing frozen specs | decayed (no new specs after 2026-10-30; last roadmap edit a sweep on 2026-11-10) | `agent-os/product/roadmap.md` |
+| [lraulin/planner](evidence/lraulin-planner.md) | Standing hand checklist | Roadmap ✅ ledger citing frozen specs | kept (summary sections stale; no new specs after 2026-10-30; last roadmap edit a sweep on 2026-11-10) | `agent-os/product/roadmap.md` |
 | [lraulin/planner](evidence/lraulin-planner.md) | External reference | Grid-column parity matrix vs Achieve | dropped (frozen same day) | `agent-os/specs/2026-08-04-1530-grid-column-parity/plan.md` |
 | [lraulin/planner](evidence/lraulin-planner.md) | Periodic audit | `/overnight` spec-vs-code intent checker | dropped (after 22 nights) | `overnight/SKILL.md`:49-51 |
 | [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Periodic audit | Brownfield as-built specs with gap lists → issues | changed (migrated to OpenSpec within a day) | `5c45a0a9`, `17d5228a` |
@@ -2155,8 +2155,8 @@ This table tests one idea: write down what the owner wants, check the product ag
 | [storytold/craft-anything](evidence/storytold-craft-anything.md) | Standing hand checklist | ROADMAP lines + STATUS.md "how it was checked" | changed (summary stale) | `docs/ROADMAP.md` lines 49-58 |
 | [storytold/craft-anything](evidence/storytold-craft-anything.md) | Mechanical check | Headless-parity table enforced by tests | kept | `crates/ui-egui/tests/headless_parity.rs` |
 | [storytold/craft-common-actions](evidence/storytold-craft-common-actions.md) | Mechanical check | Rollout status JSON that code requires to match | kept | `scripts/nightly_unix.py:57-73` |
-| [storytold/craft-contrib](evidence/storytold-craft-contrib.md) | Periodic audit | RFC with dated survey appendix + per-app checkbox issue | kept (one instance, no progress since 11-27) | RFC-0018 Appendix A; issue #95 |
-| [storytold/craft-contrib](evidence/storytold-craft-contrib.md) | Mechanical check | Per-item gap/parity files; headless column that cannot overclaim | proposed; per-item files not adopted (no `gaps.d` path in any storytold clone); headless column in use (e.g. storytold/wordcraft `docs/parity-checklist.md` line 35) | RFC-0017, RFC-0044, RFC-0052 |
+| [storytold/craft-contrib](evidence/storytold-craft-contrib.md) | Periodic audit | RFC with dated survey appendix + per-app checkbox issue | kept (one instance, no progress since 2026-11-26) | RFC-0018 Appendix A; issue #95 |
+| [storytold/craft-contrib](evidence/storytold-craft-contrib.md) | Mechanical check | Per-item gap/parity files; headless column that cannot overclaim | decided; per-item files not adopted (no `gaps.d` path in any storytold clone); headless column in use (e.g. storytold/wordcraft `docs/parity-checklist.md` line 35) | RFC-0017, RFC-0044, RFC-0052 |
 | [storytold/craft-libs](evidence/storytold-craft-libs.md) | Standing hand checklist (tracker) | Tracking issue rebuilt from source with verification limit | kept (#778 42/43; #4859 paused) | #778; #4859 |
 | [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Status derived | Parity roll-up parsed from app roadmaps | decided-not-adopted (closed unreviewed) | PR #16; PR #21 |
 | [storytold (organisation)](evidence/storytold-org-survey.md) | External reference | Target-app parity docs + generated CI-checked parity checklist | changed (generated kept; hand decayed; template not used by later apps) | gridcraft `xtask/src/parity.rs`; filmcraft `3ad5a593` |
@@ -2189,17 +2189,17 @@ This table tests one idea: write down what the owner wants, check the product ag
 | Method: [Conductor](evidence/methods/conductor.md) | Per-unit acceptance | Track plans with `[x]`, phase verification | kept (converge loop requested) | https://github.com/gemini-cli-extensions/conductor/issues/189 |
 | Method: [Decision records](evidence/methods/decision-records.md) | Writing the wish | ADR status field; MADR Confirmation | changed (status field removed in one adopter's answer) | PR #1507; mattpocock/skills#822 |
 | Method: [GSD](evidence/methods/gsd.md) | Per-unit acceptance → Status derived | VERIFICATION truths; status derived from disk | changed (2026-08-02) | #2562 `137f3fbb9`; ADR-1817 |
-| Method: [Kiro-style specs](evidence/methods/kiro-specs.md) | Per-unit acceptance | validate-gap / validate-impl reports, not persisted | kept | `kiro-validate-impl/SKILL.md`; cc-sdd#162 |
+| Method: [Kiro-style specs](evidence/methods/kiro-specs.md) | Per-unit acceptance | validate-gap result written to research.md; validate-impl GO/NO-GO report not persisted | kept | `kiro-validate-impl/SKILL.md`; cc-sdd#162 |
 | Method: [Memory bank](evidence/methods/memory-bank.md) | Standing hand checklist | progress.md prose; integrity check proposed | decided-not-adopted | https://github.com/nickbaumann98/cline_docs/pull/3 |
 | Method: [OpenSpec](evidence/methods/openspec.md) | Per-unit acceptance | Task ticks; advisory `verify`; Intent/Change/Reality exploration | proposed (#2334) | https://github.com/Fission-AI/OpenSpec/issues/2334, /2335 |
 | Method: [Ralph loop](evidence/methods/ralph-loop.md) | Periodic audit | PLANNING gap analysis specs vs code | kept (magpie added evidence rule) | `files/PROMPT_plan.md@88d488a`; magpie `fdb56da8` |
-| Method: [Research, plan, implement](evidence/methods/research-plan-implement.md) | Periodic audit (per ticket) | Research file:line map; validate_plan | kept | `.agents/context-shards/auto-advance.md` |
+| Method: [Research, plan, implement](evidence/methods/research-plan-implement.md) | Periodic audit (per ticket) | Research file:line map; validate_plan | kept | `.claude/commands/research_codebase.md` @ `99abe673`; `validate_plan.md` |
 | Method: [Spec Kit](evidence/methods/spec-kit.md) | Per-unit acceptance | `converge` gap tasks until "Converged" | rarely used (3 of 354 adopter tasks.md files) | templates/commands/converge.md |
 | Method: [Spec Workflow MCP](evidence/methods/spec-workflow-mcp.md) | Per-unit acceptance | Task-tick dashboard; coverage reviewer declined | decided-not-adopted (#186, #152) | `src/core/parser.ts` |
 | Method: [Superpowers](evidence/methods/superpowers.md) | Per-unit acceptance | Spec-compliance review per branch; plan ticks missing | proposed (draft PR #2395) | https://github.com/obra/superpowers/issues/1075 |
 | Method: [Taskmaster](evidence/methods/taskmaster.md) | Per-unit acceptance | PRD parsed into tasks; a product-vision "North Star" asked for and put out of scope | decided-not-adopted (#152) | #152; README.md@c0c98d36 l.222 |
 | Method: [tasks-axi](evidence/methods/tasks-axi.md) | Standing hand checklist | Task dashboard; "merged" from a link alone | kept | https://github.com/kunchenguid/tasks-axi/issues/88 |
-| Method: [Vision](evidence/methods/vision.md) | Writing the wish to be checkable | Short accept/resist rules from history and hypotheticals | kept (two adopters add per-PR checks: the author's own kunchenguid/firstmate and sirixdb/sirix) | SKILL.md:100-113, 180-217 |
+| Method: [Vision](evidence/methods/vision.md) | Writing the wish to be checkable | Short accept/resist rules from history and hypotheticals | kept (three repositories with two owners add per-change checks: the author's own kunchenguid/firstmate and kunchenguid/no-mistakes, and sirixdb/sirix) | SKILL.md:100-113, 180-217 |
 
 ## What was tried and dropped
 
@@ -2304,7 +2304,7 @@ Dropping is the normal life of a practice in these projects, often within days a
 | [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Trackers | ROADMAP.md → JSON → Beads → Fleece | changed | `c029ef7a` |
 | [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Packaged-method ceremony | Spec Kit one day → OpenSpec | dropped | `17d5228a` (#773) |
 | [nick-boey/Homespun](evidence/nick-boey-Homespun.md) | Gates | lint out of PR gate | dropped | `f00a6d2e` |
-| [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Packaged-method ceremony | GSD; session-setup hook | changed (audit recommended demotion; GSD enforcement block made optional in `29e9fc392`; session-setup removal not shown in the repository) | `tasks/claude-code-audit-report.md` (`29e9fc392`) l.13, l.91; l.99 |
+| [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Packaged-method ceremony | GSD; session-setup hook | dropped for GSD (`.planning/` abandoned 2026-06-28; enforcement block made optional in `29e9fc392`); session-setup removal not shown in the repository | `tasks/claude-code-audit-report.md` (`29e9fc392`) l.13, l.91; l.99 |
 | [peterjpitcher/the-anchor-management-tools](evidence/peterjpitcher-the-anchor-management-tools.md) | Review bots | Gemini review, 51 failed | dropped | `85a465518` |
 | [pmatos/jsse](evidence/pmatos-jsse.md) | Shared file per change | README counts; sequential ADR numbers | changed | https://github.com/pmatos/jsse/pull/572 |
 | [pmatos/jsse](evidence/pmatos-jsse.md) | Human approval | CI Claude review on owner PRs | dropped | #639 |
@@ -2346,18 +2346,18 @@ Dropping is the normal life of a practice in these projects, often within days a
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Autonomous pipelines | orchestrator; campaign protocol | dropped | `d50659ea98`; `4c9be6d7ce` |
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Gates | PR-body gate; full CI per merge | dropped | `e7f30b4ba0`; `5a1aa359de` |
 | [tsz-org/tsz](evidence/tsz-org-tsz.md) | Restart | whole compiler rewrite | proposed | PR #17847 |
-| [universaltill/universal-till](evidence/universaltill-universal-till.md) | Packaged-method ceremony | Spec Kit removed, constitution kept | changed | `dce637fd9` |
+| [universaltill/universal-till](evidence/universaltill-universal-till.md) | Packaged-method ceremony | Spec Kit tooling removed; constitution and specs left in the tree, unused | dropped (tooling removed 2025-12-03 and 2025-12-24; files stale) | `dce637fd9`; `3c7852ac8`, `b0886ecad` |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | History in instructions | incident-history CLAUDE.md → rules only | changed | `4ac94b681` |
 | [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Shared file per change | single log and indexes removed; ADR index re-added | changed | #5450; `c8411c567` |
 | [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Memory stores | Serena memories → docs wiki | changed | #5924 |
-| [voonhous/crforge](evidence/voonhous-crforge.md) | Hand-kept status | card tracker; fidelity ledger | dropped | `47da3f6c` |
+| [voonhous/crforge](evidence/voonhous-crforge.md) | Hand-kept status | card tracker; fidelity ledger | dropped (card tracker, deleted 2026-10-08); changed (fidelity ledger kept but largely unmaintained since mid-October) | `47da3f6c`; `b41cf9b6` (#39) |
 | [voonhous/crforge](evidence/voonhous-crforge.md) | Restart | original engine replaced by battle core | changed | PR #42 |
 | [wdcossey/Avonic](evidence/wdcossey-Avonic.md) | Restart | v1 abandoned for v2 | changed | LESSONS_LEARNED l.6-8 |
 | [wdcossey/Avonic](evidence/wdcossey-Avonic.md) | Human approval | mid-flight plan gate → review once at PR | changed | `78919751` |
 | [williamblair333/Uncle-J-s-Refinery](evidence/williamblair333-Uncle-J-s-Refinery.md) | Memory stores | mempalace decommissioned | dropped | PR #44; #53–#63 |
 | [williamblair333/Uncle-J-s-Refinery](evidence/williamblair333-Uncle-J-s-Refinery.md) | Shared file per change | union merge → fragments | changed | #510; #587 |
 | [williamblair333/Uncle-J-s-Refinery](evidence/williamblair333-Uncle-J-s-Refinery.md) | Human approval | branch protection after losses | kept | PR #108 |
-| [youngbryan97/aura](evidence/youngbryan97-aura.md) | Hand-kept status | tracker; certified completion % | dropped | `artifacts/reqproof` |
+| [youngbryan97/aura](evidence/youngbryan97-aura.md) | Hand-kept status; generated view | execution tracker; certified completion % | dropped (execution tracker frozen after 2026-09-30); changed (certified % is generated, and has read 0.00% without regeneration since 2026-10-25) | `docs/AURA_EXECUTION_TRACKER.md`; `docs/AURA_PROGRESS.md`; `artifacts/reqproof` |
 | [youngbryan97/aura](evidence/youngbryan97-aura.md) | Machine output in git | CP checkpoint commits | dropped | 1,527 subjects (last CP1087, 2026-09-05) |
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Gates and hooks | port-kill hook removed with a "do not re-add" note | dropped | `1039ad16a` |
 | [zudolab/zudo-doc](evidence/zudolab-zudo-doc.md) | Hand-kept status | prose pin map → run the check | changed | `a1d8c96d1` |
@@ -2375,14 +2375,14 @@ Dropping is the normal life of a practice in these projects, often within days a
 | Method: [GSD](evidence/methods/gsd.md) | Packaged-method ceremony | ISSUES.md removed; intelligence removed then restored | changed | 1.4.24; 1.9.2; 1.33.0 |
 | Method: [Kiro-style specs](evidence/methods/kiro-specs.md) | Packaged-method ceremony | progress field removed; Ralph support added then removed | dropped | `aaaded0`; `db4314f` |
 | Method: [Memory bank](evidence/methods/memory-bank.md) | Memory stores | six-file split not sustained | dropped | Roo issue #38 |
-| Method: [OpenSpec](evidence/methods/openspec.md) | Hand-kept status | archive step skipped by adopters | dropped | `ebdd9a53` |
+| Method: [OpenSpec](evidence/methods/openspec.md) | Hand-kept status | archive step skipped by some adopters | partly (skipped in ProjectAtlas and recent open-second-brain; done in chatinho, yubarta, KCloud while active) | ProjectAtlas `396e9f8` (the only archive in 103 change folders) |
 | Method: [Ralph loop](evidence/methods/ralph-loop.md) | Autonomous pipelines | bash runner dropped by adopters | dropped | agro `ac8aa433` |
 | Method: [Research, plan, implement](evidence/methods/research-plan-implement.md) | Packaged-method ceremony | classic command set deleted; thoughts init deprecated | dropped | `d8197bab` |
 | Method: [Spec Kit](evidence/methods/spec-kit.md) | Hand-kept status | spec Status field never maintained | dropped | [evidence file](evidence/methods/spec-kit.md) |
 | Method: [Spec Workflow MCP](evidence/methods/spec-workflow-mcp.md) | Packaged-method ceremony | whole method dropped after burst | dropped | adopter table (in all 9 adopters at least 85% of `.spec-workflow` commits fall in two consecutive months) |
 | Method: [Superpowers](evidence/methods/superpowers.md) | Packaged-method ceremony | reviewer loops removed; plans deleted | changed | v5.0.6; `9f4bd1b` |
 | Method: [Taskmaster](evidence/methods/taskmaster.md) | Trackers | bursts then silence; schema outlives tool | dropped | #1637 |
-| Method: [tasks-axi](evidence/methods/tasks-axi.md) | Trackers | replaced by Beads for fleets | dropped | #63 |
+| Method: [tasks-axi](evidence/methods/tasks-axi.md) | Trackers | Beads backend requested for multi-machine fleets (#63); one fork (software-factory) vendored the tool and added it | proposed | #63 |
 | Method: [Vision](evidence/methods/vision.md) | Decision records | committed answers file dropped by the method; adopters keep them | changed | `7a20c38` (#2) |
 
 ## Teams
@@ -2450,12 +2450,12 @@ Most repositories have one person deciding. The team cases are pairs and small g
 | [uzh-bf/klicker-uzh](evidence/uzh-bf-klicker-uzh.md) | Private layer | ClickUp as source of truth | kept | AGENTS.md:321 |
 | [universaltill/universal-till](evidence/universaltill-universal-till.md) | Private layer | Private ut-docs board | kept | #2957 |
 | [saurabhav88/EnviousWispr](evidence/saurabhav88-EnviousWispr.md) | Private layer | Gitignored CLAUDE.md, AGENTS.md, docs/ | kept, with cost noted | `54152521`; `5c11361f`; `.gitignore` at `93ef0e2b` |
-| [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Dashboard | Cross-repo PR status app | dropped in practice (idle since 11-15) | pr-model.ts:355; #16, #21 |
+| [storytold/craft-repo-status-app](evidence/storytold-craft-repo-status-app.md) | Dashboard | Cross-repo PR status app | changed (repository idle since 2026-11-15; owner's last commit 2026-11-03) | pr-model.ts:355; #16, #21 |
 | [storytold/craft-pr-review-tool](evidence/storytold-craft-pr-review-tool.md) | Dashboard | Review tool | dropped (folded in after one day) | #41 |
 | [storytold/craft-contrib](evidence/storytold-craft-contrib.md) | Dashboard | Adoption tracker issue | stale | #95 |
 | [gastownhall/beads](evidence/gastownhall-beads.md) | Solo to team channels | Crew direct push → PR-by-default | changed | `db7698956` |
 | [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Solo to team channels | Direct push → PR-only | changed | [evidence file](evidence/climate-federation-legoESM.md) |
-| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Private layer | Loop cannot push; "The human pushes after reviewing" | kept | `604ee4698c` |
+| [climate-federation/legoESM](evidence/climate-federation-legoESM.md) | Private layer | Loop cannot push; "The human pushes after reviewing" | dropped (loop not run since 2026-07-30; the setting remains in `.ralphrc`) | `604ee4698c` |
 | [smsharma/clax](evidence/smsharma-clax.md) | Solo to team channels | Founder direct commits → second person's PRs | changed | #14; #24 |
 | [rvdbreemen/OTGW-firmware](evidence/rvdbreemen-OTGW-firmware.md) | Solo to team channels | Copilot PRs → direct push on `dev` | changed | `.github/workflows/evaluate.yml@56548a58` |
 | [Aider-AI/aider](evidence/Aider-AI-aider.md) | Contribution gate (none) | Push to main; "Thanks!" to outside PRs | kept | #4748, #4830, #4899 |

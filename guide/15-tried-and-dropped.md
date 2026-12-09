@@ -2,6 +2,17 @@
 
 Almost every repository in this study dropped practices it had adopted, often within weeks and sometimes within hours. This chapter looks across those drops: which kinds of practice went most often, the reasons people gave (and how often they gave none), what replaced each, what the dropped practices left behind, which protections arrived only after damage, and what restarting from scratch looked like. It is not a list of things to avoid. A drop shows that a practice stopped paying for itself in one project at one point; it does not show the practice is wrong.
 
+## In brief
+
+- Six kinds of practice went most often: hand-kept status, one file every change edits, machine output in git, in-repo trackers, packaged-method ceremony, and autonomous machinery and blocking gates. [What gets dropped most often](#what-gets-dropped-most-often)
+- Stated reasons include: nothing read it, upkeep grew with parallel work, copies drifted, machinery broke things, and a gate cost more than it caught. [Why things get dropped](#why-things-get-dropped)
+- graphty-org/graphty-monorepo counted "six landing systems in five weeks". The replacement was fewer layers, not none, and still needed watching. [A case: six landing systems in five weeks](#a-case-six-landing-systems-in-five-weeks)
+- Inferred, with limits, from a handful of repositories: narrow controls added after a specific loss tended to stay; broad machinery added in advance tended to go. [What arrived late, after pain](#what-arrived-late-after-pain)
+- Many drops were silent, and the files went on asserting their old state. [What dropped practices leave behind](#what-dropped-practices-leave-behind)
+- Every restart is under six months old; none has yet shown it avoided the failure that prompted it. [Restarts](#restarts)
+- A practice lasted while something that already runs read or produced its output, though two practices that had readers still went. A drop does not show a practice is wrong. [What the dropping teaches](#what-the-dropping-teaches)
+- The drops show one side of three disputes stated elsewhere: whether gates should only increase, whether documentation should be tested, and worktrees or one checkout. Reasons are mostly missing, and nothing compares repositories that kept a practice with ones that dropped it under similar conditions. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## What this chapter covers
 
 The subject shows up in sentences like these:
@@ -21,7 +32,7 @@ Six kinds of practice come up most often among the drops. Each has its own chapt
 
 **Status kept by hand.** Checkbox plans, status sections and README scoreboards were among the artefacts dropped most often. anthropics/claudes-c-compiler kept a README pass-rate scoreboard for four days, through 29 different x86-64 pass rates, then removed it.[^1] rue-language/rue's hand-written status figures regressed to mock data, and the board was rebuilt to derive its numbers from the gate.[^2] Hand status gave way to a computed number, to a tracker, or to nothing (chapter [02](02-cannot-tell-what-is-done.md)).
 
-**One file that every change edits.** Counts, shared changelog sections, sequential numbers and claim boards went once several agents worked at once. pmatos/jsse found that "any two concurrent PRs conflict on that line **100% of the time**",[^3] and tsz-org/tsz called its claim board "the single most common cause of merge conflicts".[^4] Fragments, per-item files or derived values replaced them (chapter [12](12-work-badly-sized-or-handed-out.md)).
+**One file that every change edits.** Counts, shared changelog sections, sequential numbers and claim boards went once several agents worked at once. pmatos/jsse found that "any two concurrent PRs conflict on that line **100% of the time**",[^3] and tsz-org/tsz called the claims section of its ROADMAP.md "the single most common cause of merge conflicts".[^4] Fragments, per-item files or derived values replaced them (chapter [12](12-work-badly-sized-or-handed-out.md)).
 
 **Machine output committed to git.** Task state, run evidence and checkpoint commits were committed, then moved out. Hexalith/Hexalith.EventStore removed evidence packets of 56,916 files and 7.4 GB that "dominates checkout size and Git history", with "About 30k lines of validators, seals and closure tests" that existed "only to re-verify it".[^5] kunchenguid/no-mistakes moved its evidence to an orphan branch so that "the shipped branch's history is the author's change and nothing else"[^6] (chapter [09](09-a-new-file-for-everything.md)).
 
@@ -168,7 +179,7 @@ The table below lists 30 drops with a clear date and, where one exists, a stated
 | Repository | Practice | Introduced | Dropped | Stated reason | Replaced by | Citation |
 |---|---|---|---|---|---|---|
 | [anthropics/claudes-c-compiler](../evidence/anthropics-claudes-c-compiler.md) | README pass-rate scoreboard | 2026-01-23 | 2026-01-27 | "Rewrite README.md as a clean project README" | prose status | `99c9052f` |
-| [rue-language/rue](../evidence/rue-language-rue.md) | Hand-written status figures | 2026-07-01 | 2026-08-09 | board regressed to mock data | derivation from the gate | `6c8e2c24e` |
+| [rue-language/rue](../evidence/rue-language-rue.md) | Hand-written status figures | 2026-07-27 | 2026-08-09 | board regressed to mock data | derivation from the gate | `6c8e2c24e` |
 | [pmatos/jsse](../evidence/pmatos-jsse.md) | Manual README pass count | ~2026-01 | 2026-09-02 | 100% conflict rate under parallel PRs | README points to the runner: "Run `uv run python scripts/run-test262.py` for the current pass rate." | https://github.com/pmatos/jsse/pull/572 |
 | [bulletbiter99/air-action-sports](../evidence/bulletbiter99-air-action-sports.md) | Hardcoded counts in status docs | throughout | 2026-07-31 | "every docs commit changes it" | a `git log` command | `3d5df1e`, `e6d5876` |
 | [tsz-org/tsz](../evidence/tsz-org-tsz.md) | Roadmap claim board, then per-PR claim files | 2026-04-25/26 | 2026-05-14 | "the single most common cause of merge conflicts" | PR body as claim, then lanes | `6bc47943d5`, `6e5d1d2d8b` |
@@ -192,7 +203,7 @@ The table below lists 30 drops with a clear date and, where one exists, a stated
 | [aqm857886159/Nomi](../evidence/aqm857886159-Nomi.md) | Blocking documentation gates | 2026-08-27 | 2026-10-01 (advisory) | 28% of red CI, paperwork only | bot repair PR | `3bf56a2bd`; #1421 |
 | [hatter6822/seLe4n](../evidence/hatter6822-seLe4n.md) | Hand-written documentation checkers | 2026-02-17 | 2026-10 (second time) | "removed rather than hardened" | review alone | `5ab2d4153` |
 | [saurabhav88/EnviousWispr](../evidence/saurabhav88-EnviousWispr.md) | Nightly, drift and post-merge runs | — | 2026-10-13 | "found no confirmed real defect" | pre-push receipt | #3734; #3729 |
-| [TeFuirnever/Murmur](../evidence/TeFuirnever-Murmur.md) | Two substantive instruction files | 2026-05-24 | 2026-09-26 | "had drifted in both directions" | AGENTS.md only | `73f13b0` (#428) |
+| [TeFuirnever/Murmur](../evidence/TeFuirnever-Murmur.md) | Two substantive instruction files | 2026-06-01 | 2026-09-26 | "had drifted in both directions" | AGENTS.md only | `73f13b0` (#428) |
 | [Hexalith/Hexalith.EventStore](../evidence/Hexalith-Hexalith.EventStore.md) | Second-identity approval | 2026-07 | 2026-09-26 | "With one person, none of these can pass" | solo-maintainer control | `sprint-change-proposal-2026-09-26-solo-maintainer-assurance.md` |
 | [jasperfordesq-ai/Project-NEXUS](../evidence/jasperfordesq-ai-Project-NEXUS.md) | Branch per change and PR review | 2026-01 | 2026-04-16 | "this is a solo project and the branch-per-change workflow adds unnecessary overhead" | CI on main, deploy verifier, agent review | `f4f9ef4cf` |
 | [williamblair333/Uncle-J-s-Refinery](../evidence/williamblair333-Uncle-J-s-Refinery.md) | Memory store | — | 2026-06 | recall@5 = 0.18 | another memory tool | PR #44 |
@@ -373,7 +384,7 @@ What the dropping does not teach is that a practice is wrong because a repositor
 [^79]: "Spec-Driven Development as Prescribed and as Practiced", arXiv 2608.25202; see [evidence/literature.md](../evidence/literature.md), study 6.
 [^80]: "An Exploratory Study of Agent Plans for Agentic AI Coding Tools in Open-Source Software", arXiv 2608.04661; see [evidence/literature.md](../evidence/literature.md), study 23.
 [^81]: uzh-bf/klicker-uzh, `41adeb1a4` (#4867); `51b0ed152` (#5924); see [evidence/uzh-bf-klicker-uzh.md](../evidence/uzh-bf-klicker-uzh.md).
-[^82]: saurabhav88/EnviousWispr, Bible v1.19 (author says); see [evidence/saurabhav88-EnviousWispr.md](../evidence/saurabhav88-EnviousWispr.md).
+[^82]: saurabhav88/EnviousWispr, blog posts `website/src/content/blog/building-commercial-software-solo-with-claude-code.md` (88 memories, March) and `website/src/content/blog/claude-code-system-june-2026.md` (memory retired, June) (author says); see [evidence/saurabhav88-EnviousWispr.md](../evidence/saurabhav88-EnviousWispr.md).
 [^83]: erpvarsha-star/forge-os-trial, `30f3c34` (RESUME STATE adopted); `40fc4cb` (current-plus-previous layout); `PENDING.md` lines 1 and 30; see [evidence/erpvarsha-star-forge-os-trial.md](../evidence/erpvarsha-star-forge-os-trial.md).
 [^84]: bulletbiter99/air-action-sports, `98204e9`; `docs/next-session.md`; see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
 [^85]: jlevy/squares, SYNOPSIS line 2255; `docs/project/specs/future/plan-2026-10-10-n17-eight-hour-proof-block.md`@06756c7 lines 1–20; see [evidence/jlevy-squares.md](../evidence/jlevy-squares.md).

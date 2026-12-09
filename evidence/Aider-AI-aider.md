@@ -46,7 +46,7 @@ There is no agent instruction file at any depth in any commit (checked `git log 
 | Benchmark harness | `benchmark/` (README 146 lines, `benchmark.py` 259 commits) | Measures model + edit-format success on Exercism/polyglot exercises; results to `aider/website/_data/*leaderboard*.yml` | — | 2023-06-26 | 2025-06-25 | owner + aider + contributors | leaderboard data last changed 2025-10-04 |
 | "Why" documents | `aider/website/_posts/` (30 posts, 2023-05..2025-05) | Benchmark-backed write-ups of design decisions (repo map, unified diffs vs laziness, linting, architect/editor, code-in-JSON, polyglot) | 30 files | 2023-05-25 | 2025-05-21 | owner (+aider for some edits) | not since 2025-05 |
 | In-code TODOs | 9 `# TODO` comments in `aider/` | Local deferred items | 9 | — | — | mixed | stable count since v0.30.0 |
-| "AI comments" | `#ai ... !` comments in code (watch mode) | Owner writes the instruction where the change belongs; aider implements and removes it | 316 commits touch such lines | 2024-10 | 2025-04 | owner (comment) + aider (change) | faded (0 after 2025-04) |
+| "AI comments" | `#ai ... !` comments in code (watch mode) | Owner writes the instruction where the change belongs; aider implements and removes it | 341 commits touch such lines | 2024-10 | 2025-04 | owner (comment) + aider (change) | faded (0 after 2025-04) |
 
 ## How work flows
 - Sizing and handing out: there is no planning layer (no plan/spec/roadmap files, no project board, no assignment). The owner works in aider chat sessions; each accepted model edit is auto-committed as its own commit. Inferred from numstat (2024-06-18..2025-06-30, Python files only): 2462 aider commits averaging 15.8 changed lines, 2035 human commits averaging 13.1 lines. The unit of work is "one request in the chat", sized by the human choosing which files to add to the chat (the product's core interaction).
@@ -88,7 +88,7 @@ Unit of work 2 (2025-2026, a regression): `656301cc8` 2025-12-18 "fix: Add Error
 
 ### P5 Cannot tell which part a change belongs to
 - What they do: the human decides placement. In aider the human adds the files to edit to the chat; the product's repo map (tree-sitter + PageRank, HISTORY v0.5.0 line 1531) gives the model the rest. From 2024-10-25 (`290500ae1` "feat: add file watcher module") the owner also wrote the instruction as a comment at the exact place in the code, e.g. `a84893387` (2024-11-07) adds `#ai change all the confirm_ask/webbrowser.open calls to use io.offer_url!`, `3a7e4bac3` adds `#ai add some tests for cmd_save and cmd_load!`, `5b84b901b` adds `#ai refactor this into a method!`; aider's commit-message model labelled these "chore: add TODO comment ...".
-- Evidence: 316 commits add or remove `ai!` comment lines (`git log -G'(#|//) ?ai[ ,:].*!$|(#|//).* ai!$'`): 77 (2024-10), 47, 94, 42, 22, 30, 4 (2025-04), then none.
+- Evidence: 341 commits add or remove `ai!` comment lines (`git log -G'(#|//) ?ai[ ,:].*!$|(#|//).* ai!$'`): 77 (2024-10), 47, 101, 54, 22, 34, 6 (2025-04), then none.
 - Where it breaks: works when the human already knows the code (one maintainer, 3 years); there is no architecture or boundary doc for anyone else (CONTRIBUTING has none).
 
 ### P6 Decisions do not persist

@@ -17,7 +17,7 @@ Someone who steers model workers (coding agents run in a harness such as Claude 
 There are two ways in.
 
 - **From a symptom.** The table below lists things people notice or hear themselves say, and points to the chapter and section that deal with each. Every problem chapter opens with a longer "How to recognise it" section, which helps tell that problem from its neighbours.
-- **Front to back.** Chapter 01 opens with the short version: eleven recurring ideas in one line each, and the questions they suggest. The rest of that chapter gives each idea's evidence and limits, and the tensions between them. Parts 1 to 4 take the problems one at a time. Part 5 looks across the problems and ends with the limits.
+- **Front to back.** Chapter 01 opens with the short version: eleven recurring ideas in one line each, and the questions they suggest. The rest of that chapter gives each idea's evidence and limits, and the tensions between them. Parts 1 to 4 take the problems one at a time. Part 5 looks across the problems and ends with the limits. Every chapter from 02 on opens with an "In brief" of seven to nine lines that link into the chapter; read in order, the short version of 01 and the seventeen briefs come to about 4,500 words.
 
 In each problem chapter, "What people do about it" has one section per family of practices. A family is an idea, not a tool, usually shown in two to four repositories with what it cost and whether it lasted. Each case is told in full in one chapter and linked from the others.
 

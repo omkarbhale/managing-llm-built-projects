@@ -320,7 +320,7 @@ What they do:
 - "Say it once, on the page that owns it" (AGENTS.md:52-56; prose.md).
 - `docs/` was retired into one site (`30e9c20bb`, 2026-08-20, deleted 17 docs).
 - `technology-choices.md` was retired into ADRs (`6a18a81ba`). The SDD archive is fenced read-only.
-- AI docs moved out (deleted 42 design/plan/runbook files, `183213359`).
+- AI docs moved out (deleted 59 spec, plan and runbook files: 31 under docs/superpowers/specs, 15 under docs/superpowers/plans, 13 under docs/runbooks/agent-factory; `183213359`).
 
 Evidence: Markdown is the largest content type, 98,222 lines (more than YAML's 87,331). Markdown files added per month: 152 (2026-08), 87 (2026-09), 72 (2026-10), then 2 (2026-11) (git log `--diff-filter=A`). Plans alone are 52,832 lines.
 

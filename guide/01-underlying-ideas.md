@@ -146,7 +146,7 @@ Agents scale everything except the human's decisions and reading. The queue of t
 
 **Limits.** No repository shows a decision queue staying short over months. zudolab/zudo-doc's sweeps closed all 94 of its `needs-decision` issues, but the newest issue carrying the label was opened on 2026-09-19 (creation dates; when the label was applied is not recorded).[^39] Shrinking what counts as a decision needs reversible work and gates, and moves risk rather than removing it. The class of a change is often assigned by the agent: exponential's gate reads the model's own severity tag.[^38] Measured human time is nearly absent from the evidence.
 
-**Alone and in a team.** Alone, the owner sorts what needs them from what a machine gate can pass. In a team, the same scarcity shows as review capacity; in no-mistakes, human decisions are kept for rule changes, new default behaviour, outside PRs and flagged items (chapter 17).
+**Alone and in a team.** Alone, the owner sorts what needs them from what a machine gate can pass. In a team, the same scarcity shows as review capacity; in no-mistakes, human decisions are kept for changes to VISION.md (its rules), `new-default` behaviour changes and flagged items, while its agent merges outside `restore` and `opt-in` PRs (chapter 17).
 
 Evidence: [03](03-deferred-things-vanish.md), [04](04-losing-the-thread.md), [05](05-product-drifts-from-intent.md), [06](06-decisions-do-not-stick.md), [13](13-cannot-read-everything.md), [17](17-alone-or-in-a-team.md).
 
@@ -158,7 +158,7 @@ Once several agents work at once, any whole-project file or counter that every c
 
 **Seen in.** jsse measured that "any two concurrent PRs conflict on that line 100% of the time" and took the pass count out of the README.[^3] tsz's roadmap claims "was the single most common cause of merge conflicts in this repo" and gave way to per-PR claim files.[^4] Across storytold's apps, 1,373 of 5,385 conflicting PRs touched ROADMAP.md in a count on 2026-11-06.[^40]
 
-**Limits.** Per-item fragments need something to join them back, and per-item forms lose the roll-up. storytold decided on fragments and a month later had built none.[^40] Serial solo work feels no pressure.
+**Limits.** Per-item fragments need something to join them back, and per-item forms lose the roll-up. storytold decided on fragments and a month later had built none as designed: no `progress.d` or `gaps.d` path exists in 58 clones. storytold/vectorcraft keeps 9 progress fragments of its own in `docs/progress/`, with no joiner.[^40] Serial solo work feels no pressure.
 
 **Alone and in a team.** Alone, this starts the day a second agent runs at once. In a team, it is among the first things to break, and per-person state moves out of shared files: gastown's root CLAUDE.md was rewritten for one agent clone after another ("customize CLAUDE.md for joe crew member", "Update CLAUDE.md for polecat furiosa") until it became generated per clone and gitignored.[^33]
 
@@ -243,7 +243,7 @@ None of these is settled ([02](02-cannot-tell-what-is-done.md), [03](03-deferred
 [^37]: storytold/wordcraft and storytold/photocraft, `needs decision` label tallies (one owner group, one source; photocraft's open count from GitHub search on 2026-12-09); see [evidence/storytold-wordcraft.md](../evidence/storytold-wordcraft.md) and [evidence/storytold-photocraft.md](../evidence/storytold-photocraft.md).
 [^38]: exponential-im/exponential, `.github/workflows/pr-agent-automerge.yml` (header); `.taskmaster/CLAUDE.md` import removed in `9077a450`; see [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md).
 [^39]: zudolab/zudo-doc, `needs-decision` label and `[Sweep …]` issues, e.g. #4300; see [evidence/zudolab-zudo-doc.md](../evidence/zudolab-zudo-doc.md).
-[^40]: storytold organisation survey, craft-contrib `rfcs/0017-progress-doc-fragments.md`@1eaa257 lines 17-20 and RFC-0044 lines 11-14; no `progress.d` or `gaps.d` path in 58 clones; see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md).
+[^40]: storytold organisation survey, craft-contrib `rfcs/0017-progress-doc-fragments.md`@1eaa257 lines 17-20 and RFC-0044 lines 11-14; no `progress.d` or `gaps.d` path in 58 clones; see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md). storytold/vectorcraft, `docs/progress/` (9 files) from `a666185cc6`, read at `3b9b9682ff`; see [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md).
 [^41]: Hexalith/Hexalith.EventStore, `_bmad-output/initiative-eventstore/.memlog.md`@9fd66c6a; `_bmad-output/initiative-eventstore/sprint-change-proposal-2026-09-26-solo-maintainer-assurance.md`@9fd66c6a line 26; see [evidence/Hexalith-Hexalith.EventStore.md](../evidence/Hexalith-Hexalith.EventStore.md).
 [^42]: TeFuirnever/Murmur, `VISION.md`@f742a1d:67; no later citation of VISION.md in commits, sampled PRs or specs, except `docs/research/2026-09-26-seaco-onnx-feasibility-spike.md`@f742a1d:98; see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
 [^43]: GSD method, adoption table of ten adopters (first to last phase-work touch); see [evidence/methods/gsd.md](../evidence/methods/gsd.md).

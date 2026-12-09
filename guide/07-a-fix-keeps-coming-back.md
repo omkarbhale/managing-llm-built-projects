@@ -2,6 +2,16 @@
 
 This chapter is about a bug or broken behaviour that was fixed and then returned: the same bug in the same place, the same kind of bug one screen over, or a fix that was quietly lost. It covers how the returns show, why they happen, and twelve families of practice with their costs and failures. Where a fix belongs is chapter [11](11-which-part-does-this-belong-to.md); whether a green gate can be trusted in general is chapter [13](13-cannot-read-everything.md).
 
+## In brief
+
+- A fixed bug returns in the same place, turns up one screen over, or comes back because the fix was lost. Signs include many "fix" commits, a few files absorbing them, and issues saying "again" or "third". [How to recognise it](#how-to-recognise-it)
+- Siblings of the fixed instance stay open, fixes land in the wrong place or one copy, merges drop fixes, and tests do not run, cannot fail, or pin the fixed path. [Why it happens](#why-it-happens)
+- A test per fix is one of the two most often recorded families. It fails when the test covers only the reported case. [A test per fix, shown to fail without it](#a-test-per-fix-shown-to-fail-without-it)
+- Mechanical checks are the other. Checks on code stayed; checks on prose and process were cut. A check holds only the pattern it encodes. [A recurring class turned into a mechanical check](#a-recurring-class-turned-into-a-mechanical-check)
+- Structural fixes for the whole class were kept where adopted, but fail when narrower than the class. [The class fixed at one place](#the-class-fixed-at-one-place)
+- Counting repeats fails when escalation becomes a citation: one aqm857886159/Nomi direction check is cited by 51 commits. [Repeats counted, with escalation from instance to class](#repeats-counted-with-escalation-from-instance-to-class)
+- Repositories disagree on prose lessons versus checks, and no repository measured whether any practice lowered recurrence. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 - **Much of the history is fixes.** 47% of gastownhall/gastown's non-merge commits start with "fix"; aqm857886159/Nomi has 3,205 of 10,653.[^1] A high share is not proof of repeats, but it is where to look.

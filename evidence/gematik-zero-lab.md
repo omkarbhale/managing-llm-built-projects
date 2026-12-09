@@ -144,7 +144,7 @@ Inferred: the human's attention is spent on decisions recorded as one-line maint
 
 ### P12 Document sprawl
 What they do: one owner per rule (`docs/README.md:43-48`); a single map (AGENTS.md); gap lists removed from documents ("Gaps are backlog tasks, not lists in these documents"); a tool's agent text lives only in its guide (PR #75 review).
-Evidence: 633 Markdown files, 502 of them in `backlog/` (tasks are the sprawl, by design). Outside the backlog, 126 Markdown files; older formats linger: three superpowers plan files (1,466 lines), `go/pep/proxy/docs/BACKLOG.md`, `go/docs/backlog/launchpad.md` (261-line design note under a "backlog" folder). Markdown added outside `backlog/` per month: 27 (2026-06), 20 (09), 60 (10), 36 (11), 6 (12) (`git log --diff-filter=A -- '*.md'`).
+Evidence: 633 Markdown files, 507 of them in `backlog/` (tasks are the sprawl, by design). Outside the backlog, 126 Markdown files; older formats linger: three superpowers plan files (1,466 lines), `go/pep/proxy/docs/BACKLOG.md`, `go/docs/backlog/launchpad.md` (261-line design note under a "backlog" folder). Markdown added outside `backlog/` per month: 27 (2026-06), 20 (09), 60 (10), 36 (11), 6 (12) (`git log --diff-filter=A -- '*.md'`).
 
 ### Other: Unattributed model work and an external contributor's dead end
 The no-attribution policy (`git-and-releases.md:27-28`) hides which commits were model-written, so the history cannot be split by author type; only incidental notes (worktree names, "Fable 5.2") reveal it. Separately, the contributor path assumes the maintainer creates tasks (CONTRIBUTING.md "the maintainer creates the task"); PR #75's promised tasks were deleted, leaving the PR open for six weeks.

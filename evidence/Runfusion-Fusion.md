@@ -101,7 +101,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
 1. Plan `docs/plans/2026-07-18-001-refactor-ir-driven-lifecycle-cutover-plan.md`@eaa4917 (374 lines, `status: active`). It has requirements R1–R12 (e.g. "R2. No engine lifecycle code selects a move target … by literal column id"), units U1–U12, an operator-specified "Benchmark column contract", and "Deferred to Follow-Up Work" (5 items, including "Capturing the landed design into docs/solutions/ and CONCEPTS.md (post-land /ce-compound)").
 2. Six session handoff docs on 2026-07-19 chain `supersedes:` (`…-005-u10-flip-residual-handoff.md`: "the flip now costs 102"; `…-006-u10b-post-flip-handoff.md`: "U10b done — the flip landed").
 3. PRs #2341 → #2342 → #2335 ("refactor(cutover 2/3) … legacy execution deleted", 80 files, "🤖 Generated with Claude Code"), merged 2026-07-19.
-4. The R2 literal-column backlog was then made a CI ratchet. `scripts/lib/lifecycle-column-census-baseline.json` went from a column total of 854 (`8e211d187`, 2026-07-29) to 1 (`c66b434b7`, 07-31) to 0 (`26f2a2080`, 08-28), with 163 literals reclassified "deliberate".
+4. The R2 literal-column backlog was then made a CI ratchet. `scripts/lib/lifecycle-column-census-baseline.json` went from a column total of 854 (`8e211d187`, 2026-07-29) to 1 (`c66b434b7`, 07-31 11:29) to 0 (`0bdc9bf4f`, 07-31 11:42), rose briefly to 5 (`a8912ac1c`, 2026-08-30), and was 0 again from `92cd8b4ca` (2026-09-02) to HEAD; 163 literals were classified "deliberate" by `26f2a2080` (08-28).
 5. CONCEPTS.md was corrected (#2545, `94e4b7453` 2026-07-29, "CONCEPTS.md taught the legacy enum as the model"). AGENTS.md gained tombstone notes ("U10 (R9): the pre-graph cutover machinery is DELETED and stays deleted", AGENTS.md@eaa4917 l.398).
 6. The plan still says `status: active` and the handoffs say `status: ready` at HEAD.
 
@@ -217,7 +217,7 @@ Unit of work 2: an architectural cutover through plan, handoffs, stacked PRs and
   - "ALL of the important user facing requirements sent by the user must be written as comments somewhere in the codebase" (AGENTS.md l.466, FNXC rule).
 - What they do at project level: STRATEGY.md (tracks and metrics), ROADMAP.md, the product's Goals (hard cap of 5 active goals, `docs/goals-refinement-gate.md`) and Missions with validator assertions. See the hypothesis section.
 - Evidence of drift: the 2026-07-18 plan's Problem Frame begins "A user report (verified against the code) demonstrated three architectural failures of the current mixed state … Review Levels (0–3) are vestigial". The configured intent (review levels) had silently stopped being executed.
-- Late-August removal wave, about 40 `remove` commits Aug 15–Sep 30:
+- Late-August removal wave, about 30 `remove` commits Aug 15–Sep 30:
   - task splitting (FN-074), force-promote (FN-245), task creation controls (FN-234), task move affordances (FN-198), task archiving, `fn research` CLI (FN-9331).
   - Inferred: features built faster than the owner wanted them were being cut back.
 - The problem shows: partly. Intent protection works at card level. At project level the static documents went stale.
@@ -310,7 +310,7 @@ No evidence found for: none of P1–P12 lacked evidence.
 ## Intent and status: the hypothesis
 The repository does this in four layers, with very different durability.
 1. Project-level wishes are written but not checked.
-   - `STRATEGY.md` (2026-06-02, one commit) states the target user ("The solo developer juggling 10 Claude Code terminals …"), five metrics and four tracks. Nothing references it later. I found no commit that measures the product against those metrics.
+   - `STRATEGY.md` (2026-06-02, one commit) states the target user ("The solo developer juggling 10 Claude Code terminals …"), five metrics and four tracks. Plans and brainstorms cite it until `docs/plans/2026-07-26-001-refactor-workflow-owned-lifecycle-plan.md`, and nothing after that does. I found no commit that measures the product against those metrics.
    - `ROADMAP.md` holds 15 "Planned" and 9 "Done" bullets with no links to tasks, edited by hand through 2026-07-26 and then left. The scouting note called it hand-edited; confirmed.
 2. Plan-level requirements with checklists. Compound-engineering plans number requirements (R1…), units (U1…), and "Deferred to Follow-Up Work".
    - `docs/custom-workflow-reliability-acceptance-map.md` (for goal `G-MPW67VQR-0001-97S3`) "translates the MVP framing … into measurable criteria" with an MVP/nice-to-have split. `docs/dag/requirements-matrix.md` maps capability to operator need to mechanism.
@@ -320,7 +320,7 @@ The repository does this in four layers, with very different durability.
 3. Decision-to-countdown ratchets. This was the most effective and partly matches the hypothesis.
    - Example: decision R2, "No engine lifecycle code selects a move target … by literal column id".
    - A census script measures every place the code does not fit (854 sites on 2026-07-29).
-   - The baseline file is the checklist. CI forbids it from rising, and stacked PRs drive it to 0 by 2026-08-28, with 163 sites explicitly classified "deliberate".
+   - The baseline file is the checklist. CI forbids it from rising, and stacked PRs drive it to 0 by 2026-07-31 (`0bdc9bf4f`); apart from a brief rise to 5 (`a8912ac1c`, 2026-08-30, back to 0 at `92cd8b4ca`, 2026-09-02) it stays 0, and by 2026-08-28 (`26f2a2080`) 163 sites are explicitly classified "deliberate".
    - The same pattern exists for SQL-column literals, move targets, lane wiring and line counts. The line-count version decayed: it was re-raised repeatedly and made non-blocking.
 4. Task-level intent checks run on every card through PROMPT.md "Original Description" + "What This Delivers" + Plan Review REVISE + spec lock.
    - Separately, intent is written into code via FNXC comments ("encode the requirements of the system … into the code so it's clearer later why"; 24,239 comments). Nothing checks FNXC content against behavior; the only check is date sanity.

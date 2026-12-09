@@ -72,13 +72,13 @@ Sizes are lines at HEAD unless noted. "Commits" counts every commit that touched
 | Theorem liveness and census gates | `scripts/check_theorem_liveness.py`, `SeLe4n/Testing/*Census*.lean` | Delete unreferenced or duplicate theorems; root security claims in a census | — | 2026-11-30 | 2026-12 | Claude | Yes |
 | seL4 conformance table | `SeLe4n/Testing/Sel4ConformanceTable.lean` (729 lines) + `tests/Sel4ConformanceSuite.lean` | One row per seL4 syscall/label, with a status (implemented / hardening / deviation-owned-by-row / absent-owned-by-row), checked against the kernel | — | 2026-11-19 `8b84054dd` | 2026-12 | Claude | Yes |
 | Website link guard | `scripts/website_link_manifest.txt`, `check_website_links.sh` | Paths the external site links to | — | — | — | Claude | Yes |
-| Pre-commit hook | `scripts/pre-commit-lean-build.sh` (282) via `install_git_hooks.sh` | Builds each staged module, rejects `sorry`, runs the naming gate | — | 2026-04-21 | 2026-10-05 | Claude | Yes |
+| Pre-commit hook | `scripts/pre-commit-lean-build.sh` (282) via `install_git_hooks.sh` | Builds each staged module, rejects `sorry`, runs the naming gate | — | 2026-03-19 `c597d91f4` (installer 2026-04-21, `e834eecb9`) | 2026-10-05 | Claude | Yes |
 | Claude settings | `.claude/settings.json` | One SessionStart hook: `./scripts/setup_lean_env.sh --quiet --skip-test-deps` | 15 | 2026-02-22 | 2026-03-09 | Claude | Static |
 | CI | `.github/workflows/lean_action_ci.yml` (542), `platform_security_baseline.yml`, `nightly_determinism.yml`, `codebase_map_sync.yml`, `lean_toolchain_update_proposal.yml` | Tiered tests, CodeQL, nightly, map refresh PRs, weekly toolchain-bump issue | — | Feb 2026 | Dec 2026 | Claude | Yes |
 | PR template | `.github/pull_request_template.md` | Workstream / recommendation IDs, validation boxes, documentation-sync boxes, deferrals with owner | 25 | 2026-02-17 | 2026-10-05 | owner, then Claude | Partly stale (see P8) |
 | Ruleset | GitHub ruleset `main-core` (API) | PR required, 0 approvals, review threads must be resolved, CodeQL high blocks. No required status checks listed | — | 2026-08-09 | 2026-08-10 | owner | Active |
 | Reviewer bot | `chatgpt-codex-connector[bot]` | Codex reviews PRs since about May 2026 (summary comment even with no findings, e.g. #1189; P1/P2 inline findings on 13 of 98 sampled PRs) | — | — | — | OpenAI Codex | Active |
-| Issues and labels | 22 issues, 19 labels | 8 audit issues on one day (#689–#696); 13 bot toolchain proposals | — | — | — | owner / github-actions | Barely used |
+| Issues and labels | 22 issues, 19 labels | 8 audit issues on one day (#689–#696); 14 bot toolchain proposals (13 open, 1 closed) | — | — | — | owner / github-actions | Barely used |
 
 ## How work flows
 
@@ -202,7 +202,7 @@ History:
 
 Evidence the problem still shows:
 1. PR #1189's "Not in this PR" item is not in the register (see "How work flows").
-2. Twelve open bot issues "WS-B10: bump lean-toolchain from v4.28.0 to v4.29.0 … v4.36.0" (#592 … #1095, from `lean_toolchain_update_proposal.yml`, weekly cron). They have piled up for 8 months outside the "single" register.
+2. Thirteen open bot issues "WS-B10: bump lean-toolchain from v4.28.0 to v4.29.0 … v4.36.0" (#592 … #1095, from `lean_toolchain_update_proposal.yml`, weekly cron). They have piled up for 8 months outside the "single" register.
 3. Rows are cited by position. REGISTERED_DEBT.md: "A `row N` citation … is POSITIONAL … `v0.35.196` cited *row 183* … `v0.35.201` added four rows above it, and *row 183* is now a different row". The fix ("giving every row a stable identifier") is itself a deferred row in §C.
 4. Closure targets go stale. The registry row "WS-IN | v0.34.48– (closure: the PR after v0.34.48)" is still open at v0.37.129.
 5. The hand-off check "corrected fifteen rows … fourteen of them naming a finished phase" (REGISTERED_DEBT.md §A intro). Closure cells that name a finished phase looked owned but were not.
@@ -507,11 +507,11 @@ No `.claude/` skills, commands or subagents exist. `.claude/settings.json` holds
 - 2026-02-24: background-agent file-partition rule (`ad40c1b67`).
 - 2026-02-25: Owner adds AGENTS.md as a copy.
 - 2026-02-28: Doc-only tests removed (`6630c7d44`). 2026-03-02: docs sync re-added (`be256a6ec`).
+- 2026-03-19: pre-commit module-build hook (`c597d91f4`); installer `install_git_hooks.sh` added 2026-04-21.
 - Feb–Apr: audit-driven workstreams; "8 parallel audit agents" (#650).
 - 2026-04-07 to 04-21: owner reverts several agent PRs.
 - 2026-04-12: version-sync gate. 2026-05-26: `bump_version.sh`.
 - 2026-04-19: separate deferred file retired (`67b21c7a9`).
-- 2026-04-21: pre-commit module-build hook.
 - 2026-04-26: last comprehensive audit cut (v0.30.11).
 - 2026-04-28: implement-the-improvement rule (`81b5f881f`).
 - 2026-04-30: session URL rule added.
@@ -554,7 +554,7 @@ No `.claude/` skills, commands or subagents exist. `.claude/settings.json` holds
 - **CLAUDE.md, "No gate, test or anchor reads a `.md` file…".** **Contradicted** by `check_version_sync.sh` (README, spec, i18n) and `check_identifier_naming.py` (REGISTERED_DEBT.md), both Tier 0.
 - **Sync matrix, "Tier 0 holds code to it through the code view".** **Contradicted.** The guard was removed in `1c254f3b1`.
 - **WORKSTREAM_CONTEXT, "A row that grows past one line of summary is a sign the narrative belongs in those files instead".** **Violated** by its own 16,079-character WS-SX heading.
-- **REGISTERED_DEBT, "Every deferred item in seLe4n has a row here".** **Contradicted** by the #1189 "Not in this PR" item and by 12 open toolchain-bump issues.
+- **REGISTERED_DEBT, "Every deferred item in seLe4n has a row here".** **Contradicted** by the #1189 "Not in this PR" item and by 13 open toolchain-bump issues.
 - **README metrics.** **Backed:** 751,462 vs 751,819 measured; 97,110 exact; zero `sorry` confirmed by grep.
 - **Author says** (README): "Created thoughtfully with the help of: claude … codex". **Backed** by authorship and branch data.
 
@@ -614,7 +614,7 @@ No `.claude/` skills, commands or subagents exist. `.claude/settings.json` holds
 | Gate-writing rules (relation not presence; break the relation; sweep siblings) | P2, P10 | Aug–Sep 2026 | In use (condensed) | CLAUDE.md; CONVENTIONS_DETAIL.md |
 | "Use the real tool or don't gate" | P10 | 2026-10-05 | In use | `1c254f3b1` |
 | Theorem liveness gate, duplicate deletion, security census | P10 | 2026-11-30 | In use | #1136, #1139, #1141 |
-| Pre-commit module build + sorry rejection | P5, P10 | 2026-04-21 | In use | `scripts/pre-commit-lean-build.sh` |
+| Pre-commit module build + sorry rejection | P5, P10 | 2026-03-19 | In use | `scripts/pre-commit-lean-build.sh` |
 | Codex bot review with required thread resolution | P10 | first seen on #792 (merged 2026-05-22) in a sample of PRs #520–#800; thread-resolution rule 2026-08-09 | In use | ruleset `main-core`; #906 |
 | Every PR bumps patch version + CHANGELOG entry | P1, P8 | ~2026-02 | In use (broken in Sept mega-PRs) | CLAUDE.md "Versioning policy"; #904 |
 | Archive closed plans to `dev_history/` and tell agents not to read it | P12 | 2026-03 | In use | CLAUDE.md "Ignoring dev_history" |

@@ -2,6 +2,17 @@
 
 This chapter is about deferrals: work knowingly left for later, such as a follow-up named in a pull request, an out-of-scope item in a plan, a known gap or a TODO. Deferrals fail in two opposite ways. Written wherever the agent happens to be working, they vanish. Routed into one tracker, they survive but often pile up faster than anyone works them off, and the pile tends to end in a bulk cleanup that can lose items again. The owner's decision queue as a load is in [04](04-losing-the-thread.md), decision records in [06](06-decisions-do-not-stick.md), packaged trackers compared in [16](16-packaged-methods-and-practice.md), and archives as sprawl in [09](09-a-new-file-for-everything.md).
 
+## In brief
+
+- Deferrals vanish when a follow-up is never picked up, and pile up when a tracker only grows and lists finished work as open. Inferred: bulk cleanup of the pile can lose items again. [How to recognise it](#how-to-recognise-it)
+- They are written in a PR, plan or TODO where work happened, not where work starts. Containers close, untriaged tool changes drop items, agents defer to finish, and capture outruns closure. [Why it happens](#why-it-happens)
+- A fixed leftovers section makes deferrals visible, but keeps them alive only if each line moves to where work starts. [Name the leftovers in a fixed section, then move each one to where work is picked up](#name-the-leftovers-in-a-fixed-section-then-move-each-one-to-where-work-is-picked-up)
+- One live tracker keeps items findable but fails when nobody reads it. Inferred: it removes parallel lists, not loss. [One live tracker, with parallel lists and bare TODOs banned](#one-live-tracker-with-parallel-lists-and-bare-todos-banned)
+- In the two clean successes, a test failing on a date or release brought items back. Fusion's deadlines lapsed when the project went quiet. [A way back: a date, trigger or condition, checked by something that runs](#a-way-back-a-date-trigger-or-condition-checked-by-something-that-runs)
+- Removal that records a reason and a target is the one form shown to keep the record. [Sweeps, reconciling lists against the code, and bulk closes](#sweeps-reconciling-lists-against-the-code-and-bulk-closes)
+- Inferred: items awaiting owner decisions stay open longest. [Items waiting on the owner (brief)](#items-waiting-on-the-owner-brief)
+- Disputed: record everything or only what someone will do; code markers. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 Signs that deferrals vanish:
@@ -66,7 +77,7 @@ seLe4n's single register leaked: 13 open toolchain-bump issues from a weekly bot
 
 **The idea.** Non-blocking review findings become tracker items without a human step, with a label and a pointer to the code.
 
-**In real repositories.** autocraft files "Follow-up issues for non-blocking findings ... each once", each with a `Location:` line, and a groom step closes them when a merged PR, a commit or a later change to that location did the work, after a model verdict citing path and line. Of 317 follow-ups, 165 are closed as completed, 62 as not planned, and 78 are open.[^14] craft-libs, in the same organisation and filed by the same bot, has 167 of 176 bot issues open: "Fixing PRs do not close them".[^5] crosstrainingapp files about 2.2 `tech-debt` issues per reviewed PR and closes none. An earlier exhaustive triage ("none may be left out") turned review nits into stories that produced more nits: 260 issues in five days.[^4]
+**In real repositories.** autocraft files "Follow-up issues for non-blocking findings ... each once", each with a `Location:` line, and a groom step closes them when a merged PR, a commit or a later change to that location did the work, after a model verdict citing path and line. Of 317 follow-ups, 165 are closed as completed, 12 as duplicates, 62 as not planned, and 78 are open.[^14] craft-libs, in the same organisation and filed by the same bot, has 167 of 176 bot issues open: "Fixing PRs do not close them".[^5] crosstrainingapp files about 2.2 `tech-debt` issues per reviewed PR and closes none. An earlier exhaustive triage ("none may be left out") turned review nits into stories that produced more nits: 260 issues in five days.[^4]
 
 **Over time.** Fusion's residual-findings practice lasted two days, though in that window 17 filed findings were fixed within hours.[^20] Compound engineering removed its queue.[^16] autocraft tightened filing on 2026-12-07 (see "Keep deferrals out").
 
@@ -82,7 +93,7 @@ seLe4n's single register leaked: 13 open toolchain-bump issues from a weekly bot
 
 - EmpiricaAI/empirica gives each acknowledged-stale document a `review_by` date, and "the test fails when it passes". Fourteen documents hit their date on 2026-12-01 and were decided the next day: "tests/test_docs_temporal_drift.py failed on the date. Each doc was read in full and checked against HEAD".[^31]
 - rakazo's `compat-shim(after vX.Y.Z)` marker fails a test once two releases pass: "That failure usually lands on the release pull request, which removes the shims it names".[^11]
-- kunchenguid/firstmate holds a deferred decision as "simply a task held for the captain" with an `--until` date.[^32] no-mistakes re-stamps such holds every 14 days instead; about 10 of its 90 held items were resolved.[^6]
+- kunchenguid/firstmate holds a deferred decision as "simply a task held for the captain" with an `--until` date.[^32] no-mistakes re-stamps such holds periodically instead (one restamp comment says "14-day", but the cadence is not written down and varies); about 10 of its 90 held items were resolved.[^6]
 
 **Over time.** In the two clean successes, the failing check lands on work the maintainer already does (the docs step, the release PR), as [I4](01-underlying-ideas.md) describes. Fusion's deadlines lapsed when the project went quiet (above).[^20] seLe4n's closure targets went stale: "(closure: the PR after v0.34.48)" is still open at v0.37.129.[^27] Reopen conditions written on closed issues (PIsberg/llm-fw) record intent, but no studied case shows one firing ([I6](01-underlying-ideas.md)).[^33]
 
@@ -138,7 +149,7 @@ seLe4n's single register leaked: 13 open toolchain-bump issues from a weekly bot
 
 **In real repositories.** autocraft's `4d3246dc6` added a "filing bar" ("a problem checked in the code with a visible effect, never wording, style, test-only gaps or a path nobody can show happens"), deduplication and a cap of 15 filings a day.[^14] MrLesk/Backlog.md ships "Do not create or start follow-up tasks without user approval".[^43] After scope cuts hid behind deferral language, air-action-sports banned "'deferred' language in commits";[^17] fractalengine's owner ruled "NO deferrals allowed".[^18]
 
-**Over time.** autocraft's bar dates from 2026-12-07; [04](04-losing-the-thread.md) gives the fall in filings that followed. air-action-sports' ban covered one milestone.[^17] fractalengine's critic log stopped after 2026-11-14, and its QA checklist has 5 of 612 boxes ticked.[^18]
+**Over time.** autocraft's bar dates from 2026-12-07. Follow-up filings were 113 on 2026-12-05, 32 on 12-06 and 41 on 12-07, then 15 a day, the cap, on 12-08 and 12-09.[^14] air-action-sports' ban covered one milestone.[^17] fractalengine's critic log stopped after 2026-11-14, and its QA checklist has 5 of 612 boxes ticked.[^18]
 
 **Cost.** Some findings are lost on purpose: under autocraft's bar, low-severity findings are "only noted … never filed".[^14] A ban can leave deferral in place elsewhere: fractalengine's rule of 2026-10-24 covered slice results, while test runs stayed deferred to a final sweep (commits such as `95ac555` two days later still say "(tests deferred)"), and that sweep was skipped.[^18]
 
@@ -174,7 +185,7 @@ Inferred from item ages across at least ten repositories: items that need the ow
 
 **One register or two.** seLe4n calls a second register "how the first divergence happened";[^27] quant-modeling keeps each deferred list twice on purpose and reconciles by hand.[^40] Both report costs.
 
-**Dates on owner decisions.** firstmate's holds resurface on their date;[^32] a tasks-axi issue reports that such a hold "stops being held on its date, so the call becomes ready work" while the decision still waits, and the method's evidence records these date semantics as disputed;[^49] no-mistakes re-stamps instead of letting holds lapse.[^6] All three are projects of one owner (kunchenguid), so this is one source's internal disagreement.
+**Dates on owner decisions.** firstmate's holds resurface on their date;[^32] a tasks-axi issue reports that such a hold "stops being held on its date, so the call becomes ready work" while the decision still waits, and the method's evidence records these date semantics as disputed;[^49] no-mistakes re-stamps instead of letting holds lapse.[^6] All three are projects of one owner (kunchenguid), though the tasks-axi issue was filed by an outside user (MDgoodlife, through an agent), so both sides of the disagreement concern one owner's tools.
 
 **Tracker in git or outside it.** gastown removed its committed ledger file after a CI guard on it was "blocking all PRs".[^38] Out of the tree, deferrals become invisible: the evidence reader for gastownhall/beads (same owner as gastown) found that "a deferral lives in whichever ledger its author used; the public repo sees only the ID".[^22] goread2 commits an export of its database "for visibility", a middle path seen once.[^26] This is the in-the-tree-or-out trade-off from [01](01-underlying-ideas.md); the evidence picks no side.
 

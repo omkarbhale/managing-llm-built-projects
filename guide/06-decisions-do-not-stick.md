@@ -2,6 +2,16 @@
 
 This chapter covers decisions that were made and then lost, undone, contradicted or quietly re-made: a rule the agent never saw, a ruling copied into two files that later disagree, a deliberate oddity "fixed" by the next session, or a choice an agent made that now reads like one the owner made. The size of the queue of decisions waiting on the owner belongs to [04](04-losing-the-thread.md), growth of the instruction file to [10](10-instructions-keep-growing.md), and intent documents to [05](05-product-drifts-from-intent.md).
 
+## In brief
+
+- An agent proposes what was ruled out, a record contradicts the code, or two live files disagree. [How to recognise it](#how-to-recognise-it)
+- Decisions are rarely unrecorded. Five inferred kinds: the worker never sees it, a stale copy wins, nobody ratified an agent's decision, a deliberate oddity gets "fixed", or the owner changed their mind. [Why it happens](#why-it-happens)
+- Record stores fail when nothing points the worker at them. Many stall at one to five records; others explode under agents. [A record store that the reading path points to](#a-record-store-that-the-reading-path-points-to)
+- Dated rulings in the instruction file are the sample's most common practice (about 25 independent owners). Each is a second copy; copies decayed when decisions changed. Behind a pointer a ruling is read less; the evidence settles neither. [Rulings in the instruction file, dated, with owner and reason](#rulings-in-the-instruction-file-dated-with-owner-and-reason)
+- Checks work for code-level patterns. Tests that pin text failed: at Fusion, agents re-added a deleted directive to satisfy a test. [Enforcing the decision with a check, and the text-pinning trap](#enforcing-the-decision-with-a-check-and-the-text-pinning-trap)
+- Marking agent defaults provisional until the owner ratifies them costs owner time and queues; one fractalengine session resolved 64 entries. [Owner rulings marked apart from agent defaults, and executors that stop at open decisions](#owner-rulings-marked-apart-from-agent-defaults-and-executors-that-stop-at-open-decisions)
+- Disputed: whether reversals are a problem, and whether settled decisions may be challenged. Nothing measures how often settled questions reopen before and after a practice. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 - You hear yourself say "we decided this already", or an agent proposes the very thing you ruled out. In Dicklesworthstone/mcp_agent_mail_rust, an agent status file listed "Fix `send_message` broadcast behavior" as done on the same day a rule was added to AGENTS.md telling agents never to enable broadcast and not to "fix" the code that blocks it.[^1]
@@ -151,7 +161,7 @@ The same split applies when a model drafts rules or intent from the owner's stat
 
 ### Shared rules changed only through a central decision repository (brief)
 
-The storytold organisation's app repositories carry a shared rule, "Rules change only through an RFC merged in storytold/craft-contrib", so no single repository can quietly re-decide them.[^43] Each rule change costs a comment period and approval from a maintainer other than the author.[^47] The central process churned: its immutable RFCs lasted three weeks (above), RFC-0105 was merged before its waiting period ended and reverted the same day,[^47] and accepted RFC-0017 and RFC-0044 had no implementation in any of 58 clones a month later.[^51] Its evidence reader judges that the machinery "assumes many actors" and does not fit a one-person project.[^47] This is one organisation's experience; [17](17-alone-or-in-a-team.md#decisions-that-bind-others-go-into-a-shared-record) tells how its reviews and comment periods slipped.
+The storytold organisation's app repositories carry a shared rule, "Rules change only through an RFC merged in storytold/craft-contrib", so no single repository can quietly re-decide them.[^43] Each rule change costs a comment period and approval from a maintainer other than the author.[^47] The central process churned: its immutable RFCs lasted three weeks (above), RFC-0105 was merged before its waiting period ended and reverted the same day,[^47] and accepted RFC-0017 and RFC-0044 had no implementation as designed (no `progress.d` or `gaps.d` path) in any of 58 clones a month later; vectorcraft's own `docs/progress/` fragments, with no joiner, are the nearest thing.[^51] Its evidence reader judges that the machinery "assumes many actors" and does not fit a one-person project.[^47] This is one organisation's experience; [17](17-alone-or-in-a-team.md#decisions-that-bind-others-go-into-a-shared-record) tells how its reviews and comment periods slipped.
 
 ## Where the evidence disagrees or is thin
 
@@ -242,7 +252,7 @@ The storytold organisation's app repositories carry a shared rule, "Rules change
 [^48]: lraulin/planner, `4ab3391f` (2026-10-30, 240 → 227); see [evidence/lraulin-planner.md](../evidence/lraulin-planner.md).
 [^49]: williamblair333/Uncle-J-s-Refinery, changelog.d/2026-12-08-approval-rule.md; CLAUDE.md l.299–304; see [evidence/williamblair333-Uncle-J-s-Refinery.md](../evidence/williamblair333-Uncle-J-s-Refinery.md).
 [^50]: ruvnet/ruflo, `5f8111246`; see [evidence/ruvnet-ruflo.md](../evidence/ruvnet-ruflo.md).
-[^51]: storytold organisation survey: RFC-0017 and RFC-0044 (`git log --all -- 'docs/progress.d/*' 'docs/gaps.d/*'` over 58 clones); founder protocol replaced on 2026-11-06 by shared rule 4; see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md).
+[^51]: storytold organisation survey: RFC-0017 and RFC-0044 (`git log --all -- 'docs/progress.d/*' 'docs/gaps.d/*'` over 58 clones); founder protocol replaced on 2026-11-06 by shared rule 4; see [evidence/storytold-org-survey.md](../evidence/storytold-org-survey.md). storytold/vectorcraft has `docs/progress/` (different path), no joiner or xtask; see [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md).
 [^52]: Smana/cloud-native-ref, AGENTS.md:62-65; `a7dd5d556`; ADR-0027 banner; see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
 [^53]: zudolab/zudo-doc, `DEPENDENCIES.md` lines 77-111; `13e71d713` (2026-11-10); see [evidence/zudolab-zudo-doc.md](../evidence/zudolab-zudo-doc.md).
 [^54]: uzh-bf/klicker-uzh, `docs/adr/README.md`:10; see [evidence/uzh-bf-klicker-uzh.md](../evidence/uzh-bf-klicker-uzh.md).

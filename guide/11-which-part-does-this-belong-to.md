@@ -2,6 +2,16 @@
 
 This chapter covers changes that land in the wrong part of the code: a fix made where the symptom shows instead of where the cause is, a fix made in one of several copies, product-specific code leaking into a shared layer, and every change piling into the one unit that has no inner boundary. Three words are used with fixed meanings. A *part* is any place code can live. A *unit* is a bounded piece of code with an edge a check can see: a module, package, crate or repository. A *layer* is a unit with a rule about what it may depend on.
 
+## In brief
+
+- **What it looks like.** One fault fixed again and again, a fix in one of several callers or copies, one consumer's taste in shared code, and one file or package that takes every change. [How to recognise it](#how-to-recognise-it)
+- **Why.** Agents place by neighbourhood and by symptom. A thing can have more than one home, a session sees one side of a boundary, and the right place costs more. [Why it happens](#why-it-happens)
+- **Checked layer rules.** The most common response, in about 30 repositories from 22 owners. None removed its layer check as a whole. The checks miss misplacement inside one unit, or inside the allowed direction. [Layer and dependency rules](#layer-and-dependency-rules-enforced-by-checks-with-exceptions-as-named-shrink-only-lists)
+- **Maps.** Written maps are close to universal; several drifted. Two repositories kept them current, one small and one for two weeks. A completeness check proves presence, not truth. [Written maps](#written-maps-and-maps-a-check-keeps-complete)
+- **Size caps.** Kept in two repositories. They fail when the cap is raised or allow-listed. [Caps on unit size](#caps-on-unit-size)
+- **Disputed.** Whether a boundary should be deterministic at all, whether judgement belongs in code, and whether a fix goes to the library first. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+- **Thin.** Misplacement is rarely measured: the only count is spec-kitty/spec-kitty's, taken by its own agents. No repository compares misplacement before and after adding a check. [Where the evidence disagrees or is thin](#where-the-evidence-disagrees-or-is-thin)
+
 ## How to recognise it
 
 - **One fault, many fixes.** The same kind of bug is fixed again and again in different files, each fix correct where it is. In storytold/vectorcraft, 62 non-merge commits between 2026-11-13 and 2026-12-04 fixed File › Revert behaviour one dialog or panel at a time, a few of them only adding tests or reproductions.[^1]
@@ -141,7 +151,7 @@ Three repositories keep the settings themselves in one visible place that code r
 
 **In real repositories.** tsz requires an "owner layer" in every PR body and an "Owner Area" dropdown on issues. Its rule "Behavior fixes need adjacent cases: renamed binders, alias/wrapper/nesting, generic and concrete forms" puts a matrix of nearby cases in the PR body as well; #17837 reports "25/25 cases match".[^7] sirix asks the same question after the fact: its postmortem template's load-bearing field, "Why tests missed it", must "say which layer should have caught it".[^8] EnviousWispr's plan gate reads "This will live on [X] because [reason]".[^31] zudolab/zudo-doc keeps a "Feature Change Checklist", "the ONE canonical ordering", of nine steps across two packages and the showcase site.[^41] rue-language/rue: "Codegen changes usually need matching x86-64 and AArch64 work in the same change", plus a wiring checklist added after "two aarch64-only CI bounces from x86-first fixes".[^42] Fusion requires a "Surface Enumeration" section in every bug spec, and its plan review blocks a spec that lacks one.[^2]
 
-**Over time.** tsz requires the field, and its four sampled PRs from June onward all state an owner.[^7] Cheap forms say where and not why: lastking has 50 generic subjects like "chore(core,godot,repo,tests): update core,godot,repo,tests".[^22] zudo-doc moved its checklist to the root only after "the generator copy had already drifted".[^41] sirix's postmortem template dates from 2026-11-14 and is in use, at about 10 postmortems a day.[^8]
+**Over time.** tsz requires the field, and its four sampled PRs from June onward all state an owner.[^7] Cheap forms say where and not why: lastking has 50 generic subjects like "chore(core,godot,repo,tests): update core,godot,repo,tests".[^22] zudo-doc moved its checklist to the root only after "the generator copy had already drifted".[^41] sirix's postmortem template dates from 2026-11-14 and is in use, at about nine postmortems a day.[^8]
 
 **Cost.** A field per PR; one checklist per change kind, which itself shows how many places a change kind touches. A postmortem per bug adds up: sirix has 204 postmortems at HEAD, written in about three weeks.[^8]
 

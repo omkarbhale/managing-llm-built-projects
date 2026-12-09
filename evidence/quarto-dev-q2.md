@@ -134,7 +134,7 @@ What they do:
 - Epic workers record work they may not do under "## Deferred to Gordon" in the plan, and "the plan still counts as done; the handoff lists it" (TeX worker protocol @ d7626915).
 - Nightly shared CI failures each get "one braid strand" (nightly-issue-sweep SKILL).
 
-Evidence: deferred items are captured but accumulate. 64 strands have status `deferred`; 61 of them were set on 2026-07-27/29 in one grooming pass ("DEFERRED 2026-07-27 by Carlos's call, priority 3 -> 4") and 62 have not been touched in 90 days. 1,063 open strands, 534 untouched for 90 days. The tracker grew from 1,147 records (2026-06-08) to 3,147 (2026-12-06); creation is 300–470 per month since 2026-08 while 1,829 are closed (jq over snapshot).
+Evidence: deferred items are captured but accumulate. 64 strands have status `deferred`; 61 of them were set on 2026-07-27/29 in one grooming pass ("DEFERRED 2026-07-27 by Carlos's call, priority 3 -> 4") and 62 have not been touched in 90 days. 1,063 open strands, 534 untouched for 90 days. The tracker grew from 1,147 records (2026-06-08) to 3,147 (2026-12-06); creation is 290–470 per month since 2026-08 (469 Aug, 290 Sep, 311 Oct, 418 Nov) while 1,829 are closed (jq over snapshot).
 
 Where it breaks: the snapshot is a lagging photograph ("the snapshot on one branch may show strand state created on another"); the strand for PR #1489 (2026-12-07) is absent at HEAD. Nothing in the repository reviews old deferrals on a schedule; the grooming pass was a one-off.
 

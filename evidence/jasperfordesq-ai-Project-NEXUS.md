@@ -50,7 +50,7 @@ Verdict: qualifies on all four criteria (large, eleven months long, at least 71%
 | Ratchet baselines | 15 `.github/*-baseline.json` + `react-frontend/src/test/failing-suites.baseline.json` | shrink-only ceilings for i18n gaps, untranslated values, DB column references, cold wording, e2e assertion quality, tenant writes, help staleness, quarantined suites | — | 2026-04-19 to 2026-11-13 | up to 240 commits each | agents | yes |
 | CI | 17 workflows; `ci.yml` 2,460 lines / 169 commits with a "Regression Pattern Detection" job; `.github/ci-paths.yml` (one source for path filters, read by CI and the deploy verifier) | gates | — | 2026-01 | 2026-12 | agents | yes |
 | Deploy evidence | `scripts/predeploy-ci-check.sh`, `scripts/predeploy-ci-verify.mjs`, `scripts/postdeploy-watch.mjs`, `scripts/preflight.mjs` | a green tick is not evidence; inherit results only across untouched paths | — | 2026-08-03 `8090dbe28` | — | agents | yes |
-| Monitoring loops | `sentry-nightly.yml` + `.github/sentry-triage-ledger.json`; `uptime-check.yml`; `deploy-drift-watchdog.yml` (every 10 min) | Telegram alerts to the owner on state change only; a committed ledger of decisions per Sentry issue | ledger 50 commits | 2026-08-13 `f9d247de5` | 2026-12-07 | agent-run scripts | yes, near-daily |
+| Monitoring loops | `sentry-nightly.yml` + `.github/sentry-triage-ledger.json`; `uptime-check.yml`; `deploy-drift-watchdog.yml` (every 10 min) | Telegram alerts to the owner on state change only; a committed ledger of decisions per Sentry issue | ledger 50 commits | triage script and ledger 2026-08-13 `f9d247de5`; `uptime-check.yml` 2026-08-10 `14c7ab535`; `sentry-nightly.yml` 2026-09-17 `57de4f999`; `deploy-drift-watchdog.yml` 2026-04-18 `d712e45dd` | 2026-12-07 | agent-run scripts | yes, near-daily |
 | Private registers | `.local-docs-archive/security-log/REGISTER.md` (F-### findings, E-### engagements), `.local-docs-archive/dpo/DPO-REGISTER.md` (DPO-n) | the security and data-protection record | not tracked | 2026-09-11 (rule); 2026-10-07 (DPO rule) | — | agents + owner | referenced by 573 distinct F-ids, 78 E-ids, 14 DPO-ids in commit messages |
 | Git hook | `scripts/git-hooks/pre-commit` | credential scan + runs only staged PHP test files | — | 2026-06-24 `5a1524941` | 2026-08-10 (restored) | agents | yes; manually installed |
 | Issues / PRs | GitHub | barely used: 2 issues ever; 78 owner PRs, almost all before 2026-07 | — | — | — | — | no |
@@ -203,6 +203,7 @@ How it is (not) kept small: the split of 2026-05-25 cut `CLAUDE.md` from 781 to 
 - 2026-08-15 to 08-25 ASP.NET ADR-0002/0003/0004, five rubrics, frozen 250-row ledger; 2026-08-21 mobile journey ledger.
 - 2026-08-29 enforced semantic versioning; 2026-08-30/31 `tasks/` checklists (last touched).
 - 2026-09-10 first in-house skill (play-release).
+- 2026-09-17 `sentry-nightly.yml` added: Telegram alert to the owner when Sentry's state changes (`57de4f999`).
 - 2026-09-11 ASP.NET paused (ADR-0005); "security work is a maintained record".
 - 2026-09-27 Help Centre staleness check; owner branch preference relaxed.
 - 2026-10-07 DPO register rule; 2026-10-14 old Codex branches merged; 2026-10-25 Codex audit plus independent review, banners in 30 files, ledger demoted to historical.
@@ -269,7 +270,7 @@ How it is (not) kept small: the split of 2026-05-25 cut `CLAUDE.md` from 781 to 
 | Greptile PR review with repository rules | P10 | 2026-06-23 | in use, rarely triggered | `.greptile/`, PR #272 |
 | Fix-as-found with permanent finding ids in a private register | P3, P6, P10 | 2026-09-11 (rule) | in use | `AGENTS.md` lines 482–531 |
 | Private DPO register for open data-protection questions | P3, P6 | 2026-10-07 | in use | `2743b33fd` |
-| Nightly Sentry triage with committed decision ledger and Telegram on change | P2, P3, P11 | 2026-08-13 | in use | `sentry-nightly.yml`, `.github/sentry-triage-ledger.json` |
+| Nightly Sentry triage with committed decision ledger and Telegram on change | P2, P3, P11 | 2026-08-13 (triage, ledger); 2026-09-17 (`sentry-nightly.yml` alert) | in use | `sentry-nightly.yml`, `.github/sentry-triage-ledger.json` |
 | Plain-English reporting rule for the owner | P11, P10 | 2026-08-03 | in use | `80674f3ad` |
 | Public docs vs private `.local-docs-archive/` with a hygiene checker | P12, P8 | 2026-06-23 | in use (docs/ only) | `scripts/check-docs-hygiene.mjs` |
 | "Last reviewed" dates, max 180 days | P8 | 2026-06-23 | in use | `docs/DOCUMENTATION.md` |
