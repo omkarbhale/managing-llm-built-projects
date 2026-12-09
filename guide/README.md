@@ -4,7 +4,7 @@ This guide is for people who direct coding agents on a large software project th
 
 ## What this guide is and is not
 
-It is a reference, read by problem, plus one short chapter of ideas that recur across the problems ([01](01-underlying-ideas.md)). It is meant as a human skill: ways of noticing trouble and weighing trade-offs that a person can use alone, or inside a team's existing tracker, pull requests, CI and review, without adopting anything new.
+It is a reference, read by problem, plus a chapter of ideas that recur across the problems, which opens with a one-page short version ([01](01-underlying-ideas.md)). It is meant as a human skill: ways of noticing trouble and weighing trade-offs that a person can use alone, or inside a team's existing tracker, pull requests, CI and review, without adopting anything new.
 
 It is not a method, an orchestrator or a tool recommendation. No chapter says which practice is best. Tools and packaged methods appear only as examples of an idea, with the kind of project they suited and where they did not. Where evidence is thin or repositories disagree, the chapter says so. The guide reports what people did and what happened over weeks and months. It cannot say how common a practice is, whether it causes success, or what happens over years ([18](18-limits-of-this-guide.md)).
 
@@ -17,7 +17,7 @@ Someone who steers model workers (coding agents run in a harness such as Claude 
 There are two ways in.
 
 - **From a symptom.** The table below lists things people notice or hear themselves say, and points to the chapter and section that deal with each. Every problem chapter opens with a longer "How to recognise it" section, which helps tell that problem from its neighbours.
-- **Front to back.** Chapter 01 states eleven recurring ideas, where each fails, and the tensions between them. Parts 1 to 4 take the problems one at a time. Part 5 looks across the problems and ends with the limits.
+- **Front to back.** Chapter 01 opens with the short version: eleven recurring ideas in one line each, and the questions they suggest. The rest of that chapter gives each idea's evidence and limits, and the tensions between them. Parts 1 to 4 take the problems one at a time. Part 5 looks across the problems and ends with the limits.
 
 In each problem chapter, "What people do about it" has one section per family of practices. A family is an idea, not a tool, shown in two to four repositories with what it cost and whether it lasted. Each case is told in full in one chapter and linked from the others.
 
@@ -27,10 +27,14 @@ In each problem chapter, "What people do about it" has one section per family of
 |---|---|
 | "The plan says done, but it is not in main." | [02](02-cannot-tell-what-is-done.md), why it happens; [13](13-cannot-read-everything.md), reports treated as claims |
 | "Half the boxes are unticked, though I know we shipped it." | [02](02-cannot-tell-what-is-done.md), the hand-written status page and plan checkboxes |
+| "Nobody knows if the tracker is right." | [02](02-cannot-tell-what-is-done.md), tracker status fields read as the worker's claim; [03](03-deferred-things-vanish.md), sweeps and reconciling lists against the code |
 | "Every page gives a different number." | [02](02-cannot-tell-what-is-done.md), how to recognise it; [08](08-documents-drift-from-code.md), copies reduced to one source |
 | "All the tasks are closed, and it still does not work." | [14](14-from-wishes-to-checklists.md), the investigation as a dated event; [02](02-cannot-tell-what-is-done.md), levels of done |
 | "The test suite is at 100%, and users still hit walls." | [02](02-cannot-tell-what-is-done.md), meters against an outside reference; [05](05-product-drifts-from-intent.md), behave like X |
 | "I wrote 'follow-up' in the PR, and it never happened." | [03](03-deferred-things-vanish.md), leftovers named and moved to where work is picked up |
+| "We did most of a big job and left the rest for later. Now nobody knows what the rest was." | [03](03-deferred-things-vanish.md), carrying the remainder when a container closes; naming the leftovers and moving each one to where work is picked up |
+| "The agent said it was finished, but it had quietly put part of it off." | [03](03-deferred-things-vanish.md), how to recognise it |
+| "The task list is so long it tells me nothing about where we stand." | [14](14-from-wishes-to-checklists.md), lists too long to use; [02](02-cannot-tell-what-is-done.md), levels of done; [03](03-deferred-things-vanish.md), keeping deferrals out |
 | "The backlog has two thousand items and I never look at it." | [03](03-deferred-things-vanish.md), sweeps and bulk closes; [04](04-losing-the-thread.md), throttling at the source |
 | "I came back after two weeks and could not tell where we were." | [04](04-losing-the-thread.md), a fixed starting point |
 | "There are forty questions waiting for me." | [04](04-losing-the-thread.md), one decision queue; [06](06-decisions-do-not-stick.md), owner rulings apart from agent defaults |
@@ -38,16 +42,26 @@ In each problem chapter, "What people do about it" has one section per family of
 | "It built something, but not what I meant." | [05](05-product-drifts-from-intent.md), the owner's words kept verbatim |
 | "I cannot say how far the product is from what I actually wanted." | [14](14-from-wishes-to-checklists.md), the whole chapter; [05](05-product-drifts-from-intent.md), standing intent checked per change |
 | "We decided this already." | [06](06-decisions-do-not-stick.md), records on the reading path |
+| "The agent ignored a rule." | [06](06-decisions-do-not-stick.md), enforcing the decision with a check; [10](10-instructions-keep-growing.md), prose rules replaced by checks |
 | "The agent undid a choice I made on purpose." | [06](06-decisions-do-not-stick.md), the reason at the point of use; [07](07-a-fix-keeps-coming-back.md), the reason next to the fix |
 | "I cannot tell which choices I made and which the agent made." | [06](06-decisions-do-not-stick.md), owner rulings apart from agent defaults; [01](01-underlying-ideas.md), idea I10 |
 | "I fixed this last week." | [07](07-a-fix-keeps-coming-back.md), a test per fix; repeats counted |
+| "We fixed it in one place, and the same bug turned up in the next screen." | [07](07-a-fix-keeps-coming-back.md), the class fixed at one place; repeats counted, with escalation from instance to class |
+| "Part of the fix landed, and a week later the whole problem was back." | [07](07-a-fix-keeps-coming-back.md), the net kept running on the real artefact; guards against fixes lost in copies, merges and ports; [11](11-which-part-does-this-belong-to.md) |
 | "The test was green with the bug still there." | [07](07-a-fix-keeps-coming-back.md), proving the net can fail; [13](13-cannot-read-everything.md), green means it ran |
 | "The architecture page describes last spring." | [08](08-documents-drift-from-code.md), dated records apart from current documents |
 | "Every task leaves a new markdown file behind." | [09](09-a-new-file-for-everything.md), why it happens; working files retired at a routine event |
 | "CLAUDE.md is thousands of lines." | [10](10-instructions-keep-growing.md), how to recognise it; size ceilings |
 | "I am afraid to delete a rule because I do not know why it is there." | [10](10-instructions-keep-growing.md), a reason and retirement trigger per rule |
 | "The agent fixed it where the error showed, not where it came from." | [11](11-which-part-does-this-belong-to.md), localising along the pipeline |
+| "A bug is reported and I cannot tell which layer or part it lives in." | [11](11-which-part-does-this-belong-to.md), triage questions; localising along the pipeline; written maps |
+| "Particular outside systems keep creeping into what should stay generic." | [11](11-which-part-does-this-belong-to.md), a generic core with particulars at the edge |
+| "One pull request is too big for anyone to review." | [12](12-work-badly-sized-or-handed-out.md), a size cap a machine enforces; size calibrated from outcomes, in both directions |
+| "The units are so small that the bookkeeping is the work." | [12](12-work-badly-sized-or-handed-out.md), size calibrated from outcomes, in both directions |
+| "GitHub says it merged, but the change is not in main." | [12](12-work-badly-sized-or-handed-out.md), landing serialised and verified, with one integrator; [07](07-a-fix-keeps-coming-back.md), guards against fixes lost in copies, merges and ports |
+| "Work sits on branches that never land." | [12](12-work-badly-sized-or-handed-out.md), how to recognise it; landing serialised and verified, with one integrator; [15](15-tried-and-dropped.md), six landing systems in five weeks |
 | "Every PR conflicts on the same file." | [12](12-work-badly-sized-or-handed-out.md), shared files out of parallel changes |
+| "Two agents did the same work." | [12](12-work-badly-sized-or-handed-out.md), claims and a check for work in flight |
 | "I cannot review all of these PRs." | [13](13-cannot-read-everything.md), attention routed by class of change |
 | "The agent made the gate green by changing the gate." | [13](13-cannot-read-everything.md), protecting the gate from the worker |
 | "Nobody uses the process any more, but its files are still there." | [15](15-tried-and-dropped.md); [01](01-underlying-ideas.md), idea I11 |
@@ -62,7 +76,7 @@ Sections are named in words; a chapter's heading may differ slightly.
 
 ### Start here
 
-- [01. Ideas that recur](01-underlying-ideas.md): eleven observations seen across many problems, and their limits.
+- [01. Ideas that recur](01-underlying-ideas.md): the short version first (eleven observations and the questions they suggest), then each one's evidence and limits.
 
 ### Part 1. Knowing where things stand
 
@@ -90,7 +104,7 @@ Sections are named in words; a chapter's heading may differ slightly.
 
 ### Part 5. Across the problems
 
-- [14. Testing an idea: write the wishes, check the product against each, keep a checklist](14-from-wishes-to-checklists.md): one proposed approach set against the evidence.
+- [14. Testing an idea: write the wishes, check the product against each, keep a checklist](14-from-wishes-to-checklists.md): one proposed approach set against the evidence, and what the test found. Writing the wishes down, short and in the owner's words or ratified, held up. The investigation worked as a dated event, not as a standing document. A checklist kept by hand for the whole product did not stay true beyond a single campaign in any repository studied.[^1] What held was narrower: lists a script can count, whose count is the status; a verdict per change or per unit of work; and status computed from records.[^2] Each covers part of the question "where does the product stand against what I wanted"; none covers all of it.
 - [15. What people tried and dropped](15-tried-and-dropped.md): abandoned practices, and what they left behind.
 - [16. Packaged methods and what repositories actually do](16-packaged-methods-and-practice.md): 23 published methods, and what adopters kept.
 - [17. Working alone or inside a team](17-alone-or-in-a-team.md): what changes with a second person.
@@ -98,7 +112,7 @@ Sections are named in words; a chapter's heading may differ slightly.
 
 ## The evidence behind it
 
-The guide rests on 77 repository evidence files, 23 packaged-method files and one file of published studies, all under [../evidence/](../evidence/). The 77 repository files cover 76 public repositories plus a survey of one company organisation, [storytold](../evidence/storytold-org-survey.md), which serves as the team contrast. Repositories were chosen by the criteria in [../selection.md](../selection.md): large, long-lived, mostly model-written, and run by one person or a tiny team, with a few stated exceptions studied on purpose. Most were found by searching GitHub for agent commit trailers (the `Co-Authored-By:` style lines a harness adds to a commit message). About 250 repositories and sources were considered, and `selection.md` gives the reason for each. Each evidence file was written by a reader who measured the repository again from a full clone; where it and `selection.md` disagree, the evidence file wins. The 37 studies in [../evidence/literature.md](../evidence/literature.md) were each checked against their arXiv page, some in full and some from the abstract only. Everything was studied on 2026-12-09. [../comparison.md](../comparison.md) lists, problem by problem, which repository did what, whether the practice was kept, changed or dropped, and where to check it.
+The guide rests on 77 repository evidence files, 23 packaged-method files and one file of published studies, all under [../evidence/](../evidence/). The 77 repository files cover 76 public repositories plus a survey of one company organisation, [storytold](../evidence/storytold-org-survey.md), which serves as the team contrast. Repositories were chosen by the criteria in [../selection.md](../selection.md): large, long-lived, mostly model-written, and run by one person or a tiny team, with a few stated exceptions studied on purpose. They were found through five scouting passes (people who write about running such projects; GitHub searches for agent commit trailers, the `Co-Authored-By:` style lines a harness adds to a commit message, and for management files; adopters of packaged methods; repositories that changed course; and ambitious builds), plus a second round of leads named by the first readers. About 250 repositories and sources were considered, and `selection.md` gives the reason for each. Each evidence file was written by a reader who measured the repository again from a clone; where it and `selection.md` disagree, the evidence file wins. The 37 studies in [../evidence/literature.md](../evidence/literature.md) were each checked against their arXiv page, some in full and some from the abstract only. Everything was studied on 2026-12-09. [../comparison.md](../comparison.md) lists, problem by problem, which repository did what, whether the practice was kept, changed or dropped, and where to check it.
 
 ## How to read a citation
 
@@ -119,3 +133,8 @@ Several studied repositories share an owner, so when a chapter says "people tend
 - the 15 storytold repositories and the survey of that organisation.
 
 That leaves about 57 independent owners among the 76 repositories (Inferred). A general statement needs repositories from at least two independent owners, named in the text or the notes. A practice seen in one repository, or only inside one group, is reported as that repository's experience and does not become a rule. Where a method's author also owns a studied repository, chapters say so, because a method in its author's hands may not behave the same for other adopters ([16](16-packaged-methods-and-practice.md)).
+
+## Notes
+
+[^1]: Two examples of the hand-kept checklist going stale, from independent owners: PIsberg/llm-fw, `docs/plans/PLAN-1.0.md`, created `7b6431f0` (2026-10-24), last updated `ea14131b` (2026-11-09), 48 revisions; see [evidence/PIsberg-llm-fw.md](../evidence/PIsberg-llm-fw.md). Smana/cloud-native-ref, `2026-08-18-gcp-support-design.md`:210-221; last status edit `c09bab75b` (2026-08-26); see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md). Chapter [14](14-from-wishes-to-checklists.md) gives the other cases and the two small hand-kept forms that held longer.
+[^2]: Two examples of a count that is the status, from independent owners: graphty-org/graphty-monorepo, `tools/check-special-layers.mjs` and `graphty/special-layers-baseline.json` (79 → 13 rows); see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md). Runfusion/Fusion, `scripts/lib/lifecycle-column-census-baseline.json`: 854 at `8e211d187` (2026-07-29), 0 at `26f2a2080` (2026-08-28); see [evidence/Runfusion-Fusion.md](../evidence/Runfusion-Fusion.md). Chapter [14](14-from-wishes-to-checklists.md), "How the idea reads after the evidence", sets out the full reading and its limits.

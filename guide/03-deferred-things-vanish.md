@@ -56,11 +56,11 @@ Inferred: vanishing and piling up are one problem at two scales. A tracker turns
 
 **Over time: the q2 case.** quarto-dev/q2 shows this working as designed. Agents are told "Incidental problems you notice become their own braid strands (`--deps discovered-from:<id>`), not extra commits in this PR", and 1,296 of 3,147 strands (tracker items) carry that link. Items are captured. The tracker grew from 1,147 records on 2026-06-08 to 3,147 on 2026-12-06; 1,063 are open, and 534 of those untouched for 90 days. An audit on 2026-07-27 found 55 strands in progress "with no live work behind most of them" and cut them to 3; four months later 182 are in progress again, 112 untouched for over 30 days. The evidence reader notes: "Nothing in the repository reviews old deferrals on a schedule; the grooming pass was a one-off." An outside contributor found that "Status is tracked both there and in braid" (in plans and the tracker). Meanwhile the epic lanes, whose status is computed from git at every landing, stayed correct. Capture held; closure and reading did not.[^15]
 
-seLe4n's single register leaked: twelve weekly bot issues have piled up outside it for eight months.[^27] Tracker swaps are told in [16](16-packaged-methods-and-practice.md).
+seLe4n's single register leaked: twelve weekly bot issues have piled up outside it for eight months.[^27] The tracker itself can also lose items. steveyegge/efrit, the Beads author's own repository, recorded 285 deletions of closed issues with the reason "cleanup" between 2025-11-27 and 2025-12-03.[^23] In goread2 a `bd init` re-initialisation on 2026-03-06 dropped 21 tombstoned records, closed work among them (132 rows to 111).[^26] Dicklesworthstone/mcp_agent_mail_rust holds 206 tombstones marked "rebuild: not in JSONL", records lost in a database rebuild; the evidence reader did not trace when or how much.[^28] Inferred from these three: one tracker removes the parallel lists, not loss, and its own cleanups, re-initialisations and rebuilds are further loss points. Tracker swaps and the tracker products are told in [16](16-packaged-methods-and-practice.md).
 
 **Cost.** Upkeep, a loss point at every tool change, and the tracker becoming the long list.
 
-**When it holds and when it fails.** It holds when the tracker is where agents and the owner start work. orrery's reader found "deferrals that became issues survive";[^2] Smana/cloud-native-ref's, that "a deferral recorded as an issue survives, even if nobody works it".[^28] It fails when nobody reads the tracker: exponential-im/exponential left 148 unclosed items in a tracker no session read for five months.[^29] It also fails when the tracker is replaced without triage (rue) or volume outruns closure (q2).
+**When it holds and when it fails.** It holds when the tracker is where agents and the owner start work. orrery's reader found "deferrals that became issues survive";[^2] Smana/cloud-native-ref's, that "a deferral recorded as an issue survives, even if nobody works it".[^29] It fails when nobody reads the tracker: exponential-im/exponential left 148 unclosed items in a tracker no session read for five months.[^30] It also fails when the tracker is replaced without triage (rue) or volume outruns closure (q2).
 
 ### Follow-ups filed by a bot or reviewer, and their closing path
 
@@ -80,23 +80,23 @@ seLe4n's single register leaked: twelve weekly bot issues have piled up outside 
 
 **In real repositories.**
 
-- EmpiricaAI/empirica gives each acknowledged-stale document a `review_by` date, and "the test fails when it passes". Fourteen documents hit their date on 2026-12-01 and were decided the next day: "tests/test_docs_temporal_drift.py failed on the date. Each doc was read in full and checked against HEAD".[^30]
+- EmpiricaAI/empirica gives each acknowledged-stale document a `review_by` date, and "the test fails when it passes". Fourteen documents hit their date on 2026-12-01 and were decided the next day: "tests/test_docs_temporal_drift.py failed on the date. Each doc was read in full and checked against HEAD".[^31]
 - rakazo's `compat-shim(after vX.Y.Z)` marker fails a test once two releases pass: "That failure usually lands on the release pull request, which removes the shims it names".[^11]
-- kunchenguid/firstmate holds a deferred decision as "simply a task held for the captain" with an `--until` date.[^31] no-mistakes re-stamps such holds every 14 days instead: 364 restamp comments, and about 10 of 90 holds resolved.[^6]
+- kunchenguid/firstmate holds a deferred decision as "simply a task held for the captain" with an `--until` date.[^32] no-mistakes re-stamps such holds every 14 days instead: 364 restamp comments, and about 10 of 90 holds resolved.[^6]
 
-**Over time.** In the two clean successes, the failing check lands on work the maintainer already does (the docs step, the release PR), as [I4](01-underlying-ideas.md) describes. Fusion's lint deadline worked once and then lapsed as the project went quiet.[^20] seLe4n's closure targets went stale: "(closure: the PR after v0.34.48)" is still open at v0.37.129.[^27] Reopen conditions written on closed issues (PIsberg/llm-fw) record intent, but no studied case shows one firing ([I6](01-underlying-ideas.md)).[^32]
+**Over time.** In the two clean successes, the failing check lands on work the maintainer already does (the docs step, the release PR), as [I4](01-underlying-ideas.md) describes. Fusion's lint deadline worked once and then lapsed as the project went quiet.[^20] seLe4n's closure targets went stale: "(closure: the PR after v0.34.48)" is still open at v0.37.129.[^27] Reopen conditions written on closed issues (PIsberg/llm-fw) record intent, but no studied case shows one firing ([I6](01-underlying-ideas.md)).[^33]
 
 **Cost.** A field per item and a check that reads it. Re-stamping is real work.
 
-**When it fails.** When the condition is prose with no checker, when the checker stops, and when the date fires but the owner still has to decide (no-mistakes). Design questions and UI work have no natural trigger; in voonhous/crforge such deferrals "end up in PR prose or the private queue".[^33]
+**When it fails.** When the condition is prose with no checker, when the checker stops, and when the date fires but the owner still has to decide (no-mistakes). Design questions and UI work have no natural trigger; in voonhous/crforge such deferrals "end up in PR prose or the private queue".[^34]
 
 ### Executable deferrals: refusals, expected failures and tracked skips
 
 **The idea.** The deferred item lives in code or tests as a state every run counts, so it cannot be forgotten while open.
 
-**In real repositories.** crforge refuses any battle using an unmodelled field and records why per case: `"outcome": "unsupported", "feature": "the field deck2, which has no mapping"`.[^33] rue's `known_bug = "RUE-NN"` markers are "executable xfails: when fixing a bug, find its cases and remove the markers that now pass".[^12] zudolab/zudo-doc requires every `@flaky` or `@local-only` test to carry an issue URL, against "exactly the graveyard anti-pattern the refactor was meant to eliminate".[^34] Shrink-only baselines are the same idea for counts ([07](07-a-fix-keeps-coming-back.md)).
+**In real repositories.** crforge refuses any battle using an unmodelled field and records why per case: `"outcome": "unsupported", "feature": "the field deck2, which has no mapping"`.[^34] rue's `known_bug = "RUE-NN"` markers are "executable xfails: when fixing a bug, find its cases and remove the markers that now pass".[^12] zudolab/zudo-doc requires every `@flaky` or `@local-only` test to carry an issue URL, against "exactly the graveyard anti-pattern the refactor was meant to eliminate".[^35] Shrink-only baselines are the same idea for counts ([07](07-a-fix-keeps-coming-back.md)).
 
-**Over time.** Kept where seen. One loss: crforge's 70 refused team battles left tracking with their data version ("The two team battle listings (70 battles) are not carried").[^33]
+**Over time.** Kept where seen. One loss: crforge's 70 refused team battles left tracking with their data version ("The two team battle listings (70 battles) are not carried").[^34]
 
 **Cost.** Low once built.
 
@@ -106,9 +106,9 @@ seLe4n's single register leaked: twelve weekly bot issues have piled up outside 
 
 **The idea.** When an issue, PR or plan closes on a partial result, what is left moves by name to a live successor.
 
-**In real repositories.** storytold's organisation PR template has `Fixes #<!-- only when this fixes the whole issue; otherwise "Part of #N." and what is left -->`.[^35] graphty: a job that finishes part of an issue files the rest as a new issue (`Refs #<parent>`) and releases the parent with "`pipeline-round: released -- <done>; left: <checklist>`".[^21] seLe4n archives a plan only "once any obligation it still holds is a row in docs/REGISTERED_DEBT.md"; PR #906 lifted the obligations of 11 plans.[^27]
+**In real repositories.** storytold's organisation PR template has `Fixes #<!-- only when this fixes the whole issue; otherwise "Part of #N." and what is left -->`.[^36] graphty: a job that finishes part of an issue files the rest as a new issue (`Refs #<parent>`) and releases the parent with "`pipeline-round: released -- <done>; left: <checklist>`".[^21] seLe4n archives a plan only "once any obligation it still holds is a row in docs/REGISTERED_DEBT.md"; PR #906 lifted the obligations of 11 plans.[^27]
 
-**Over time.** erpvarsha-star/forge-os-trial wrote such a rule ("lift every hit") and did not follow it. On 9 December its pending list went from 2,938 lines to 69 and its unchecked items from 26 to 0; the archive now holds 29 unchecked items and declares itself "Never binding. Never a to-do."[^36] legoESM's successor was itself an umbrella that closed, and rue found that "'Part of' PRs strand their issues".[^9][^12]
+**Over time.** erpvarsha-star/forge-os-trial wrote such a rule ("lift every hit") and did not follow it. On 9 December its pending list went from 2,938 lines to 69 and its unchecked items from 26 to 0; the archive now holds 29 unchecked items and declares itself "Never binding. Never a to-do."[^37] legoESM's successor was itself an umbrella that closed, and rue found that "'Part of' PRs strand their issues".[^9][^12]
 
 **Cost.** A sentence per close, if the closer obeys the rule.
 
@@ -118,25 +118,25 @@ seLe4n's single register leaked: twelve weekly bot issues have piled up outside 
 
 **The idea.** When the list is too long to use, shrink or re-derive it. The variants differ in whether each removal records a reason and a target.
 
-**Silent bulk close: gastownhall/gastown.** In its ledger backup (677 issues), 299 items were closed on 2026-02-27 alone, 244 with the reason "Stale backlog — shipped, superseded, or no longer relevant (Clown Show #21)". The cleanup was later automated as a reaper. Issue #4911 reports that it "closed five live bug reports in a single day… All five were reopened by hand", and "The run that closed three of these reported `0 closed`". The evidence reader: "The repository holds no surviving 'later' list."[^37]
+**Silent bulk close: gastownhall/gastown.** In its ledger backup (677 issues), 299 items were closed on 2026-02-27 alone, 244 with the reason "Stale backlog — shipped, superseded, or no longer relevant (Clown Show #21)". The cleanup was later automated as a reaper. Issue #4911 reports that it "closed five live bug reports in a single day… All five were reopened by hand", and "The run that closed three of these reported `0 closed`". The evidence reader: "The repository holds no surviving 'later' list."[^38]
 
 **Audited bulk close: EnviousWispr.** It closed 119 issues as not planned on 2026-10-17, 53 on 2026-11-09 and 56 on 2026-11-28, each with a reason comment. #4341: "Folded into #3853, which now tracks what is left. This close fixed nothing and dropped nothing." #5058 adds `<!-- tik-close: class=duplicate ... canonical=#4604 -->`. Open issues went from 233 on 2026-10-15 to 76 on 2026-12-09. The cleanups recur, and the closed set stays a searchable record.[^24]
 
-**Pruning: gematik/zero-lab.** On 2026-11-02 it adopted "A task exists because someone will do it. Speculative work … does not get a task", in a commit saying "Archiving keeps IDs and links, so any of it can come back" (`17ff72e9`). Three days later `60fd9cce` ("Delete the archived tasks") removed 64 files. To Do went 106 → 53 → 15 and has stayed between 10 and 47. 75 task IDs are gone, and documents still cite 13 deleted IDs as live plans. Two rules now pull against each other: "Every gap against the rules … is a task" and "A task exists because someone will do it".[^38]
+**Pruning: gematik/zero-lab.** On 2026-11-02 it adopted "A task exists because someone will do it. Speculative work … does not get a task", in a commit saying "Archiving keeps IDs and links, so any of it can come back" (`17ff72e9`). Three days later `60fd9cce` ("Delete the archived tasks") removed 64 files. To Do went 106 → 53 → 15 and has stayed between 10 and 47. 75 task IDs are gone, and documents still cite 13 deleted IDs as live plans. Two rules now pull against each other: "Every gap against the rules … is a task" and "A task exists because someone will do it".[^39]
 
-**Reconciling against the code.** When exponential retired its old tracker, "Its 148 unclosed issues were triaged against the code: 53 still-open ones moved to Exponential tickets ... the rest were shipped, superseded or duplicates".[^29] It is the one migration in this evidence that carried items over. HadrienT/quant-modeling's #154 records that "The other unticked items were checked in the code and are still open."[^39] Machine sweeps exist: jlevy/squares gates on "Every deferral a record declares names a bead that is still open", yet holds 1,061 open items last updated in October or earlier.[^40] Product-wide reality checks that file an item per gap are in [14](14-from-wishes-to-checklists.md).
+**Reconciling against the code.** When exponential retired its old tracker, "Its 148 unclosed issues were triaged against the code: 53 still-open ones moved to Exponential tickets ... the rest were shipped, superseded or duplicates".[^30] It is the one migration in this evidence that carried items over. HadrienT/quant-modeling's #154 records that "The other unticked items were checked in the code and are still open."[^40] Machine sweeps exist: jlevy/squares gates on "Every deferral a record declares names a bead that is still open", yet holds 1,061 open items last updated in October or earlier.[^41] Product-wide reality checks that file an item per gap are in [14](14-from-wishes-to-checklists.md).
 
 **Over time.** Most sweeps are one-offs, and the problem returns (q2's 3 in-progress items became 182). Sweeps that need the owner per item stop: Hexalith's stopped after 84 answers and was set to `[sweep] auto = "never"`.[^13]
 
 **Cost.** Silent closes lose live items; pruning breaks references; audited closes cost a comment each.
 
-**When it holds and when it fails.** Bulk action without reasons recreates loss. Removal that records a reason and a target is the one form shown to keep the record (ideas [I6](01-underlying-ideas.md), [I7](01-underlying-ideas.md)). Aider-AI/aider's bot means "an unanswered question disappears after 3 weeks";[^41] inferred, this suits a large public project with many low-value reports, not deliberate deferrals.
+**When it holds and when it fails.** Bulk action without reasons recreates loss. Removal that records a reason and a target is the one form shown to keep the record (ideas [I6](01-underlying-ideas.md), [I7](01-underlying-ideas.md)). Aider-AI/aider's bot means "an unanswered question disappears after 3 weeks";[^42] inferred, this suits a large public project with many low-value reports, not deliberate deferrals.
 
 ### Keep deferrals out: an admission bar, a cap or a ban
 
 **The idea.** Limit what may become a deferral at all.
 
-**In real repositories.** autocraft's `4d3246dc6` added a "filing bar" ("a problem checked in the code with a visible effect, never wording, style, test-only gaps or a path nobody can show happens"), deduplication and a cap of 15 filings a day.[^14] MrLesk/Backlog.md ships "Do not create or start follow-up tasks without user approval".[^42] After scope cuts hid behind deferral language, air-action-sports banned "'deferred' language in commits";[^17] fractalengine's owner ruled "NO deferrals allowed".[^18]
+**In real repositories.** autocraft's `4d3246dc6` added a "filing bar" ("a problem checked in the code with a visible effect, never wording, style, test-only gaps or a path nobody can show happens"), deduplication and a cap of 15 filings a day.[^14] MrLesk/Backlog.md ships "Do not create or start follow-up tasks without user approval".[^43] After scope cuts hid behind deferral language, air-action-sports banned "'deferred' language in commits";[^17] fractalengine's owner ruled "NO deferrals allowed".[^18]
 
 **Over time.** air-action-sports' ban covered one milestone.[^17] fractalengine's critic log stopped after 2026-11-14, and its 607-box QA checklist has 5 boxes ticked.[^18]
 
@@ -146,15 +146,19 @@ seLe4n's single register leaked: twelve weekly bot issues have piled up outside 
 
 ### Items waiting on the owner (brief)
 
-Inferred from item ages across at least ten repositories: items that need the owner's decision stay open longest. no-mistakes resolved about 10 of 90 held decisions,[^6] and storytold/wordcraft has 299 open `needs decision` issues beside the line "Owner review is the bottleneck".[^43] zudo-doc's periodic sweeps closed all 94 of its `needs-decision` issues.[^34] The queue as load is in [04](04-losing-the-thread.md); marking rulings apart from agent defaults is in [06](06-decisions-do-not-stick.md) (ideas [I8](01-underlying-ideas.md), [I10](01-underlying-ideas.md)).
+Inferred from item ages across at least ten repositories: items that need the owner's decision stay open longest. no-mistakes resolved about 10 of 90 held decisions,[^6] and storytold/wordcraft has 299 open `needs decision` issues beside the line "Owner review is the bottleneck".[^44] zudo-doc's periodic sweeps closed all 94 of its `needs-decision` issues.[^35] The queue as load is in [04](04-losing-the-thread.md); marking rulings apart from agent defaults is in [06](06-decisions-do-not-stick.md) (ideas [I8](01-underlying-ideas.md), [I10](01-underlying-ideas.md)).
+
+**Cost.** The owner's time, and the upkeep of keeping each held item alive. In no-mistakes, 67 open items have `held-captain-decision` as their latest marker, with 364 restamp comments; one item, #1215, was re-stamped 12 times from 2026-10-01 to 2026-11-30, and each restamp re-does a long verdict comment. The evidence reader there found that delegating to an agent scaled triage and merging but not the owner's decisions, and that the restamps "add noise rather than reduce the queue".[^6]
+
+**When it fails.** When nothing makes the owner look, the marked queue becomes the longest-lived part of the backlog (the inference above). A date on the hold does not settle this. In the tasks-axi tracker, issue #87 reports that a captain hold with an until-date silently becomes ready on that date, so an item still waiting on a decision reappears as ready work; the method's evidence records these date semantics as disputed.[^45] no-mistakes re-stamps instead, which keeps the item held but pays the cost above each time.[^6] The one drained queue, zudo-doc's, was cleared by periodic sweeps; the `needs-decision` label was last applied on 2026-09-19, and since 2026-10 the labels are rarely applied.[^35] Evidence on what makes an owner queue drain is thin: one repository shows a whole queue drained, and none compares approaches.
 
 ### Archive with a pointer, never delete
 
 **The idea.** Dropped and finished items are kept with their IDs or a dated reason, so they can be found again and are not rediscovered as new.
 
-**In real repositories.** empirica: "an item is never deleted, only resolved".[^30] aqm857886159/Nomi: "ID 不回收：做完了把状态改成 `done`，别删行——删了下次又会有人重新发现同一件事" (IDs are not reused: mark it done, keep the row, or someone will rediscover the same thing).[^44] FHFHockey-dev/fhfhockey.com moved 12,601 files to an archive with a manifest and a dry-run restore script.[^45]
+**In real repositories.** empirica: "an item is never deleted, only resolved".[^31] aqm857886159/Nomi: "ID 不回收：做完了把状态改成 `done`，别删行——删了下次又会有人重新发现同一件事" (IDs are not reused: mark it done, keep the row, or someone will rediscover the same thing).[^46] FHFHockey-dev/fhfhockey.com moved 12,601 files to an archive with a manifest and a dry-run restore script.[^47]
 
-**Over time.** The rule is often undermined. pmatos/jsse's backlog said "Never delete rows; they are the memory that stops re-surfacing the same work", and the whole directory, with 31 proposed entries, was deleted through the web interface on 2026-09-22.[^46] zero-lab deleted its archive three days after promising it. Nomi moved its TODO out of the public repository.[^44] FHFHockey's archive is on the owner's machine ("intentionally not a Git dump"), invisible to any other checkout.[^45]
+**Over time.** The rule is often undermined. pmatos/jsse's backlog said "Never delete rows; they are the memory that stops re-surfacing the same work", and the whole directory, with 31 proposed entries, was deleted through the web interface on 2026-09-22.[^48] zero-lab deleted its archive three days after promising it. Nomi moved its TODO out of the public repository.[^46] FHFHockey's archive is on the owner's machine ("intentionally not a Git dump"), invisible to any other checkout.[^47]
 
 **Cost.** Storage and reading load ([09](09-a-new-file-for-everything.md)).
 
@@ -162,21 +166,21 @@ Inferred from item ages across at least ten repositories: items that need the ow
 
 ## Where the evidence disagrees or is thin
 
-**Record everything, or only what someone will do.** FHFHockey's founding story wanted every list in one program "so unfinished or untracked work cannot disappear", and youngbryan97/aura reconciled ten ledgers (57,905 lines) to "The stranded count is 0", after which its new queue grew to 10,138 lines.[^45][^47] Against them: zero-lab's later rule, goread2's 44 won't-do close reasons, autocraft's filing bar and compound engineering's removed queue.[^38][^26][^14][^16] crosstrainingapp failed at both extremes.[^4] Inferred: the evidence does not settle it. Exhaustive capture kept items findable in very long lists; selective capture kept zero-lab's list short and broke its references.
+**Record everything, or only what someone will do.** FHFHockey's founding story wanted every list in one program "so unfinished or untracked work cannot disappear", and youngbryan97/aura reconciled ten ledgers (57,905 lines) to "The stranded count is 0", after which its new queue grew to 10,138 lines.[^47][^49] Against them: zero-lab's later rule, goread2's 44 won't-do close reasons, autocraft's filing bar and compound engineering's removed queue.[^39][^26][^14][^16] crosstrainingapp failed at both extremes.[^4] Inferred: the evidence does not settle it. Exhaustive capture kept items findable in very long lists; selective capture kept zero-lab's list short and broke its references.
 
-**Bulk stale closing.** gastown and Aider close by inactivity; EnviousWispr closes in bulk with a reason and target per item.[^37][^41][^24] "Bulk close" names both.
+**Bulk stale closing.** gastown and Aider close by inactivity; EnviousWispr closes in bulk with a reason and target per item.[^38][^42][^24] "Bulk close" names both.
 
-**Code markers.** Banned in rakazo, Murmur and goread2.[^11][^7][^26] Allowed when they cite an item in q2, seLe4n, rue (`known_bug`) and no-mistakes (`TODO(...HELD)`).[^15][^27][^12][^6] Left alone in Aider, whose 9 TODOs stayed stable while its code grew from 7,412 to 20,204 lines.[^41] No repository compares outcomes.
+**Code markers.** Banned in rakazo, Murmur and goread2.[^11][^7][^26] Allowed when they cite an item in q2, seLe4n, rue (`known_bug`) and no-mistakes (`TODO(...HELD)`).[^15][^27][^12][^6] Left alone in Aider, whose 9 TODOs stayed stable while its code grew from 7,412 to 20,204 lines.[^42] No repository compares outcomes.
 
-**One register or two.** seLe4n calls a second register "how the first divergence happened";[^27] quant-modeling keeps each deferred list twice on purpose and reconciles by hand.[^39] Both report costs.
+**One register or two.** seLe4n calls a second register "how the first divergence happened";[^27] quant-modeling keeps each deferred list twice on purpose and reconciles by hand.[^40] Both report costs.
 
-**Dates on owner decisions.** firstmate's holds resurface on their date;[^31] a tasks-axi issue reports a hold "silently becomes ready on that date";[^48] no-mistakes re-stamps instead of letting holds lapse.[^6]
+**Dates on owner decisions.** firstmate's holds resurface on their date;[^32] a tasks-axi issue reports a hold "silently becomes ready on that date";[^45] no-mistakes re-stamps instead of letting holds lapse.[^6]
 
-**Tracker in git or outside it.** gastown removed its committed ledger file after a CI guard on it was "blocking all PRs".[^37] Out of the tree, deferrals become invisible: in gastownhall/beads, "a deferral lives in whichever ledger its author used; the public repo sees only the ID".[^22] goread2 commits an export of its database "for visibility", a middle path seen once.[^26] This is the in-the-tree-or-out trade-off from [01](01-underlying-ideas.md); the evidence picks no side.
+**Tracker in git or outside it.** gastown removed its committed ledger file after a CI guard on it was "blocking all PRs".[^38] Out of the tree, deferrals become invisible: in gastownhall/beads, "a deferral lives in whichever ledger its author used; the public repo sees only the ID".[^22] goread2 commits an export of its database "for visibility", a middle path seen once.[^26] This is the in-the-tree-or-out trade-off from [01](01-underlying-ideas.md); the evidence picks no side.
 
-**Bot filing.** storytold/wordcraft closed 381 of 566 bot follow-ups as completed;[^43] craft-libs, with the same label, has 167 of 176 open.[^5] The evidence does not explain the difference.
+**Bot filing.** storytold/wordcraft closed 381 of 566 bot follow-ups as completed;[^44] craft-libs, with the same label, has 167 of 176 open.[^5] The evidence does not explain the difference.
 
-**Thin.** Bot filing is weeks old. Many deferral stores are private and cannot be checked. Test-enforced dates appear in two repositories; typed-reason orphan sweeps (firstmate, 2026-12-05) are days old.[^31] No repository ran with and without a practice, and most are one owner with agents. One verified study touches deferral directly, and none measures what happens to deferred items.[^8]
+**Thin.** Bot filing is weeks old. Many deferral stores are private and cannot be checked. Test-enforced dates appear in two repositories; typed-reason orphan sweeps (firstmate, 2026-12-05) are days old.[^32] No repository ran with and without a practice, and most are one owner with agents. One verified study touches deferral directly, and none measures what happens to deferred items.[^8]
 
 ## Related problems
 
@@ -195,6 +199,7 @@ Inferred from item ages across at least ten repositories: items that need the ow
 - [evidence/2389-research-orrery.md](../evidence/2389-research-orrery.md)
 - [evidence/AntaresAndBharani-crosstrainingapp.md](../evidence/AntaresAndBharani-crosstrainingapp.md)
 - [evidence/Aider-AI-aider.md](../evidence/Aider-AI-aider.md)
+- [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md)
 - [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md)
 - [evidence/Escherbridge-fractalengine.md](../evidence/Escherbridge-fractalengine.md)
 - [evidence/FHFHockey-dev-fhfhockey.com.md](../evidence/FHFHockey-dev-fhfhockey.com.md)
@@ -265,29 +270,30 @@ Inferred from item ages across at least ten repositories: items that need the ow
 [^20]: Runfusion/Fusion, `scripts/lib/test-quarantine.json` at `eaa4917a`; `246a24426`; residual findings #1401–#1417; see [evidence/Runfusion-Fusion.md](../evidence/Runfusion-Fusion.md).
 [^21]: graphty-org/graphty-monorepo, `.claude/skills/issue-round/SKILL.md` §5 and "Known situations" at `5b947995`; see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md).
 [^22]: gastownhall/beads, `engdocs/staged-for-removal/MANIFEST.md` at `b9fabb298`; see [evidence/gastownhall-beads.md](../evidence/gastownhall-beads.md).
-[^23]: Beads (packaged method); see [evidence/methods/beads.md](../evidence/methods/beads.md).
+[^23]: Beads (packaged method); steveyegge/efrit `.beads/deletions.jsonl` @ a4d9001; see [evidence/methods/beads.md](../evidence/methods/beads.md).
 [^24]: saurabhav88/EnviousWispr, `.github/pull_request_template.md` at `ed2f38ed`; https://github.com/saurabhav88/EnviousWispr/issues/4341; https://github.com/saurabhav88/EnviousWispr/issues/5058; see [evidence/saurabhav88-EnviousWispr.md](../evidence/saurabhav88-EnviousWispr.md).
 [^25]: Conductor (packaged method); see [evidence/methods/conductor.md](../evidence/methods/conductor.md).
-[^26]: jeffreyp/goread2, `CLAUDE.md` line 38 and `CONTRIBUTING.md` line 172 at `ed05c73`; close reasons such as gr-74 and gr-83; see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
+[^26]: jeffreyp/goread2, `CLAUDE.md` line 38 and `CONTRIBUTING.md` line 172 at `ed05c73`; close reasons such as gr-74 and gr-83; `bd init` re-initialisation, `acc7c620` (132 rows) to `0b874cd1` (111 rows); see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
 [^27]: hatter6822/seLe4n, `CLAUDE.md` and `docs/REGISTERED_DEBT.md` at `8afa66a53`; `67b21c7a9`; PR https://github.com/hatter6822/seLe4n/pull/906; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
-[^28]: Smana/cloud-native-ref, long-lived issues such as https://github.com/Smana/cloud-native-ref/issues/1589; see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
-[^29]: exponential-im/exponential, `96e5e607`; see [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md).
-[^30]: EmpiricaAI/empirica, `docs/acknowledged-stale.json`, `tests/test_docs_temporal_drift.py` and `ROADMAP.yaml` at `20a5d78d6`; `fb790687e`; see [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md).
-[^31]: kunchenguid/firstmate, `AGENTS.md` line 374 at `b9f97fa5`; https://github.com/kunchenguid/firstmate/pull/2728; `bin/fm-progress-sweep.sh` (`92c4cc90`); see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
-[^32]: PIsberg/llm-fw, https://github.com/PIsberg/llm-fw/issues/376; see [evidence/PIsberg-llm-fw.md](../evidence/PIsberg-llm-fw.md).
-[^33]: voonhous/crforge, `conformance/reference-expectations/16.635.8.json@43fdb172`; `cb03da2a` (#926); see [evidence/voonhous-crforge.md](../evidence/voonhous-crforge.md).
-[^34]: zudolab/zudo-doc, `scripts/check-flaky-tracking-issue.mjs` at `6cf0254f`; https://github.com/zudolab/zudo-doc/issues/4300; see [evidence/zudolab-zudo-doc.md](../evidence/zudolab-zudo-doc.md).
-[^35]: storytold/.github, `.github/pull_request_template.md` line 9 at `1b4704f0`; see [evidence/storytold-dotgithub.md](../evidence/storytold-dotgithub.md).
-[^36]: erpvarsha-star/forge-os-trial, `CLAUDE.md` L14 at `4561716`; `f67cadb`; `ARCHIVE.md` at `4561716`; see [evidence/erpvarsha-star-forge-os-trial.md](../evidence/erpvarsha-star-forge-os-trial.md).
-[^37]: gastownhall/gastown, `.beads/backup/issues.jsonl@94cc8228`; https://github.com/gastownhall/gastown/issues/4911; `a98299b8`; see [evidence/gastownhall-gastown.md](../evidence/gastownhall-gastown.md).
-[^38]: gematik/zero-lab, `17ff72e9`; `60fd9cce`; `docs/conventions/backlog.md` lines 22-23 and 27-28 and `docs/interop.md:27-28` at `2530f9ae`; see [evidence/gematik-zero-lab.md](../evidence/gematik-zero-lab.md).
-[^39]: HadrienT/quant-modeling, https://github.com/HadrienT/quant-modeling/issues/154; see [evidence/HadrienT-quant-modeling.md](../evidence/HadrienT-quant-modeling.md).
-[^40]: jlevy/squares, `packing/devtools/check_bead_tree.py` at `06756c7`; see [evidence/jlevy-squares.md](../evidence/jlevy-squares.md).
-[^41]: Aider-AI/aider, `scripts/issues.py` at `5dc9490bb`; see [evidence/Aider-AI-aider.md](../evidence/Aider-AI-aider.md).
-[^42]: MrLesk/Backlog.md, shipped finalization guide at `b52fc8b4`; see [evidence/MrLesk-Backlog.md.md](../evidence/MrLesk-Backlog.md.md).
-[^43]: storytold/wordcraft, `docs/roadmap.md` at `c0790ef31`; https://github.com/storytold/wordcraft/issues/8790; see [evidence/storytold-wordcraft.md](../evidence/storytold-wordcraft.md).
-[^44]: aqm857886159/Nomi, `docs/roadmap/TODO.md` at `cb4076b2e^`; `cb4076b2e`; `check-board-parity.mjs@af44312`; see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).
-[^45]: FHFHockey-dev/fhfhockey.com, `tasks/ARCHIVE-INDEX.md` (`25cb5dec`); super-goal PRD at `e0a433202`; see [evidence/FHFHockey-dev-fhfhockey.com.md](../evidence/FHFHockey-dev-fhfhockey.com.md).
-[^46]: pmatos/jsse, `.architecture/backlog.md` at `383834c1~1`; `383834c1`; see [evidence/pmatos-jsse.md](../evidence/pmatos-jsse.md).
-[^47]: youngbryan97/aura, `docs/AURA_INHERITED_RECONCILIATION.md` and `docs/AURA_1_0_MASTER_TODO.md` at `90ccd8a7e`; see [evidence/youngbryan97-aura.md](../evidence/youngbryan97-aura.md).
-[^48]: tasks-axi (packaged method), https://github.com/kunchenguid/tasks-axi/issues/87; see [evidence/methods/tasks-axi.md](../evidence/methods/tasks-axi.md).
+[^28]: Dicklesworthstone/mcp_agent_mail_rust, `.beads/issues.jsonl` at `5ba7865e` (jq over tombstones); see [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md).
+[^29]: Smana/cloud-native-ref, long-lived issues such as https://github.com/Smana/cloud-native-ref/issues/1589; see [evidence/Smana-cloud-native-ref.md](../evidence/Smana-cloud-native-ref.md).
+[^30]: exponential-im/exponential, `96e5e607`; see [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md).
+[^31]: EmpiricaAI/empirica, `docs/acknowledged-stale.json`, `tests/test_docs_temporal_drift.py` and `ROADMAP.yaml` at `20a5d78d6`; `fb790687e`; see [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md).
+[^32]: kunchenguid/firstmate, `AGENTS.md` line 374 at `b9f97fa5`; https://github.com/kunchenguid/firstmate/pull/2728; `bin/fm-progress-sweep.sh` (`92c4cc90`); see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
+[^33]: PIsberg/llm-fw, https://github.com/PIsberg/llm-fw/issues/376; see [evidence/PIsberg-llm-fw.md](../evidence/PIsberg-llm-fw.md).
+[^34]: voonhous/crforge, `conformance/reference-expectations/16.635.8.json@43fdb172`; `cb03da2a` (#926); see [evidence/voonhous-crforge.md](../evidence/voonhous-crforge.md).
+[^35]: zudolab/zudo-doc, `scripts/check-flaky-tracking-issue.mjs` at `6cf0254f`; https://github.com/zudolab/zudo-doc/issues/4300; see [evidence/zudolab-zudo-doc.md](../evidence/zudolab-zudo-doc.md).
+[^36]: storytold/.github, `.github/pull_request_template.md` line 9 at `1b4704f0`; see [evidence/storytold-dotgithub.md](../evidence/storytold-dotgithub.md).
+[^37]: erpvarsha-star/forge-os-trial, `CLAUDE.md` L14 at `4561716`; `f67cadb`; `ARCHIVE.md` at `4561716`; see [evidence/erpvarsha-star-forge-os-trial.md](../evidence/erpvarsha-star-forge-os-trial.md).
+[^38]: gastownhall/gastown, `.beads/backup/issues.jsonl@94cc8228`; https://github.com/gastownhall/gastown/issues/4911; `a98299b8`; see [evidence/gastownhall-gastown.md](../evidence/gastownhall-gastown.md).
+[^39]: gematik/zero-lab, `17ff72e9`; `60fd9cce`; `docs/conventions/backlog.md` lines 22-23 and 27-28 and `docs/interop.md:27-28` at `2530f9ae`; see [evidence/gematik-zero-lab.md](../evidence/gematik-zero-lab.md).
+[^40]: HadrienT/quant-modeling, https://github.com/HadrienT/quant-modeling/issues/154; see [evidence/HadrienT-quant-modeling.md](../evidence/HadrienT-quant-modeling.md).
+[^41]: jlevy/squares, `packing/devtools/check_bead_tree.py` at `06756c7`; see [evidence/jlevy-squares.md](../evidence/jlevy-squares.md).
+[^42]: Aider-AI/aider, `scripts/issues.py` at `5dc9490bb`; see [evidence/Aider-AI-aider.md](../evidence/Aider-AI-aider.md).
+[^43]: MrLesk/Backlog.md, shipped finalization guide at `b52fc8b4`; see [evidence/MrLesk-Backlog.md.md](../evidence/MrLesk-Backlog.md.md).
+[^44]: storytold/wordcraft, `docs/roadmap.md` at `c0790ef31`; https://github.com/storytold/wordcraft/issues/8790; see [evidence/storytold-wordcraft.md](../evidence/storytold-wordcraft.md).
+[^45]: tasks-axi (packaged method), https://github.com/kunchenguid/tasks-axi/issues/87; see [evidence/methods/tasks-axi.md](../evidence/methods/tasks-axi.md).
+[^46]: aqm857886159/Nomi, `docs/roadmap/TODO.md` at `cb4076b2e^`; `cb4076b2e`; `check-board-parity.mjs@af44312`; see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).
+[^47]: FHFHockey-dev/fhfhockey.com, `tasks/ARCHIVE-INDEX.md` (`25cb5dec`); super-goal PRD at `e0a433202`; see [evidence/FHFHockey-dev-fhfhockey.com.md](../evidence/FHFHockey-dev-fhfhockey.com.md).
+[^48]: pmatos/jsse, `.architecture/backlog.md` at `383834c1~1`; `383834c1`; see [evidence/pmatos-jsse.md](../evidence/pmatos-jsse.md).
+[^49]: youngbryan97/aura, `docs/AURA_INHERITED_RECONCILIATION.md` and `docs/AURA_1_0_MASTER_TODO.md` at `90ccd8a7e`; see [evidence/youngbryan97-aura.md](../evidence/youngbryan97-aura.md).
