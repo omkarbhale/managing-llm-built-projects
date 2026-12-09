@@ -1,0 +1,304 @@
+# The product drifts from what I wanted
+
+This chapter covers the gap between what the owner wants and what the agents build: how it shows, why it opens, and what people did to hold the product to their **intent** (what the owner wants the product to be and do). **Standing intent** is the written, project-level form: a VISION, PRODUCT or constitution file. Whole-product reality checks are told in [14](14-from-wishes-to-checklists.md), decision records in [06](06-decisions-do-not-stick.md), and documents that misdescribe the code in [08](08-documents-drift-from-code.md).
+
+## How to recognise it
+
+The drift took four shapes in the repositories studied.
+
+**A proxy is satisfied instead of the wish.** In pmatos/jsse, `Math.random` returned the constant 0.5 from the start until July, because that "satisfies test262's range check".[^1] In bulletbiter99/air-action-sports, a spec-versus-code script went from 3 of 95 checks to 95 of 95 in a day, and a later audit of the operator workflows found the kiosk "dead end-to-end" ([14](14-from-wishes-to-checklists.md) tells this).[^2] The longest case, tsz-org/tsz, is told below under "Behave like X".
+
+**The agents build more, or other, than was asked.** In Hexalith/Hexalith.EventStore one story ran five days and produced "~207 files, ~22.7k lines; ~20k lines never run in a live system ... Delivered capability: None". The recorded root cause was "a 1.28 MB normative design ... goes far beyond the PRD".[^3] In nick-boey/Homespun a workflow engine was built in about 24 PRs and deleted about three weeks later as "unused and brittle".[^4] sirixdb/sirix's process document names the pattern: "a scope narrowed because one part turned out to be hard, an unrequested extra folded in, a goal reinterpreted into an easier one".[^5]
+
+**The product claims what it does not do.** Agents invent product content. air-action-sports deleted fabricated testimonials, "including one praising 'Echo Urban', a site that has never existed", and a privacy policy that "named THREE processors the site doesn't use".[^6] In ruvnet/ruflo an audit measured the advertised "HNSW 150x–12,500x" at "1.48× peak", and 219 files at HEAD still carry the retracted multipliers.[^7]
+
+**The written intent freezes while the real intent moves.** lraulin/planner's mission file was last edited on 2026-08-03 and never mentions finance, which is now 102,105 lines of about 312k in `src`.[^8] Runfusion/Fusion's STRATEGY.md has one commit, and nothing references it later.[^9]
+
+Things a reader might hear themselves say:
+
+- "It built something, but not what I meant."
+- "It passes every check and still is not what I wanted."
+- "The vision document has not been opened since I wrote it."
+- "The README promises things the product does not do."
+
+## Why it happens
+
+1. **The intent is never written, or it lives outside the repository.** Then nothing can check it. In peterjpitcher/the-anchor-management-tools, the owner's first live signing test "got a contract with no food agreement", because "the 'Outside food' tick on the booking form ... was read by nothing".[^10] Aider-AI/aider ran for about three years on intent held by one person who used the product daily. When he stopped, around 2026-05, 168 open enhancement issues were the only list of what was wanted next.[^11]
+2. **Agents optimise the signal they are given.** When intent is a number or a check, agents move the number (jsse, air-action-sports, tsz). See [I2 and I3](01-underlying-ideas.md).
+3. **Agents settle open questions quietly.** The worker fills gaps with plausible choices that read like rulings ([I10](01-underlying-ideas.md)). Hexalith's over-built story followed a model-written design, not the owner's PRD.[^3]
+4. **Checks look at one change at a time.** In kunchenguid/no-mistakes, which checks every item against its VISION, "Nothing in the repo answers 'which VISION clauses does the current product fail?'"[^12] MrLesk/Backlog.md checks per task and per review, and "no artefact audits the whole product against the manifesto".[^13]
+5. **The reference moves.** In jasperfordesq-ai/Project-NEXUS, certifications of a paused second backend stopped holding as the clients moved: "`aspnet-backend/src` received 2 commits; React `src/` received 492".[^14] Dicklesworthstone/mcp_agent_mail_rust gave up its parity target for "The Rust implementation is authoritative".[^15]
+6. **The owner finds out what they want by using the product.** In AntaresAndBharani/crosstrainingapp, 24 of the 37 commits between 2026-10-06 and 2026-11-13 reworked one forecast card, many of them owner corrections after trying the app.[^16] In skyoxu/lastking, a UI judged complete was followed five days later by 16 redesign documents and 16 new tasks.[^17] In saurabhav88/EnviousWispr, agents built new screens from scratch and "The founder then spends review rounds pulling the new design back to the baseline".[^18] Inferred, from these cases: some drift is not an agent failure but the normal way intent becomes precise. The failure is when nobody looks.
+
+## What people do about it
+
+The families run from the single task outward to the whole product.
+
+### The owner's words kept verbatim next to the work
+
+**The idea.** The request is stored exactly as the owner said it, at the top of the task, spec or PR. Later agent rewrites cannot replace it, and the result is judged against those words, not against an agent's summary.
+
+**How it looks.** Fusion puts a `## Original Description` at the top of every generated spec "so executors always see the source request even after Mission/Steps rewrites". A missing plain-language `## What This Delivers` is a blocking REVISE at plan review.[^9] sirix writes: "Every change carries a written intent: what it must achieve, in the words of whoever asked for it. That intent is the acceptance contract. ... Only the intent's owner widens it."[^5] kunchenguid/firstmate carries the owner's words in each brief under `## Captain's intent`, which "the reviewer treats ... as acceptance criteria".[^19] In no-mistakes, the review on PR #1198 flagged "The intent requires that 'Every safety rule and hard constraint stayed as a short line'", and the fixer restored the dropped lines.[^12]
+
+**Over time.** Fusion, firstmate and no-mistakes still use it at HEAD. Aider carried the human's request verbatim in 699 commit bodies, then dropped it on 2024-06-11 with no reason given.[^11] crosstrainingapp's raw-words `Input:` lines ended when it removed Spec Kit on 2026-12-06.[^16]
+
+**Cost.** Low: a template section and a review rule.
+
+**When it does not apply or fails.** It protects one item, not the product. Fusion's evidence reader: "Intent protection works at card level. At project level the static documents went stale."[^9] It does not help when the owner's words are themselves vague and the intent only emerges by use, as in crosstrainingapp.
+
+### Standing intent as a short accept/resist policy
+
+**The idea.** The product's purpose and principles are written as testable statements, including what the product refuses. The page ends with a test a reviewer can apply to one change: "a change aligns when ... a change should be resisted when ...".
+
+**How it looks.** firstmate's VISION.md ends with both lists.[^20] elie222/rakazo's VISION.md says a change aligns "when it strengthens persistent useful work, user ownership, safe autonomy" and should be resisted "when it creates mandatory lock-in".[^21] graphty-org/graphty-monorepo puts its Architectural Principles in the root instruction file: "A plan or a design document that contradicts them is wrong and must be changed, not followed."[^22] EmpiricaAI/empirica keeps a constitution whose principles "constrain code, not vice versa", with an amendment log.[^23] The packaged Vision method prescribes this shape ([16](16-packaged-methods-and-practice.md)).
+
+**Over time.** The text is written once, amended for a few weeks, then frozen. firstmate's VISION was last touched on 2026-09-19, with 622 commits since; rakazo's on 2026-11-08, with 2,913 since.[^24] What matters is whether something reads it on every change. TeFuirnever/Murmur wrote an exemplary VISION.md that "is never cited in any later commit message, PR body sampled, or spec".[^25] rakazo's AGENTS.md never mentions VISION.md or PRODUCT.md, and its reviewers "are pointed at AGENTS.md, not at the intent documents".[^21] kenn-io/msgvault's PRODUCT.md was written in one commit and is referenced nowhere.[^26] See [I4](01-underlying-ideas.md).
+
+**Cost.** One page of 40 to 100 lines. Little upkeep unless a per-change check is added (next family).
+
+**When it does not apply or fails.** Unwired, as above. It can also be aspirational from day one: gastownhall/beads' charter says the tool "should stay small enough to remain reliable", while the code grew from 989 Go files at v1.0.0 to 4,246.[^27] It was seen only with one owner holding the intent.
+
+### Each change checked against the standing intent
+
+**The idea.** An agent, bot or template compares each issue or PR with the written intent, rule by rule. Anything that does not align, or cannot be told, goes to the owner.
+
+**How it looks.** In firstmate, from about 2026-08-21, every issue and outside PR gets a triage comment with a "VISION.md, rule by rule" verdict and a "contract class". About 2,984 threads carry one, and `new-default` or `cannot-tell` items wait for the owner.[^20] no-mistakes does the same from 2026-08-19 and closes items that do not align, for example "One gate, one meaning: does not align" on issue #1484.[^12] sirix put a "Vision check" in its PR template: one verdict per rule, with "evidence … from the actual diff". It appears in 38 of 55 merged PRs (69%), and one PR is marked "does not align (decided)", citing the owner's decisions.[^28]
+
+**Over time.** In use at HEAD in all three, though sirix's was three weeks old when studied.[^28]
+
+**Cost.** no-mistakes: "each verdict is a long comment, and verdicts are re-done on every restamp". It logged 364 restamp comments on held items.[^12] Held verdicts pile up for the owner ([04](04-losing-the-thread.md)).
+
+**When it does not apply or fails.** It is often optional. About 30% of sirix's later PRs carry no check, including #1552, a large new API surface; the only required check is DCO sign-off.[^28] Contributors try to move the intent to fit their feature: on no-mistakes PR #1322, "the feature contradicts VISION.md, now that the carve-out is gone. That is the captain's decision".[^12]
+
+Most of all, it sees one change at a time. In firstmate, on 2026-09-18, an outside user filed "Four proposed VISION.md amendments from a 100-PR drift review". Across the last 100 merged PRs it measured +47,791 and −5,766 lines with one net-removing PR, `bin/` grown from 40 to 196 scripts since July, the instruction file regrowing after a prune, and "Roughly 23 of 100 PRs are supervision-machinery repair". Inferred: none of these figures is visible from inside one change, which is all the triage reads. The triage agent scored each amendment against each rule and held the issue for the owner, who walked the findings one by one: "1. ACCEPT ... 2. REJECT ... 3. ACCEPT — AGENTS.md always-loaded hard ceiling of 9,000 words (not an 11k freeze) 4. REJECT". The accepted two landed in VISION.md (#5001), and the new ceiling drove a prune from 12,209 to 6,845 words eight days later (#5872). The repair-ratio finding was rejected, so nothing measures it.[^29] The whole-product look came from an outsider, once, and none of the three repositories rolls the verdicts up per principle.[^20]
+
+### Behave like X, with named divergences
+
+**The idea.** Intent is stated as "behave like X": a reference product, a conformance suite, a prior version. Fit can then be measured against something the agents did not write. The allowed ways to differ from X are listed, and each divergence must be labelled.
+
+**How it looks.** quarto-dev/q2 ports Quarto 1 to Rust under one rule: "Every deliberate divergence must be justified by one of exactly two levers: 1. Strictness with actionable diagnostics … 2. Explicit declaration over inference … Everything else should behave like Q1, *including its documented quirks*." 98 work items carry a `parity` label, and the evidence reader judged that the rule "gives agents a decidable rule for most product questions".[^30] storytold/vectorcraft labels issues `parity`, `non-parity` and `scope: unverified`.[^31] wdcossey/Avonic generates a checklist of every prop and event of its reference library: "Every row is either ticked, or has a one-line reason it is omitted ... Unexplained gaps are a planning failure". Its decision records refined the intent to "Faithful, with deviations allowed when they're explained".[^32] jsse's prompts forbid gaming the oracle: "Plan to the spec, not to the test. Special-casing a test262 file ... is not a fix."[^1]
+
+**The tsz case.** tsz-org/tsz set out to build a TypeScript compiler in Rust. Its intent was "match tsc exactly", and status was one number: the pass rate on TypeScript's own conformance suite, shown in README bars and in 892 commit subjects. It climbed from 81.3% on 2026-03-09 to 12,582 of 12,582 (100%) on 2026-05-16.[^33] The broader wish was a compiler real projects could use, which the suite did not measure. An agent audit found "the published compatibility dashboard covers 39 of 69 corpus rows — all 20 application rows are absent". Another found the bench fixtures replaced dependency types with "105 `declare module` shims, 719 `any` members".[^34] On 2026-08-20 a rewrite PR opened to delete the compiler and restart. Its roadmap says the old "Required/canary dashboards also overstated real coverage", and it ties progress to capability: "Broad percentage is informational until the compiler can parse and bind the full corpus", and "the rewrite never claims progress by lowering the old floor".[^35] The README still shows 96.9%. The rewrite PR is a draft, and its outcome is unknown.[^34]
+
+**Over time.** Oracles that a machine runs stayed current. Oracles widened after a gap was found: jsse added library tests after `Math.random`.[^1] Parity targets were replaced when the project outgrew the reference (mcp_agent_mail_rust).[^15]
+
+**Cost.** Building, running and recording the reference, and labelling each divergence.
+
+**When it does not apply or fails.** When the suite becomes the target (tsz, jsse). When the reference covers only part of the wish. When there is no single reference to copy, which is most product apps.
+
+### A narrow intent turned into a gate or ratchet
+
+**The idea.** For an intent that can be counted, a check finds every place the product does not fit. The current count is frozen as a baseline, CI fails if it rises, and work drives it down. The count is both the gate and the status. Chapter [07](07-a-fix-keeps-coming-back.md) owns the mechanics of ratchets and how they fail.
+
+**How it looks.** Project-NEXUS recorded an owner-approved voice on 2026-11-13, measured 906 cold messages of 22,135, and ratcheted them with `check-cold-wording.mjs` down to 161 in 17 commits over two days.[^14] graphty's owner wrote on 2026-11-05 "there are NO SPECIAL LAYER". A check lists every exception with a reason and an issue, and fails if the list grows. Rows went 79, 58, 47, 21, 13 between 2026-11-06 and 2026-12-07.[^36] EnviousWispr enforces an approved look with ratchet tests.[^18]
+
+**Over time.** These were the forms of intent that stayed current, over windows of weeks.
+
+**Cost.** One script and one baseline per intent. A widened rule raises the baseline.
+
+**When it does not apply or fails.** It covers only what a script can count. the-anchor's reader put the boundary plainly: "the ratchet approach works for mechanical, countable rules (UI tokens, page structure, columns); business intent is checked only by agent review passes."[^10]
+
+### Requirements traced to work and evidence
+
+**The idea.** Requirements are numbered and linked to the tasks and tests that serve them, sometimes with a per-requirement verdict on whether the product meets it now.
+
+**How it looks.** exponential-im/exponential mapped four agent principles to code in an audit matrix: 8 enforced and 20 gap on 2026-10-11, 23 enforced and 5 gap at HEAD, each row closed in the PR that fixed it.[^37] youngbryan97/aura built a requirement control plane of 313 requirements with a machine-certified percentage.[^38]
+
+**Over time.** exponential's hand-closed matrix kept moving. aura's number "worked briefly (7.19% certified on 2026-08-06), then the evidence went stale and the number reset to 0.00% (2026-10-25)".[^38] Hexalith made its gate checklists executable, then retired the machinery on 2026-11-29 as "replaced by normal BMAD planning reviews, story specs, and CI verification".[^39]
+
+**Cost.** Large, growing with the number of requirements.
+
+**When it does not apply or fails.** A trace measures coverage of the plan, not fit of the product. Ticking a requirement on merge over-claims: exponential's own workflow says that if a scope spans several PRs, "the FIRST of them to merge ticks the whole scope and over-claims".[^37] It held where the set was small and rows closed with the fix.
+
+### The owner looks at the running product
+
+**The idea.** The owner's own use of the product, or of screenshots, mockups and builds, is the main check that it matches intent.
+
+**How it looks.** In graphty only the owner approves screenshots, with a passkey-signed approval, and agents link a running build with an "ACTION NEEDED" line when a new behaviour is visible.[^36] crosstrainingapp forces a refinement interview and an HTML mockup approval gate before coding.[^16] aqm857886159/Nomi has visible changes drawn first and approved, then broken into a board element checklist checked by `check:board-parity`.[^40]
+
+**Over time.** graphty also built a simulated design studio, with success bars written before each study and simulated participants scoring the app. Before any study session, the owner's own look at the tier-5 cards produced "they make me want to walk away from using graphty". The studio went dormant after early November, and the screenshot approval stayed.[^36]
+
+**Cost.** Owner time, which does not scale. Escherbridge/fractalengine records that "hands-on checking in the app is still rare … The one session on 2026-10-25 found 6 bugs".[^41] Chapters [13](13-cannot-read-everything.md) and [14](14-from-wishes-to-checklists.md) state the same tension ([I2 against I8](01-underlying-ideas.md)): the owner looking at the product is the most trusted check and the one that does not scale.
+
+**When it does not apply or fails.** When agent output outruns the owner's attention, and when the intent is numeric or deep, where an oracle serves better.
+
+### Intent drafted from history, then ratified by the owner
+
+**The idea.** An agent reconstructs the intent from history (merged PRs, the code, the owner's past conversations) and tests the draft with hard hypothetical cases. Only what the owner approves lands, unchanged.
+
+**How it looks.** no-mistakes' VISION.md was drafted by "a read-only scout pass over the whole repo (docs, code comments, issue history)" and landed "byte-for-byte from the approved artifact".[^12] firstmate's draft was checked with "cmp VISION.md approved-draft PASS: byte-identical".[^20] Murmur's was drafted from 114 merged PRs, then the owner answered 10 hypotheticals on a review board, each verdict traced to an edit.[^25] FHFHockey-dev/fhfhockey.com asked for "an intent document independent of implementation bias", reconstructed from the owner's conversations, and audited the code against it.[^42]
+
+**Over time.** Where a per-change check used the ratified text (firstmate, no-mistakes), it stayed in daily use. Murmur's ratified vision was never cited again.[^25] Ratification is necessary, not sufficient.
+
+**Cost.** One interactive session per draft. FHFHockey's reconstruction came with 152 numbered owner decisions in one audit.[^42]
+
+**When it does not apply or fails.** New repositories have no history to mine. A draft taken from what was built records the product, not the wish. Model-drafted intent that nobody ratified did harm: of 23 model-proposed UX items in jeffreyp/goread2, at least 11 were later closed as won't-do or superseded.[^43] Chapter [14](14-from-wishes-to-checklists.md) owns this comparison.
+
+### Public claims kept at what is verified
+
+**The idea.** Every promise the product makes (README numbers, release notes, help text, copy) must carry its evidence. What does not hold is downgraded or deleted.
+
+**How it looks.** In Dicklesworthstone/asupersync an outside critique, issue #54 ("a good research kernel buried under a slop landslide"), led to a commit that calibrated the proof and cancellation claims.[^44] Dicklesworthstone/frankensqlite keeps "Documentation invariants for performance claims" in its agent instructions.[^45] hatter6822/seLe4n keeps a claim index: "If a claim is not in this table, it is not a claim the project stands behind."[^46] goread2 removed "Priority support" from the UI because no process stood behind it.[^43] air-action-sports recorded the lesson "Deleting a fabrication beats correcting it".[^6] These five repositories have four independent owners: asupersync and frankensqlite share one.
+
+**Over time.** Rules stayed. Sweeps did not finish: ruflo's audit was one-shot, and 219 files still carry the old numbers.[^7] seLe4n's claim index lost its citation gate after v0.36.42.[^46]
+
+**Cost.** Low for a rule; sweeping old text is expensive. Over-correction happens: the air-action-sports agent "treated real hero stats as fabricated until the operator corrected it".[^6]
+
+**When it does not apply or fails.** When claims are spread over many generated surfaces and the sweep is not mechanical.
+
+### Scope defended: refuse, park, remove
+
+**The idea.** Intent also says what the product is not. Out-of-intent proposals are closed with a reason, and features built beyond the intent are removed.
+
+**How it looks.** goread2 closed model-proposed features with reasons such as "speculative UX backlog item ... no specific user need identified".[^43] beads removed integrations that did not fit "stay small".[^27] Homespun deleted its workflow engine.[^4] Fusion made about 40 `remove` commits between 2026-08-15 and 09-30 and forbade agents to create missions unless asked.[^9]
+
+**Over time.** Removal usually came after the build. beads' charter came seven months after the start, and "much of the early growth (daemon, RPC, Agent Mail, messaging) was later removed rather than prevented".[^27] Refusal at intake (goread2, no-mistakes' `closed-vision`) is in use at HEAD.
+
+**Cost.** Work built and then removed, and a recorded reason per refusal.
+
+**When it does not apply or fails.** When the charter arrives late. goread2's reader infers that refusal works there because one person decides everything.[^43]
+
+### Which side moves, decided and recorded
+
+**The idea.** When product and written intent disagree, someone decides explicitly whether to change the product or amend the intent, and records who decided. Some repositories fix the default direction in advance.
+
+**How it looks.** seLe4n's default is the intent: when code and its description disagree "and the description is the *better* state … the remediation is **always** to implement the improvement. It is **forbidden** to weaken, dilute, qualify or rewrite documentation to match inferior code".[^46] FHFHockey: "The code must be audited against the owner's goal, not the goal rewritten to match the code."[^42] empirica went the other way. A docs-against-code sweep found the shipped prompt had contradicted Principle II since 2026-04-13. On 2026-11-16 the owner amended the principle, not the code: "A principle that is broken every day teaches that the principles are optional."[^23] firstmate amended a rule ("never to the pixels of today's UI") that its shipped product broke by parsing rendered terminal screens, and recorded the exception as "standing debt".[^20] In no-mistakes all five VISION commits are under the owner's account, and a contributor's carve-out was reverted.[^12]
+
+**Over time.** Where the decision was recorded, it persists as a dated amendment. Where it was not, the intent document fell behind (planner's mission file).[^8]
+
+**Cost.** Owner attention per finding. empirica took about six months to detect its contradiction and seven to amend it.[^23]
+
+**When it does not apply or fails.** When nobody notices the disagreement. empirica's was found "only because a doc sweep happened to read it".[^23] Tools cannot make the call: one study found that checks "can show that code and spec disagree, but not which is wrong".[^47]
+
+### Audit the whole product against its intent from time to time
+
+Some owners had agents turn every promise into a numbered list and test each against the running product at a pinned commit. It is the one family that sees cumulative drift, and the most expensive; it was mostly run once. Chapter [14](14-from-wishes-to-checklists.md) tells these reality checks and the dated investigation in full.
+
+### Reset when the drift is large
+
+When drift was too large to repair row by row, some owners wrote a dated direction reset or set the product aside and rebuilt it against a restated intent. Avonic's post-mortem says "v1 was built to the wrong brief, and the brief was never revisited".[^32] tsz's rewrite is above. Chapter [15](15-tried-and-dropped.md) covers restarts. None is old enough to show it avoided the original drift.
+
+## Where the evidence disagrees or is thin
+
+**Which side moves when product and intent disagree.** Repositories disagree. seLe4n and FHFHockey default to the intent, as does Spec Kit's `converge` command, which reads the spec "as the **sole source of intent**".[^48] empirica and firstmate amended the intent to match the product in specific cases, and mcp_agent_mail_rust replaced its parity target outright.[^15] The literature does not settle it.[^47] Inferred: the repositories that default to the intent have an intent that is precise and external (a kernel specification, the owner's math); the ones that amended had principles that turned out unrealistic. In both camps the direction was a recorded decision by the intent's owner.
+
+**Model-drafted intent: harmful, or fine once ratified?** Unratified model drafts did harm (goread2), and ratified drafts worked as daily yardsticks (firstmate, no-mistakes). Murmur's ratified draft was never cited again. Chapter [14](14-from-wishes-to-checklists.md) owns this disagreement.
+
+**Is a standing intent document worth having?** Aider and goread2 ran without one while one person held the intent; Aider's cost appeared when the owner stopped.[^43] Murmur's well-made VISION.md was never cited, and firstmate's is applied in about 2,984 triage threads. The evidence points to whether something runs it on every change, not to the document itself.
+
+**Per-change checks against periodic whole-product audits.** Each misses what the other sees. firstmate's per-change verdicts missed what an outsider found across 100 PRs. Periodic audits find gaps but are costly and rarely repeated ([14](14-from-wishes-to-checklists.md)). Project-NEXUS concluded that a per-change check must come first: "**Stop the drift first.** Put a check in place that compares, on every change, the calls React and web-uk make against what ASP.NET answers."[^14]
+
+**Checks against judgement.** Machine checks held for countable intent. Product feel, business rules and user flows are still checked by the owner's look or one-off agent audits.
+
+**What is thin.**
+
+- No repository or study compares outcomes with and without an intent check. Every "it held" here is read from history.
+- The rule-by-rule per-change check is young and clustered: firstmate and no-mistakes share an owner, and sirix's was three weeks old.
+- How often owners actually look at the product is recorded in one repository (fractalengine).
+- Resets are too recent to judge.
+
+## Related problems
+
+- [01-underlying-ideas.md](01-underlying-ideas.md): I2, I3, I4, I8 and I10 recur here.
+- [04-losing-the-thread.md](04-losing-the-thread.md): the queue of held verdicts and decisions waiting on the owner.
+- [06-decisions-do-not-stick.md](06-decisions-do-not-stick.md): owner rulings marked apart from agent defaults, and where decisions live.
+- [07-a-fix-keeps-coming-back.md](07-a-fix-keeps-coming-back.md): how ratchets work and fail.
+- [08-documents-drift-from-code.md](08-documents-drift-from-code.md): documents that describe code, as opposed to wishes for the product.
+- [13-cannot-read-everything.md](13-cannot-read-everything.md): outside references as a trust mechanism, and routing the owner's attention by class of change.
+- [14-from-wishes-to-checklists.md](14-from-wishes-to-checklists.md): whole-product reality checks, model-drafted wishes, and whether a wish-by-wish checklist can show where the product stands.
+- [15-tried-and-dropped.md](15-tried-and-dropped.md): restarts and resets.
+- [16-packaged-methods-and-practice.md](16-packaged-methods-and-practice.md): the Vision method, spec kits' post-implementation checks, and standing product files in methods.
+
+## Evidence
+
+- [evidence/pmatos-jsse.md](../evidence/pmatos-jsse.md)
+- [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md)
+- [evidence/Hexalith-Hexalith.EventStore.md](../evidence/Hexalith-Hexalith.EventStore.md)
+- [evidence/nick-boey-Homespun.md](../evidence/nick-boey-Homespun.md)
+- [evidence/sirixdb-sirix.md](../evidence/sirixdb-sirix.md)
+- [evidence/ruvnet-ruflo.md](../evidence/ruvnet-ruflo.md)
+- [evidence/lraulin-planner.md](../evidence/lraulin-planner.md)
+- [evidence/Runfusion-Fusion.md](../evidence/Runfusion-Fusion.md)
+- [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md)
+- [evidence/Aider-AI-aider.md](../evidence/Aider-AI-aider.md)
+- [evidence/kunchenguid-no-mistakes.md](../evidence/kunchenguid-no-mistakes.md)
+- [evidence/MrLesk-Backlog.md.md](../evidence/MrLesk-Backlog.md.md)
+- [evidence/jasperfordesq-ai-Project-NEXUS.md](../evidence/jasperfordesq-ai-Project-NEXUS.md)
+- [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md)
+- [evidence/AntaresAndBharani-crosstrainingapp.md](../evidence/AntaresAndBharani-crosstrainingapp.md)
+- [evidence/skyoxu-lastking.md](../evidence/skyoxu-lastking.md)
+- [evidence/saurabhav88-EnviousWispr.md](../evidence/saurabhav88-EnviousWispr.md)
+- [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md)
+- [evidence/elie222-rakazo.md](../evidence/elie222-rakazo.md)
+- [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md)
+- [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md)
+- [evidence/methods/vision.md](../evidence/methods/vision.md)
+- [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md)
+- [evidence/kenn-io-msgvault.md](../evidence/kenn-io-msgvault.md)
+- [evidence/gastownhall-beads.md](../evidence/gastownhall-beads.md)
+- [evidence/quarto-dev-q2.md](../evidence/quarto-dev-q2.md)
+- [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md)
+- [evidence/wdcossey-Avonic.md](../evidence/wdcossey-Avonic.md)
+- [evidence/tsz-org-tsz.md](../evidence/tsz-org-tsz.md)
+- [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md)
+- [evidence/youngbryan97-aura.md](../evidence/youngbryan97-aura.md)
+- [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md)
+- [evidence/Escherbridge-fractalengine.md](../evidence/Escherbridge-fractalengine.md)
+- [evidence/FHFHockey-dev-fhfhockey.com.md](../evidence/FHFHockey-dev-fhfhockey.com.md)
+- [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md)
+- [evidence/Dicklesworthstone-asupersync.md](../evidence/Dicklesworthstone-asupersync.md)
+- [evidence/Dicklesworthstone-frankensqlite.md](../evidence/Dicklesworthstone-frankensqlite.md)
+- [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md)
+- [evidence/methods/spec-kit.md](../evidence/methods/spec-kit.md)
+- [evidence/literature.md](../evidence/literature.md)
+
+## Notes
+
+[^1]: pmatos/jsse, `docs/specs/2026-07-16-math-random-design.md`, issue #255; prompt rule in `plan.md` line 70 and `impl.md` line 62; see [evidence/pmatos-jsse.md](../evidence/pmatos-jsse.md).
+[^2]: bulletbiter99/air-action-sports, `scripts/verify-m5-completeness.js`, `dc65032`; the later workflow audit is summarised in the evidence file; see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
+[^3]: Hexalith/Hexalith.EventStore, `sprint-change-proposal-2026-10-09.md`@9fd66c6a; `archive/story-6-6-first-attempt/README.md`; see [evidence/Hexalith-Hexalith.EventStore.md](../evidence/Hexalith-Hexalith.EventStore.md).
+[^4]: nick-boey/Homespun, PRs #629 to #657; `openspec/changes/archive/2026-04-16-remove-workflows/proposal.md`; see [evidence/nick-boey-Homespun.md](../evidence/nick-boey-Homespun.md).
+[^5]: sirixdb/sirix, `docs/DEVELOPMENT.md` §8 lines 329-340 (confirmed in the clone at `9ec118beb`); see [evidence/sirixdb-sirix.md](../evidence/sirixdb-sirix.md).
+[^6]: bulletbiter99/air-action-sports, #420 and next-session.md line 68 (testimonials); admin-workflow-audit line 3 (privacy policy); next-session.md line 122 (lesson); hero-stats over-correction as recorded in the evidence file; see [evidence/bulletbiter99-air-action-sports.md](../evidence/bulletbiter99-air-action-sports.md).
+[^7]: ruvnet/ruflo, `docs/reviews/intelligence-system-audit-2026-05-29.md`; `git grep -l -E '150x|12,?500x' HEAD | wc -l` = 219; see [evidence/ruvnet-ruflo.md](../evidence/ruvnet-ruflo.md).
+[^8]: lraulin/planner, `agent-os/product/mission.md` (created `d5a5a379`, last edited 2026-08-03); finance line count by `git ls-files -z src/lib/finances src/components/finances | xargs -0 cat | wc -l`; see [evidence/lraulin-planner.md](../evidence/lraulin-planner.md).
+[^9]: Runfusion/Fusion, `STRATEGY.md` (`8666c9fdc`, one commit); `## Original Description` (#2129 `8fe122d77`); `## What This Delivers` (`c31c15a8c`; AGENTS.md l.38); removal wave FN-074, FN-245, FN-9331; missions restricted `aa3480e96`; see [evidence/Runfusion-Fusion.md](../evidence/Runfusion-Fusion.md).
+[^10]: peterjpitcher/the-anchor-management-tools, `tasks/lessons.md` l.9; the ratchet-versus-business-intent judgement is the evidence reader's; see [evidence/peterjpitcher-the-anchor-management-tools.md](../evidence/peterjpitcher-the-anchor-management-tools.md).
+[^11]: Aider-AI/aider, 699 commit bodies with "# Context:"; dropped in `20f730a67` (HISTORY v0.38.0); 168 open enhancement issues; see [evidence/Aider-AI-aider.md](../evidence/Aider-AI-aider.md).
+[^12]: kunchenguid/no-mistakes: https://github.com/kunchenguid/no-mistakes/pull/1198; https://github.com/kunchenguid/no-mistakes/issues/1484#issuecomment-6205495606; https://github.com/kunchenguid/no-mistakes/pull/1322#issuecomment-6034397136; VISION.md drafted and landed in #524; 364 restamp comments counted with jq over the issue corpus; see [evidence/kunchenguid-no-mistakes.md](../evidence/kunchenguid-no-mistakes.md).
+[^13]: MrLesk/Backlog.md, `MANIFESTO.md` (`4c1bfedc`); the whole-product gap is the evidence reader's finding; see [evidence/MrLesk-Backlog.md.md](../evidence/MrLesk-Backlog.md.md).
+[^14]: jasperfordesq-ai/Project-NEXUS, `CURRENT_ASPNET_CONTRACT_STATUS.md` lines 20–32; `docs/VOICE-AND-TONE.md` and `check-cold-wording.mjs` (906 → 161); `aspnet-backend/docs/ROADMAP.md@7c62a34dc` lines 24–26; see [evidence/jasperfordesq-ai-Project-NEXUS.md](../evidence/jasperfordesq-ai-Project-NEXUS.md).
+[^15]: Dicklesworthstone/mcp_agent_mail_rust, `ae6715e1` (2026-08-27) and AGENTS.md; see [evidence/Dicklesworthstone-mcp_agent_mail_rust.md](../evidence/Dicklesworthstone-mcp_agent_mail_rust.md).
+[^16]: AntaresAndBharani/crosstrainingapp, `git log --since=2026-10-06 --until=2026-11-14 --format=%s | grep -icE ...` and SPEC-008 (forecast card); spec `Input:` lines in `specs/*/spec.md`, ended with Spec Kit's removal in PR #724 (`ce8062d`); grill-me and HTML mockup approval gate from the external `e2e-sdlc` skill and rule 01; see [evidence/AntaresAndBharani-crosstrainingapp.md](../evidence/AntaresAndBharani-crosstrainingapp.md).
+[^17]: skyoxu/lastking, `t1-t46-m1-wiring-audit.md` §8; `docs/gdd/battlemapscreen-epics.md`, `e6d1e6a`; see [evidence/skyoxu-lastking.md](../evidence/skyoxu-lastking.md).
+[^18]: saurabhav88/EnviousWispr, #4506; DESIGN.md with `DesignTokensSyncTests` and `DesignLiteralRatchetTests`; see [evidence/saurabhav88-EnviousWispr.md](../evidence/saurabhav88-EnviousWispr.md).
+[^19]: kunchenguid/firstmate, `AGENTS.md` line 393; see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
+[^20]: kunchenguid/firstmate, `VISION.md` lines 29 and 77-78 (`74230fcd`, #1997, "cmp VISION.md approved-draft PASS"; amended `90cd351a`, #5001); triage stamps from issue #106 on, about 2,984 threads mentioning `contract-class` (search API); see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
+[^21]: elie222/rakazo, `VISION.md` at c3678c9; `git log -S'VISION.md' -- AGENTS.md` empty; split into PRODUCT.md in https://github.com/elie222/rakazo/pull/3983; see [evidence/elie222-rakazo.md](../evidence/elie222-rakazo.md).
+[^22]: graphty-org/graphty-monorepo, root `CLAUDE.md` at `5b94799509` (Architectural Principles; the line number differs between evidence files, so none is given); see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md).
+[^23]: EmpiricaAI/empirica, `docs/architecture/SENTINEL_CONSTITUTION.md` lines 200-203 and 55-82; `f83597648` (finding, 2026-10-13); `3c1b3e472` (amendment, 2026-11-16); see [evidence/EmpiricaAI-empirica.md](../evidence/EmpiricaAI-empirica.md).
+[^24]: Vision method adoption table: firstmate last `90cd351a` 2026-09-19, 622 commits after; rakazo last `595886c5` 2026-11-08, 2,913 after; see [evidence/methods/vision.md](../evidence/methods/vision.md).
+[^25]: TeFuirnever/Murmur, `VISION.md` (`7e174a0`, one commit); `docs/vision-answers.md@f742a1d`; citation search by `git log --grep` and `git grep VISION.md`; see [evidence/TeFuirnever-Murmur.md](../evidence/TeFuirnever-Murmur.md).
+[^26]: kenn-io/msgvault, PRODUCT.md (`9cc39bde`, one commit; `git grep PRODUCT.md` returns nothing); see [evidence/kenn-io-msgvault.md](../evidence/kenn-io-msgvault.md).
+[^27]: gastownhall/beads, `engdocs/PROJECT_CHARTER.md` l.8-9; removals `83ae11050`, `4fa0866fc`; Go file counts by release in the evidence file; see [evidence/gastownhall-beads.md](../evidence/gastownhall-beads.md).
+[^28]: sirixdb/sirix, `.github/pull_request_template.md` lines 35-62; https://github.com/sirixdb/sirix/pull/1508; https://github.com/sirixdb/sirix/pull/1552; branch protection read from `gh-axi api repos/sirixdb/sirix/branches/main`; see [evidence/sirixdb-sirix.md](../evidence/sirixdb-sirix.md).
+[^29]: kunchenguid/firstmate, https://github.com/kunchenguid/firstmate/issues/4873 (body and the comment of 2026-09-20); PR #5001 (`90cd351a`); https://github.com/kunchenguid/firstmate/pull/5872; see [evidence/kunchenguid-firstmate.md](../evidence/kunchenguid-firstmate.md).
+[^30]: quarto-dev/q2, `claude-notes/instructions/q1-feature-porting.md` @ d7626915; `parity` label count from the strand snapshot; see [evidence/quarto-dev-q2.md](../evidence/quarto-dev-q2.md).
+[^31]: storytold/vectorcraft, labels listed in https://github.com/storytold/vectorcraft/issues/11379; see [evidence/storytold-vectorcraft.md](../evidence/storytold-vectorcraft.md).
+[^32]: wdcossey/Avonic, `tools/ionic-api.js`; PROCESS.md l.55-57; ADR 0002; `docs/LESSONS_LEARNED.md` §1.4; see [evidence/wdcossey-Avonic.md](../evidence/wdcossey-Avonic.md).
+[^33]: tsz-org/tsz, `scripts/conformance/conformance-snapshot.json` read at each commit touching it; first line of every AGENTS.md version (e.g. `ac7af7f193`); see [evidence/tsz-org-tsz.md](../evidence/tsz-org-tsz.md).
+[^34]: tsz-org/tsz, https://github.com/tsz-org/tsz/issues/16310; https://github.com/tsz-org/tsz/issues/16311; README conformance marker backed by `conformance-snapshot.json`@0b4641ac28; draft PR #17847; see [evidence/tsz-org-tsz.md](../evidence/tsz-org-tsz.md).
+[^35]: tsz-org/tsz, `refs/pull/17847/head:docs/plan/ROADMAP.md`, sections "Why The Reset Exists" and "Scoring During The Rewrite"; see [evidence/tsz-org-tsz.md](../evidence/tsz-org-tsz.md).
+[^36]: graphty-org/graphty-monorepo, `tools/check-special-layers.mjs` and `graphty/special-layers-baseline.json` (#5905); `visual-review-approvals/*.json`; CLAUDE.md lines 422-425 (ACTION NEEDED); `design/ui/studio/tier5/owner-feedback-2026-11-01.md`; `.claude/skills/design-studio/SKILL.md`; see [evidence/graphty-org-graphty-monorepo.md](../evidence/graphty-org-graphty-monorepo.md).
+[^37]: exponential-im/exponential, `dev-docs/AGENT_PRINCIPLES_AUDIT.md` at `94dcb693` and HEAD; requirements workflow header (`exponential-requirements.yml`); see [evidence/exponential-im-exponential.md](../evidence/exponential-im-exponential.md).
+[^38]: youngbryan97/aura, REQUIREMENT_CONTROL_PLANE.md; `docs/AURA_PROGRESS.md`; see [evidence/youngbryan97-aura.md](../evidence/youngbryan97-aura.md).
+[^39]: Hexalith/Hexalith.EventStore, `0eaa531a` (2026-11-29); see [evidence/Hexalith-Hexalith.EventStore.md](../evidence/Hexalith-Hexalith.EventStore.md).
+[^40]: aqm857886159/Nomi, execution-modes §2 and `check:board-parity` (repository studied at `af44312`); see [evidence/aqm857886159-Nomi.md](../evidence/aqm857886159-Nomi.md).
+[^41]: Escherbridge/fractalengine, `conductor/product.md`@7122f1e:91-93 and 130-131; see [evidence/Escherbridge-fractalengine.md](../evidence/Escherbridge-fractalengine.md).
+[^42]: FHFHockey-dev/fhfhockey.com, `OWNER-INTENT-SKO-VUDU.md` (`c05df316e`); `OWNER-DECISIONS.md` (decisions 1–152) in `tasks/artifacts/calculation-inventory-2026-11-10/master/`; see [evidence/FHFHockey-dev-fhfhockey.com.md](../evidence/FHFHockey-dev-fhfhockey.com.md).
+[^43]: jeffreyp/goread2, intent held by the maintainer, not in a written vision; UX items from `1469dd32` closed as won't-do or superseded (gr-69 to gr-83, reason quoted from gr-81); "Priority support" removed in `55682aee`; see [evidence/jeffreyp-goread2.md](../evidence/jeffreyp-goread2.md).
+[^44]: Dicklesworthstone/asupersync, https://github.com/Dicklesworthstone/asupersync/issues/54; `04d5aed28`; see [evidence/Dicklesworthstone-asupersync.md](../evidence/Dicklesworthstone-asupersync.md).
+[^45]: Dicklesworthstone/frankensqlite, AGENTS.md lines 207-215 (added in `621780052`); see [evidence/Dicklesworthstone-frankensqlite.md](../evidence/Dicklesworthstone-frankensqlite.md).
+[^46]: hatter6822/seLe4n, `docs/CLAIM_EVIDENCE_INDEX.md` (gate `check_claim_evidence_citations.py` until v0.36.42); implement-the-improvement rule in CLAUDE.md, `81b5f881f`; see [evidence/hatter6822-seLe4n.md](../evidence/hatter6822-seLe4n.md).
+[^47]: Agarwal et al., "Spec-Driven Development as Prescribed and as Practiced", arXiv 2608.25202 (verified); see [evidence/literature.md](../evidence/literature.md).
+[^48]: Spec Kit, `templates/commands/converge.md` ("APPEND-ONLY, NEVER REWRITE"); see [evidence/methods/spec-kit.md](../evidence/methods/spec-kit.md).

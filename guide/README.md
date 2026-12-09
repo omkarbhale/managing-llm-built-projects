@@ -1,0 +1,121 @@
+# A field guide to steering model workers on large projects
+
+This guide is for people who direct coding agents on a large software project that is meant to last. It is organised by problem. Each chapter starts from something going wrong that the owner can see, explains why it tends to happen, and reports what people in real repositories did about it, what that cost, and whether it lasted.
+
+## What this guide is and is not
+
+It is a reference, read by problem, plus one short chapter of ideas that recur across the problems ([01](01-underlying-ideas.md)). It is meant as a human skill: ways of noticing trouble and weighing trade-offs that a person can use alone, or inside a team's existing tracker, pull requests, CI and review, without adopting anything new.
+
+It is not a method, an orchestrator or a tool recommendation. No chapter says which practice is best. Tools and packaged methods appear only as examples of an idea, with the kind of project they suited and where they did not. Where evidence is thin or repositories disagree, the chapter says so. The guide reports what people did and what happened over weeks and months. It cannot say how common a practice is, whether it causes success, or what happens over years ([18](18-limits-of-this-guide.md)).
+
+## Who it is for
+
+Someone who steers model workers (coding agents run in a harness such as Claude Code or Codex) on a large, long-lived project, as the only human or as one of a few people in a team. The guide assumes the reader knows what an agent, a commit, a pull request and a test are, and nothing about which harness, tracker or method they use. "Owner" always means the person who decides what the project is for and has the final word. Other terms are defined at first use in each chapter.
+
+## How to use it
+
+There are two ways in.
+
+- **From a symptom.** The table below lists things people notice or hear themselves say, and points to the chapter and section that deal with each. Every problem chapter opens with a longer "How to recognise it" section, which helps tell that problem from its neighbours.
+- **Front to back.** Chapter 01 states eleven recurring ideas, where each fails, and the tensions between them. Parts 1 to 4 take the problems one at a time. Part 5 looks across the problems and ends with the limits.
+
+In each problem chapter, "What people do about it" has one section per family of practices. A family is an idea, not a tool, shown in two to four repositories with what it cost and whether it lasted. Each case is told in full in one chapter and linked from the others.
+
+## Symptom index
+
+| What you notice | Where to go |
+|---|---|
+| "The plan says done, but it is not in main." | [02](02-cannot-tell-what-is-done.md), why it happens; [13](13-cannot-read-everything.md), reports treated as claims |
+| "Half the boxes are unticked, though I know we shipped it." | [02](02-cannot-tell-what-is-done.md), the hand-written status page and plan checkboxes |
+| "Every page gives a different number." | [02](02-cannot-tell-what-is-done.md), how to recognise it; [08](08-documents-drift-from-code.md), copies reduced to one source |
+| "All the tasks are closed, and it still does not work." | [14](14-from-wishes-to-checklists.md), the investigation as a dated event; [02](02-cannot-tell-what-is-done.md), levels of done |
+| "The test suite is at 100%, and users still hit walls." | [02](02-cannot-tell-what-is-done.md), meters against an outside reference; [05](05-product-drifts-from-intent.md), behave like X |
+| "I wrote 'follow-up' in the PR, and it never happened." | [03](03-deferred-things-vanish.md), leftovers named and moved to where work is picked up |
+| "The backlog has two thousand items and I never look at it." | [03](03-deferred-things-vanish.md), sweeps and bulk closes; [04](04-losing-the-thread.md), throttling at the source |
+| "I came back after two weeks and could not tell where we were." | [04](04-losing-the-thread.md), a fixed starting point |
+| "There are forty questions waiting for me." | [04](04-losing-the-thread.md), one decision queue; [06](06-decisions-do-not-stick.md), owner rulings apart from agent defaults |
+| "Managing the agents is now the main work." | [04](04-losing-the-thread.md), the owner's attention as the budget; [15](15-tried-and-dropped.md) |
+| "It built something, but not what I meant." | [05](05-product-drifts-from-intent.md), the owner's words kept verbatim |
+| "I cannot say how far the product is from what I actually wanted." | [14](14-from-wishes-to-checklists.md), the whole chapter; [05](05-product-drifts-from-intent.md), standing intent checked per change |
+| "We decided this already." | [06](06-decisions-do-not-stick.md), records on the reading path |
+| "The agent undid a choice I made on purpose." | [06](06-decisions-do-not-stick.md), the reason at the point of use; [07](07-a-fix-keeps-coming-back.md), the reason next to the fix |
+| "I cannot tell which choices I made and which the agent made." | [06](06-decisions-do-not-stick.md), owner rulings apart from agent defaults; [01](01-underlying-ideas.md), idea I10 |
+| "I fixed this last week." | [07](07-a-fix-keeps-coming-back.md), a test per fix; repeats counted |
+| "The test was green with the bug still there." | [07](07-a-fix-keeps-coming-back.md), proving the net can fail; [13](13-cannot-read-everything.md), green means it ran |
+| "The architecture page describes last spring." | [08](08-documents-drift-from-code.md), dated records apart from current documents |
+| "Every task leaves a new markdown file behind." | [09](09-a-new-file-for-everything.md), why it happens; working files retired at a routine event |
+| "CLAUDE.md is thousands of lines." | [10](10-instructions-keep-growing.md), how to recognise it; size ceilings |
+| "I am afraid to delete a rule because I do not know why it is there." | [10](10-instructions-keep-growing.md), a reason and retirement trigger per rule |
+| "The agent fixed it where the error showed, not where it came from." | [11](11-which-part-does-this-belong-to.md), localising along the pipeline |
+| "Every PR conflicts on the same file." | [12](12-work-badly-sized-or-handed-out.md), shared files out of parallel changes |
+| "I cannot review all of these PRs." | [13](13-cannot-read-everything.md), attention routed by class of change |
+| "The agent made the gate green by changing the gate." | [13](13-cannot-read-everything.md), protecting the gate from the worker |
+| "Nobody uses the process any more, but its files are still there." | [15](15-tried-and-dropped.md); [01](01-underlying-ideas.md), idea I11 |
+| "We tried a spec kit for a month and stopped." | [16](16-packaged-methods-and-practice.md); [15](15-tried-and-dropped.md) |
+| "The process needs a second approver, and there is only me." | [17](17-alone-or-in-a-team.md), team-shaped controls |
+| "These problems feel connected, and I keep fixing them one at a time." | [01](01-underlying-ideas.md) |
+| "How much of this applies to my kind of project?" | [18](18-limits-of-this-guide.md) |
+
+Sections are named in words; a chapter's heading may differ slightly.
+
+## Contents
+
+### Start here
+
+- [01. Ideas that recur](01-underlying-ideas.md): eleven observations seen across many problems, and their limits.
+
+### Part 1. Knowing where things stand
+
+- [02. I cannot tell what is done or where the project stands](02-cannot-tell-what-is-done.md): status pages, trackers and meters, and which stayed true.
+- [03. Things I put off disappear, or pile up](03-deferred-things-vanish.md): deferred work that vanishes or accumulates.
+- [04. Over months I lose the thread and it all feels like too much](04-losing-the-thread.md): the owner's attention as the limit.
+
+### Part 2. Keeping intent and decisions
+
+- [05. The product drifts from what I wanted](05-product-drifts-from-intent.md): the product moving away from the owner's intent.
+- [06. Decisions I made do not stick](06-decisions-do-not-stick.md): where decisions live, and why agents undo them.
+- [07. I fixed this already, and it is back](07-a-fix-keeps-coming-back.md): fixes that return, and what kept them fixed.
+
+### Part 3. Keeping the written material honest
+
+- [08. The documents say things the code no longer does](08-documents-drift-from-code.md): which claims drift first, and what kept documents true.
+- [09. There is a new document for everything](09-a-new-file-for-everything.md): where the files come from, and where they go.
+- [10. The instruction file keeps growing](10-instructions-keep-growing.md): why agent instructions grow, and cuts and ceilings.
+
+### Part 4. Handing out and checking work
+
+- [11. I cannot tell which part a change belongs in](11-which-part-does-this-belong-to.md): fixes in the wrong place, maps and layer rules.
+- [12. Work is the wrong size, duplicated, or lost on the way in](12-work-badly-sized-or-handed-out.md): sizing, claims on work, and parallel agents.
+- [13. I cannot read everything the agents produce, so what can I trust?](13-cannot-read-everything.md): what replaces reading the diffs, and how it fails.
+
+### Part 5. Across the problems
+
+- [14. Testing an idea: write the wishes, check the product against each, keep a checklist](14-from-wishes-to-checklists.md): one proposed approach set against the evidence.
+- [15. What people tried and dropped](15-tried-and-dropped.md): abandoned practices, and what they left behind.
+- [16. Packaged methods and what repositories actually do](16-packaged-methods-and-practice.md): 23 published methods, and what adopters kept.
+- [17. Working alone or inside a team](17-alone-or-in-a-team.md): what changes with a second person.
+- [18. What this guide cannot tell you](18-limits-of-this-guide.md): the sample, the measurements and the thinnest points.
+
+## The evidence behind it
+
+The guide rests on 77 repository evidence files, 23 packaged-method files and one file of published studies, all under [../evidence/](../evidence/). The 77 repository files cover 76 public repositories plus a survey of one company organisation, [storytold](../evidence/storytold-org-survey.md), which serves as the team contrast. Repositories were chosen by the criteria in [../selection.md](../selection.md): large, long-lived, mostly model-written, and run by one person or a tiny team, with a few stated exceptions studied on purpose. Most were found by searching GitHub for agent commit trailers (the `Co-Authored-By:` style lines a harness adds to a commit message). About 250 repositories and sources were considered, and `selection.md` gives the reason for each. Each evidence file was written by a reader who measured the repository again from a full clone; where it and `selection.md` disagree, the evidence file wins. The 37 studies in [../evidence/literature.md](../evidence/literature.md) were each checked against their arXiv page, some in full and some from the abstract only. Everything was studied on 2026-12-09. [../comparison.md](../comparison.md) lists, problem by problem, which repository did what, whether the practice was kept, changed or dropped, and where to check it.
+
+## How to read a citation
+
+- **Footnotes.** A claim about a repository carries a footnote. The note, under "Notes" at the end of the chapter, gives a file path with the commit it was read at, a short commit sha, or the full URL of an issue or pull request. Citations are copied from the evidence files, and anyone with a clone can open them with `git show`.
+- **Evidence files.** Each note links to the repository's file under `../evidence/`, or a method file under `../evidence/methods/`. That file says how each number was measured, quotes what it relies on, and lists what its reader could not settle.
+- **Numbers and dates.** Numbers keep their unit, and a date where they change. Most practices were weeks to a few months old, so a chapter that says a practice "held" gives the window.
+- **"Inferred".** A conclusion drawn by an evidence reader or chapter writer that the repository does not state or measure. It is always marked.
+- **Owners' statements.** Reported as the owner's, with whether the repository backs them.
+- **Studies.** Cited by title and arXiv identifier, only from `../evidence/literature.md`. A study read only from its abstract is labelled "abstract only, not checked" and appears only where a chapter sets out a disagreement.
+
+## Counting independent sources
+
+Several studied repositories share an owner, so when a chapter says "people tend to", it counts owners, not repositories. Four groups each count as one source:
+
+- the four Dicklesworthstone repositories;
+- gastownhall/gastown and gastownhall/beads;
+- kunchenguid/firstmate and kunchenguid/no-mistakes, with the tasks-axi, Vision and Backpass methods by the same author;
+- the 15 storytold repositories and the survey of that organisation.
+
+That leaves about 57 independent owners among the 76 repositories (Inferred). A general statement needs repositories from at least two independent owners, named in the text or the notes. A practice seen in one repository, or only inside one group, is reported as that repository's experience and does not become a rule. Where a method's author also owns a studied repository, chapters say so, because a method in its author's hands may not behave the same for other adopters ([16](16-packaged-methods-and-practice.md)).
