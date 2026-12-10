@@ -1,0 +1,27 @@
+# Packaged methods
+
+Navigation aid only, not part of the guide's text: a list of the files under `evidence/methods/`.
+
+- [Agent OS](agent-os.md)
+- [The AGENTS.md convention](agents-md.md)
+- [AI dev tasks](ai-dev-tasks.md)
+- [Backlog.md](backlog-md.md)
+- [Backpass (kunchenguid/backpass)](backpass.md)
+- [Beads](beads.md)
+- [BMAD Method](bmad-method.md)
+- [CCPM (Claude Code PM)](ccpm.md)
+- [Compound engineering](compound-engineering.md)
+- [Conductor (Gemini CLI extension)](conductor.md)
+- [Decision records (ADR tools and templates)](decision-records.md)
+- [GSD (Get Shit Done)](gsd.md)
+- [Kiro-style specs](kiro-specs.md)
+- [Memory bank (Cline and descendants)](memory-bank.md)
+- [OpenSpec](openspec.md)
+- [The Ralph loop](ralph-loop.md)
+- [Research, plan, implement (HumanLayer)](research-plan-implement.md)
+- [Spec Kit](spec-kit.md)
+- [Spec Workflow MCP](spec-workflow-mcp.md)
+- [Superpowers](superpowers.md)
+- [Taskmaster (claude-task-master)](taskmaster.md)
+- [tasks-axi](tasks-axi.md)
+- [Vision (kunchenguid/vision)](vision.md)

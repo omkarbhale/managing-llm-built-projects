@@ -1,0 +1,64 @@
+site_name: Field guide
+site_description: A reference on organising and managing large projects built with large language models.
+repo_url: https://github.com/omkarbhale/managing-llm-built-projects
+repo_name: managing-llm-built-projects
+edit_uri: edit/main/
+docs_dir: ..
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - content.action.edit
+  palette:
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - attr_list
+  - def_list
+
+nav:
+  - Home: README.md
+  - Guide:
+      - Overview: guide/README.md
+      - "01. Ideas that recur": guide/01-underlying-ideas.md
+      - "02. I cannot tell what is done": guide/02-cannot-tell-what-is-done.md
+      - "03. Deferred things vanish": guide/03-deferred-things-vanish.md
+      - "04. Losing the thread": guide/04-losing-the-thread.md
+      - "05. Product drifts from intent": guide/05-product-drifts-from-intent.md
+      - "06. Decisions do not stick": guide/06-decisions-do-not-stick.md
+      - "07. A fix keeps coming back": guide/07-a-fix-keeps-coming-back.md
+      - "08. Documents drift from code": guide/08-documents-drift-from-code.md
+      - "09. A new file for everything": guide/09-a-new-file-for-everything.md
+      - "10. Instructions keep growing": guide/10-instructions-keep-growing.md
+      - "11. Which part does this belong to": guide/11-which-part-does-this-belong-to.md
+      - "12. Work badly sized or handed out": guide/12-work-badly-sized-or-handed-out.md
+      - "13. I cannot read everything": guide/13-cannot-read-everything.md
+      - "14. From wishes to checklists": guide/14-from-wishes-to-checklists.md
+      - "15. Tried and dropped": guide/15-tried-and-dropped.md
+      - "16. Packaged methods and practice": guide/16-packaged-methods-and-practice.md
+      - "17. Alone or in a team": guide/17-alone-or-in-a-team.md
+      - "18. Limits of this guide": guide/18-limits-of-this-guide.md
+  - Comparison: comparison.md
+  - Selection: selection.md
+  - Test against case: test-against-case.md
+  - Evidence:
+      - Overview: evidence/index.md
+      - Published studies: evidence/literature.md
+      - Packaged methods: evidence/methods/index.md
