@@ -2,6 +2,8 @@
 
 This chapter follows a piece of work from "someone should do this" to "it is on the main branch". It covers four ways that path goes wrong once agents do most of the writing: units of work that are too big or too small, two workers doing the same thing, finished work that never lands, and shared files that every parallel change fights over. A *unit of work* is the item, change, pull request or session handed to a worker, not a unit of code (where a change belongs in the code is chapter [11](11-which-part-does-this-belong-to.md)). The owner's own way back in after a break is chapter [04](04-losing-the-thread.md); whether a handed-back report can be trusted is chapter [13](13-cannot-read-everything.md).
 
+What to do about it, rather than what happened: [playbook 12](../playbook/12-work-badly-sized-or-handed-out.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Signs: changes too big to review, units so small the bookkeeping is the work, duplicated work, merged work missing from `main`, branches that never land, and many pull requests conflicting on one file. [How to recognise it](#how-to-recognise-it)

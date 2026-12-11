@@ -2,6 +2,8 @@
 
 This chapter covers written material that describes the code (READMEs, architecture pages, contributor guides, instruction files, skills): which claims go wrong first, why, and what people did to keep documents true or to stop stale ones misleading. Status pages are covered in [02](02-cannot-tell-what-is-done.md), the number of documents in [09](09-a-new-file-for-everything.md), and the size of instruction files in [10](10-instructions-keep-growing.md).
 
+What to do about it, rather than what happened: [playbook 08](../playbook/08-documents-drift-from-code.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Every one of the 76 repositories studied had documents that said something the code no longer did. Counts, versions, paths, enforcement claims and roadmap lines went wrong in project after project (inferred). [How to recognise it](#how-to-recognise-it)

@@ -2,6 +2,8 @@
 
 This chapter is about the written answer to "what is done, and what is left": plan checkboxes, status pages, tracker fields, dashboards and changelogs. In almost every repository studied, that answer drifts away from the product. Getting back into a project after a break is in [04](04-losing-the-thread.md); checking the whole product against what the owner wanted is in [14](14-from-wishes-to-checklists.md).
 
+What to do about it, rather than what happened: [playbook 02](../playbook/02-cannot-tell-what-is-done.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - In almost every repository studied, the written answer drifts from the product: boxes never ticked on work that shipped, "done" on work that is not done, several pages giving several numbers. [Signs](#how-to-recognise-it)

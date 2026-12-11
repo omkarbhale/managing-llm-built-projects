@@ -2,6 +2,8 @@
 
 This chapter is about a bug or broken behaviour that was fixed and then returned: the same bug in the same place, the same kind of bug one screen over, or a fix that was quietly lost. It covers how the returns show, why they happen, and twelve families of practice with their costs and failures. Where a fix belongs is chapter [11](11-which-part-does-this-belong-to.md); whether a green gate can be trusted in general is chapter [13](13-cannot-read-everything.md).
 
+What to do about it, rather than what happened: [playbook 07](../playbook/07-a-fix-keeps-coming-back.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - A fixed bug returns in the same place, turns up one screen over, or comes back because the fix was lost. Signs include many "fix" commits, a few files absorbing them, and issues saying "again" or "third". [How to recognise it](#how-to-recognise-it)

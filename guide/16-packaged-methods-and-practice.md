@@ -2,6 +2,8 @@
 
 This chapter sets 23 packaged methods beside what the studied repositories did with them and without them. A packaged method is a published set of templates, commands, skills or conventions that someone installs or copies into a repository. Nothing here recommends one. Each appears as an example of an idea, with what it cost, what was still in use after months, and which projects and people it suited.
 
+What to do about it, rather than what happened: [playbook 16](../playbook/16-packaged-methods-and-practice.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Most adopters used a method hard for days to a few months, then stopped touching its files. What was written once lasted; what needed upkeep went stale. [What this chapter covers](#what-this-chapter-covers)

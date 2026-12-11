@@ -2,6 +2,8 @@
 
 This chapter tests one idea against the evidence: "write the high-level wishes or decisions, investigate each for where the product does or does not fit, and turn that into checklists that show where things stand". It says how often something like it appears, the forms it takes, how each form held or failed, what it costs, and what is not known. It refers to the drift episodes in [05](05-product-drifts-from-intent.md) and the status practices in [02](02-cannot-tell-what-is-done.md) without retelling them. Nothing here is a recommendation.
 
+What to do about it, rather than what happened: [playbook 14](../playbook/14-from-wishes-to-checklists.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Something like the idea appears in most of the 76 repositories read in depth. Packaged methods mostly leave out the investigation of fit. [How often something like it appears](#how-often-something-like-it-appears)

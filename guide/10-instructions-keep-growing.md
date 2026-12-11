@@ -2,6 +2,8 @@
 
 This chapter is about the always-loaded instruction file: the root `CLAUDE.md` or `AGENTS.md` and whatever it imports, which the harness (the program that runs an agent session) puts into every session. It covers why the file grows and what people did about it, at what cost. Decisions stored in the file belong to [06](06-decisions-do-not-stick.md), document growth in general to [09](09-a-new-file-for-everything.md), and rules shared across a team to [17](17-alone-or-in-a-team.md).
 
+What to do about it, rather than what happened: [playbook 10](../playbook/10-instructions-keep-growing.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - The file grows, though not every file does: the same rule returns louder, copies disagree, tools stop reading past a cap. Published studies show the same direction. [How to recognise it](#how-to-recognise-it)

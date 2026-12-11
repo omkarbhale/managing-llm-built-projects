@@ -2,6 +2,8 @@
 
 This chapter covers changes that land in the wrong part of the code: a fix made where the symptom shows instead of where the cause is, a fix made in one of several copies, product-specific code leaking into a shared layer, and every change piling into the one unit that has no inner boundary. Three words are used with fixed meanings. A *part* is any place code can live. A *unit* is a bounded piece of code with an edge a check can see: a module, package, crate or repository. A *layer* is a unit with a rule about what it may depend on.
 
+What to do about it, rather than what happened: [playbook 11](../playbook/11-which-part-does-this-belong-to.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - **What it looks like.** One fault fixed again and again, a fix in one of several callers or copies, one consumer's taste in shared code, and one file or package that takes every change. [How to recognise it](#how-to-recognise-it)
