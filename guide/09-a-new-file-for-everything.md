@@ -2,6 +2,8 @@
 
 This chapter is about volume: agents write plans, reports, handoffs and evidence faster than anyone reads them, and nobody can say which document to open first. "Sprawl" here means growth in the number or length of documents beyond what anyone reads. Whether a document is still true is chapter [08](08-documents-drift-from-code.md); the instruction file is [10](10-instructions-keep-growing.md); lists of deferred work are [03](03-deferred-things-vanish.md). Two layouts that cut across kinds of document come last: one page per area of the product, and a short list of what is being worked on now.
 
+What to do about it, rather than what happened: [playbook 09](../playbook/09-a-new-file-for-everything.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Files run into thousands, several places answer "where do we stand" and disagree, and folders refill weeks after a cleanup. [How to recognise it](#how-to-recognise-it)

@@ -2,6 +2,8 @@
 
 This chapter covers the gap between what the owner wants and what the agents build: how it shows, why it opens, and what people did to hold the product to their **intent** (what the owner wants the product to be and do). **Standing intent** is the written, project-level form: a VISION, PRODUCT or constitution file. Whole-product reality checks are told in [14](14-from-wishes-to-checklists.md), decision records in [06](06-decisions-do-not-stick.md), and documents that misdescribe the code in [08](08-documents-drift-from-code.md).
 
+What to do about it, rather than what happened: [playbook 05](../playbook/05-product-drifts-from-intent.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - The drift took four shapes: a proxy satisfied instead of the wish, more or other than asked, claims the product does not meet, and written intent frozen while real intent moves. [How to recognise it](#how-to-recognise-it)

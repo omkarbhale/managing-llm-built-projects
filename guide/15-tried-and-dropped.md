@@ -2,6 +2,8 @@
 
 Almost every repository in this study dropped practices it had adopted, often within weeks and sometimes within hours. This chapter looks across those drops: which kinds of practice went most often, the reasons people gave (and how often they gave none), what replaced each, what the dropped practices left behind, which protections arrived only after damage, and what restarting from scratch looked like. It is not a list of things to avoid. A drop shows that a practice stopped paying for itself in one project at one point; it does not show the practice is wrong.
 
+What to do about it, rather than what happened: [playbook 15](../playbook/15-tried-and-dropped.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Six kinds of practice went most often: hand-kept status, one file every change edits, machine output in git, in-repo trackers, packaged-method ceremony, and autonomous machinery and blocking gates. [What gets dropped most often](#what-gets-dropped-most-often)

@@ -2,6 +2,8 @@
 
 This chapter is about the point where the owner no longer reads the diffs: how to see it, why it happens, what people trust instead, and how each substitute fails. Whether a status page is true is chapter [02](02-cannot-tell-what-is-done.md). The test that comes with each fix is chapter [07](07-a-fix-keeps-coming-back.md). How review and approval change once there is a second person is chapter [17](17-alone-or-in-a-team.md).
 
+What to do about it, rather than what happened: [playbook 13](../playbook/13-cannot-read-everything.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - The review record is close to empty, merges land within minutes or seconds, and everything can be green while the product is broken. [How to recognise it](#how-to-recognise-it)

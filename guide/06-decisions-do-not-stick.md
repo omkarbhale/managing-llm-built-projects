@@ -2,6 +2,8 @@
 
 This chapter covers decisions that were made and then lost, undone, contradicted or quietly re-made: a rule the agent never saw, a ruling copied into two files that later disagree, a deliberate oddity "fixed" by the next session, or a choice an agent made that now reads like one the owner made. The size of the queue of decisions waiting on the owner belongs to [04](04-losing-the-thread.md), growth of the instruction file to [10](10-instructions-keep-growing.md), and intent documents to [05](05-product-drifts-from-intent.md).
 
+What to do about it, rather than what happened: [playbook 06](../playbook/06-decisions-do-not-stick.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - An agent proposes what was ruled out, a record contradicts the code, or two live files disagree. [How to recognise it](#how-to-recognise-it)

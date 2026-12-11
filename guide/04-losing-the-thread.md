@@ -2,6 +2,8 @@
 
 This chapter is about the owner's side of a long project: queues, ledgers and questions that pile up faster than one person can read them, and quiet weeks after which nobody can say where things stood. It covers how people kept the owner's attention on the few things that need it, how they got back in after time away, and what that cost. Whether a status page is true is covered in [02](02-cannot-tell-what-is-done.md). Instruction growth is in [10](10-instructions-keep-growing.md), document volume in [09](09-a-new-file-for-everything.md), and routing review by kind of change in [13](13-cannot-read-everything.md).
 
+What to do about it, rather than what happened: [playbook 04](../playbook/04-losing-the-thread.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Queues and ledgers grow faster than one owner can read, and status freezes when sessions stop. This showed in almost every repository studied that ran for more than about two months. [How to recognise it](#how-to-recognise-it)

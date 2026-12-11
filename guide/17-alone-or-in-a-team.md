@@ -2,6 +2,8 @@
 
 Most of this guide comes from projects where one person decides. This chapter covers what changes when more than one person steers agents, what happens when outside people's agents send work in, and how the guide's ideas sit inside a team's ordinary machinery: an issue tracker, pull-request review and continuous integration (CI). Claim mechanics belong to chapter 12 and gate trust to chapter 13. The team evidence is thinner than the solo evidence.
 
+What to do about it, rather than what happened: [playbook 17](../playbook/17-alone-or-in-a-team.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Projects not run by one person fall into four shapes: a small group, one owner facing a crowd, one large organisation, and refusers. A project can move between shapes without anyone deciding it has. [The shapes the evidence covers](#the-shapes-the-evidence-covers)

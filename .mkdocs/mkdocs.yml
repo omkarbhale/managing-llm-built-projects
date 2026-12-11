@@ -55,6 +55,24 @@ nav:
       - "16. Packaged methods and practice": guide/16-packaged-methods-and-practice.md
       - "17. Alone or in a team": guide/17-alone-or-in-a-team.md
       - "18. Limits of this guide": guide/18-limits-of-this-guide.md
+  - Playbook:
+      - Where to start: playbook/README.md
+      - "02. I cannot tell what is done": playbook/02-cannot-tell-what-is-done.md
+      - "03. Deferred things vanish": playbook/03-deferred-things-vanish.md
+      - "04. Losing the thread": playbook/04-losing-the-thread.md
+      - "05. Product drifts from intent": playbook/05-product-drifts-from-intent.md
+      - "06. Decisions do not stick": playbook/06-decisions-do-not-stick.md
+      - "07. A fix keeps coming back": playbook/07-a-fix-keeps-coming-back.md
+      - "08. Documents drift from code": playbook/08-documents-drift-from-code.md
+      - "09. A new file for everything": playbook/09-a-new-file-for-everything.md
+      - "10. Instructions keep growing": playbook/10-instructions-keep-growing.md
+      - "11. Which part does this belong to": playbook/11-which-part-does-this-belong-to.md
+      - "12. Work badly sized or handed out": playbook/12-work-badly-sized-or-handed-out.md
+      - "13. I cannot read everything": playbook/13-cannot-read-everything.md
+      - "14. From wishes to checklists": playbook/14-from-wishes-to-checklists.md
+      - "15. Tried and dropped": playbook/15-tried-and-dropped.md
+      - "16. Packaged methods and practice": playbook/16-packaged-methods-and-practice.md
+      - "17. Alone or in a team": playbook/17-alone-or-in-a-team.md
   - Comparison: comparison.md
   - Selection: selection.md
   - Test against case: test-against-case.md

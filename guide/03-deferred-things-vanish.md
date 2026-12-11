@@ -2,6 +2,8 @@
 
 This chapter is about deferrals: work knowingly left for later, such as a follow-up named in a pull request, an out-of-scope item in a plan, a known gap or a TODO. Deferrals fail in two opposite ways. Written wherever the agent happens to be working, they vanish. Routed into one tracker, they survive but often pile up faster than anyone works them off, and the pile tends to end in a bulk cleanup that can lose items again. The owner's decision queue as a load is in [04](04-losing-the-thread.md), decision records in [06](06-decisions-do-not-stick.md), packaged trackers compared in [16](16-packaged-methods-and-practice.md), and archives as sprawl in [09](09-a-new-file-for-everything.md).
 
+What to do about it, rather than what happened: [playbook 03](../playbook/03-deferred-things-vanish.md) gives the steps for checking whether you have this problem, setting up what helps, repairing what has drifted, and keeping it from coming back.
+
 ## In brief
 
 - Deferrals vanish when a follow-up is never picked up, and pile up when a tracker only grows and lists finished work as open. Inferred: bulk cleanup of the pile can lose items again. [How to recognise it](#how-to-recognise-it)
